@@ -1,8 +1,9 @@
 // Simpan sebagai: api/sync.js (di repo GitHub Catatan Lirik)
-// Sinkron album dan lagu: Vercel Function + Upstash Redis, tanpa paket tambahan.
+// Sinkron album, lagu, room, kosakata, dan log aktivitas bulanan: Vercel Function + Upstash Redis, tanpa paket tambahan.
 const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const OK_KEY = /^[asrv]:[A-Za-z0-9_-]{1,60}$/;
+// a: album, s: lagu, r: room, v: kosakata, l: log aktivitas per bulan (l:YYYY-MM)
+const OK_KEY = /^[asrvl]:[A-Za-z0-9_-]{1,60}$/;
 
 async function redis(cmd) {
   const r = await fetch(DB_URL, {
@@ -35,9 +36,9 @@ module.exports = async (req, res) => {
         const v = await redis(['HGET', 'lirik:m', 'v']);
         return res.status(200).json({ v: v || '0' });
       }
-      // ambil isi beberapa album/lagu sekaligus
+      // ambil isi beberapa item sekaligus
       if (req.query.k) {
-        const keys = String(req.query.k).split(',').filter((k) => OK_KEY.test(k)).slice(0, 10);
+        const keys = String(req.query.k).split(',').filter((k) => OK_KEY.test(k)).slice(0, 20);
         const items = {};
         if (keys.length) {
           const vals = await redis(['HMGET', 'lirik:d', ...keys]);
@@ -57,7 +58,7 @@ module.exports = async (req, res) => {
       if (!items || typeof items !== 'object') return res.status(400).json({ error: 'data tidak valid' });
       const keys = Object.keys(items)
         .filter((k) => OK_KEY.test(k) && items[k] && typeof items[k].u === 'number')
-        .slice(0, 60);
+        .slice(0, 80);
       const written = [];
       if (keys.length) {
         const cur = await redis(['HMGET', 'lirik:i', ...keys]);

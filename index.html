@@ -6,80 +6,178 @@
 <title>Catatan Lirik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
 <style>
-:root{--paper:#fff;--card:#fff;--ink:#000;--muted:#757575;--line:#e1e1e1;--mark:#fff8a6;--mark-on:#ffff64;--accent:#ffff64;--accent-ink:#000;--danger:#c0201b;--vocab:#136f54;--vocab-bg:rgba(19,111,84,.12);
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--paper:#121212;--card:#1d1d1d;--ink:#f5f5f5;--muted:#a3a3a3;--line:#333;--mark:#4d4a00;--mark-on:#7d7800;--danger:#ff8a80;--vocab:#5fd3ad;--vocab-bg:rgba(95,211,173,.16)}}
+:root{
+  --paper:#fff;--card:#fff;--soft:#f6f6f6;--ink:#000;--muted:#6e6e6e;--line:#e4e4e4;
+  --mark:#fff8a6;--mark-on:#ffff64;--accent:#ffff64;--accent-ink:#000;
+  --danger:#c0201b;--vocab:#136f54;--vocab-bg:rgba(19,111,84,.12);
+  --warn:#a86200;--warn-bg:rgba(255,193,7,.18);--info:#1c5bd6;--info-bg:rgba(28,91,214,.1);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101010;--card:#1a1a1a;--soft:#202020;--ink:#f5f5f5;--muted:#a3a3a3;--line:#2e2e2e;
+    --mark:#4d4a00;--mark-on:#8f8900;--danger:#ff8a80;--vocab:#5fd3ad;--vocab-bg:rgba(95,211,173,.16);
+    --warn:#ffd54f;--warn-bg:rgba(255,213,79,.16);--info:#82b1ff;--info-bg:rgba(130,177,255,.14)
+  }
+}
 [hidden]{display:none !important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
 a{color:inherit}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
-header.top{background:#fff}
-header.top{background:#fff;border-bottom:1px solid #ececec}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
-.brand{background:#ffff64;color:#000;font-weight:800;font-size:1rem;letter-spacing:-.02em;text-decoration:none;padding:4px 10px;border-radius:2px;white-space:nowrap}
-.topnav{display:flex;align-items:center;gap:6px}
-.topnav a{color:#333;text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 11px;border-radius:3px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.topnav a:hover{background:#f2f2f2;color:#000}
-.topnav a.on{background:#000;color:#fff}
-.vbadge{font-size:.75rem;font-weight:800;padding:1px 6px;border-radius:999px;background:#ffff64;color:#000;line-height:1.3}
-main{padding:32px 0 140px;min-height:70vh}
-h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;line-height:1.05;margin:0 0 6px;letter-spacing:-.035em}
-h2{font-size:1.15rem;font-weight:800;margin:40px 0 12px;letter-spacing:-.01em}
+
+/* header */
+header.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:25;backdrop-filter:saturate(1.2) blur(8px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:10px}
+.brand-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.brand{background:#ffff64;color:#000;font-weight:900;font-size:.98rem;letter-spacing:-.025em;text-decoration:none;padding:4px 10px;border-radius:2px;white-space:nowrap}
+.topnav{display:flex;align-items:center;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a,.iconbtn{color:var(--muted);text-decoration:none;font-weight:600;font-size:.88rem;padding:6px 10px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:transparent;border:0;cursor:pointer}
+.topnav a:hover,.iconbtn:hover{background:var(--soft);color:var(--ink)}
+.topnav a.on{background:var(--ink);color:var(--paper)}
+.vbadge{font-size:.72rem;font-weight:800;padding:1px 6px;border-radius:999px;background:#ffff64;color:#000;line-height:1.3}
+.vbadge.due{background:var(--vocab);color:#fff}
+.streak-pill{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+.streak-pill:hover{border-color:var(--ink)}
+.streak-pill.lit{background:#ffff64;color:#000;border-color:#000}
+
+/* focus mode */
+body.focus-mode header.top,body.focus-mode footer{display:none}
+body.focus-mode main{padding:20px 0 120px}
+body.focus-mode .shead .cv{width:76px}
+body.focus-mode .focus-only-hide{display:none !important}
+#focus-exit{position:fixed;top:14px;right:14px;z-index:45;background:#000;color:#fff;border:1px solid #444;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.82rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#focus-exit:hover{background:#ffff64;color:#000;border-color:#000}
+
+main{padding:28px 0 140px;min-height:70vh}
+h1{font-size:clamp(1.85rem,5vw,2.75rem);font-weight:800;line-height:1.05;margin:0 0 6px;letter-spacing:-.035em}
+h2{font-size:1.15rem;font-weight:800;margin:34px 0 12px;letter-spacing:-.015em}
 .muted{color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--ink);background:transparent;padding:8px 16px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block;font-weight:600;font-size:.92rem}
+.small{font-size:.84rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--ink);background:transparent;padding:7px 14px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem;line-height:1.25}
 .btn:hover{background:var(--ink);color:var(--paper)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-ink)}
 .btn.primary:hover{background:var(--ink);color:var(--paper)}
 .btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--soft);color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
 .btn.danger{color:var(--danger);border-color:var(--line)}
 .btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
-.back{display:inline-block;margin-bottom:20px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem}
+.btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.back{display:inline-block;margin-bottom:18px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.9rem}
 .back:hover{color:var(--ink);text-decoration:underline}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+
+/* pulse / dashboard strip */
+.pulse{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 22px}
+.pcard{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:5px;min-width:0}
+.pcard.dark{background:#000;color:#fff;border-color:#000}
+.pcard.dark .muted{color:#b5b5b5}
+.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pcard-val{font-size:1.35rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.pcard-link{text-decoration:none;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pcard-link:hover b{text-decoration:underline}
+.pbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:2px}
+.pcard.dark .pbar{background:#333}
+.pbar>i{display:block;height:100%;background:#ffff64;border-radius:999px;transition:width .25s ease}
+.pbar.g>i{background:var(--vocab)}
+
+/* segmented switch */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;padding:2px;background:var(--soft);gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.82rem;padding:5px 11px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* month section heading */
+.mhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mhead h2{margin:0;font-size:1.2rem}
+.mhead-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.mhead-meta a{font-weight:700;color:var(--ink);text-decoration:none;background:var(--mark);padding:2px 8px;border-radius:3px}
+.mhead-meta a:hover{background:#ffff64;color:#000}
 
 /* album grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:26px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 18px}
 .album{text-decoration:none;display:block}
-.album .cv{aspect-ratio:1;width:100%;border-radius:2px;overflow:hidden}
+.album .cv{aspect-ratio:1;width:100%;border-radius:3px;overflow:hidden}
 .album:hover .cv{outline:3px solid #ffff64}
 .album b{display:block;margin-top:9px;line-height:1.25;font-weight:700}
 .album:hover b{text-decoration:underline}
+.album .ameta{display:block;font-size:.84rem;color:var(--muted);margin-top:2px;line-height:1.35}
+.album .adate{display:block;font-size:.76rem;color:var(--muted);margin-top:3px;opacity:.85}
+.album .aprog{height:3px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.album .aprog>i{display:block;height:100%;background:var(--vocab)}
 .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .cv.ph{display:grid;place-items:center;font-weight:800;font-size:3rem;color:#fff}
-.empty{border:2px dashed var(--line);border-radius:4px;padding:34px 20px;text-align:center;color:var(--muted)}
+.empty{border:2px dashed var(--line);border-radius:6px;padding:34px 20px;text-align:center;color:var(--muted)}
 
 /* album + song header */
-.ahead,.shead{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
-.ahead .cv,.shead .cv{width:min(200px,100%);aspect-ratio:1;border-radius:2px;overflow:hidden;flex:none}
-.shead .cv{width:min(150px,34vw)}
-.songs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:s}
-.songs li a{display:flex;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
-.songs li a::before{counter-increment:s;content:counter(s);width:1.6rem;color:var(--muted);font-weight:400;flex:none}
-.songs li a span:first-child{flex:1}
-.songs li a:hover span:first-child{text-decoration:underline}
-.songs .n{font-size:.9rem;font-weight:400}
+.ahead,.shead{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.ahead .cv,.shead .cv{width:min(190px,100%);aspect-ratio:1;border-radius:3px;overflow:hidden;flex:none}
+.shead .cv{width:min(136px,32vw)}
+.meta-line{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted);margin-top:6px}
+.meta-line b{color:var(--ink);font-weight:700}
+.dot{width:8px;height:8px;border-radius:999px;display:inline-block;background:var(--line)}
+.dot.studying{background:#e5b800}
+.dot.done{background:var(--vocab)}
 
-/* song page */
-.lyrics{font-size:1.08rem;line-height:1.85;max-width:35.5rem;margin:26px 0 0;overflow-wrap:anywhere}
-.lline{display:flex;align-items:flex-start;gap:10px;padding:2px 6px 2px 4px;margin:0 -6px 0 -4px;border-radius:4px;transition:background .12s;position:relative}
-.lline:hover{background:rgba(128,128,128,.06)}
-.lline.blank{height:1.2em;padding:0;margin:0}
+/* status chips */
+.status-row{display:inline-flex;gap:4px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.schip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.schip:hover{border-color:var(--ink);color:var(--ink)}
+.schip.on.todo{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+.schip.on.studying{background:var(--mark);color:#000;border-color:#c9be00}
+.schip.on.done{background:var(--vocab-bg);color:var(--vocab);border-color:var(--vocab)}
+
+.songs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:s}
+.songs li a{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.songs li a::before{counter-increment:s;content:counter(s);width:1.5rem;color:var(--muted);font-weight:400;flex:none}
+.songs li a .stitle{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}
+.songs li a .stitle>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songs li a:hover .stitle>span{text-decoration:underline}
+.songs .sright{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);white-space:nowrap;flex:none}
+.songs .sdate{font-size:.76rem;opacity:.85}
+
+/* song page translation bar */
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--soft);margin:14px 0 8px}
+.tbar-grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tbar-status{font-size:.78rem;color:var(--muted);font-weight:600}
+
+/* song page lyrics */
+.lyrics{font-size:1.08rem;line-height:1.8;max-width:40rem;margin:18px 0 0;overflow-wrap:anywhere}
+.lline{display:flex;align-items:flex-start;gap:8px;padding:3px 6px 3px 4px;margin:0 -6px 0 -4px;border-radius:4px;transition:background .12s;position:relative}
+.lline:hover{background:rgba(128,128,128,.07)}
+.lline.blank{height:1.15em;padding:0;margin:0}
 .lline.blank:hover{background:none}
 .ltxt{flex:1;min-width:0;white-space:pre-wrap}
-.lact{flex:none;align-self:center;width:28px;height:28px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.62;transition:opacity .12s,background .12s,color .12s,border-color .12s;user-select:none;-webkit-user-select:none;padding:0}
-.lline:hover .lact,.lline:focus-within .lact,.lact.has{opacity:1}
+.lacts{flex:none;display:inline-flex;align-items:center;gap:2px;align-self:center;opacity:.45;transition:opacity .12s}
+.lline:hover .lacts,.lline:focus-within .lacts,.lacts.has{opacity:1}
+@media (hover:none){.lacts{opacity:.78}}
+.lact{min-width:26px;height:26px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--muted);font-weight:700;font-size:.76rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;padding:0 5px;gap:2px}
 .lact:hover{background:var(--mark-on);color:#000;border-color:var(--accent-ink)}
-.lact.has{background:var(--mark);color:#000;border-color:transparent;width:auto;padding:0 7px;font-size:.74rem;gap:2px}
-@media (hover:none){.lact{opacity:.75}}
+.lact.has{background:var(--mark);color:#000;border-color:transparent;font-size:.72rem}
+.lact.tr-on{background:var(--info-bg);color:var(--info);border-color:transparent}
+
+/* sibling inline translation block (outside .lline so offsets stay intact!) */
+.ltrans{margin:1px 0 8px 6px;padding:6px 10px;border-left:3px solid var(--line);font-size:.9rem;line-height:1.48;color:var(--muted);background:var(--soft);border-radius:0 4px 4px 0;max-width:38rem;display:flex;flex-direction:column;gap:4px}
+.ltrans.user{border-left-color:var(--mark-on);background:rgba(255,248,166,.28);color:var(--ink)}
+@media (prefers-color-scheme:dark){.ltrans.user{background:rgba(255,248,100,.08)}}
+.ltrans.auto{font-style:italic}
+.ltrans .lt-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ltrans .lt-tag{font-style:normal;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-right:6px}
+.ltrans .lt-txt{flex:1;min-width:140px}
+.ltrans .lt-acts{display:inline-flex;gap:4px;font-style:normal;flex-wrap:wrap}
+.ltrans .lt-btn{border:0;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;padding:1px 5px;border-radius:3px;cursor:pointer;text-decoration:underline}
+.ltrans .lt-btn:hover{color:var(--ink);background:var(--line)}
+
 .w{cursor:pointer;border-radius:2px;transition:background .1s,box-shadow .1s}
 .w:hover{background:rgba(255,255,100,.42);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 @media (prefers-color-scheme:dark){.w:hover{background:rgba(255,255,100,.22)}}
@@ -87,116 +185,193 @@ h2{font-size:1.15rem;font-weight:800;margin:40px 0 12px;letter-spacing:-.01em}
 .w.won{background:var(--mark-on);color:#000}
 mark.note{background:var(--mark);color:inherit;padding:.12em 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.note:hover,mark.note.on{background:var(--mark-on);color:#000}
-.hint{max-width:35.5rem;font-size:.92rem;color:var(--muted);margin:14px 0 0;line-height:1.55}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:.82rem;color:var(--muted)}
+.hint{max-width:40rem;font-size:.86rem;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0;font-size:.78rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.sw-note{display:inline-block;width:14px;height:10px;background:var(--mark);border-radius:2px;border:1px solid rgba(0,0,0,.1)}
-.sw-vocab{display:inline-block;width:14px;height:4px;border-bottom:2px solid var(--vocab)}
-.nlist{list-style:none;margin:0;padding:0;max-width:36rem}
+.sw-note{display:inline-block;width:13px;height:10px;background:var(--mark);border-radius:2px;border:1px solid rgba(0,0,0,.1)}
+.sw-vocab{display:inline-block;width:13px;height:4px;border-bottom:2px solid var(--vocab)}
+.sw-tr{display:inline-block;width:13px;height:10px;border-left:3px solid var(--line);background:var(--soft)}
+.kbd{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:3px;padding:0 5px;font-size:.72rem;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.45}
+
+.nlist{list-style:none;margin:0;padding:0;max-width:40rem}
 .nlist li{border-top:1px solid var(--line)}
 .nlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 2px;cursor:pointer}
-.nlist button:hover .q{background:var(--mark-on)}
-.nlist .q{font-weight:700;background:var(--mark);padding:.05em .15em}
-.nlist .t{color:var(--muted);font-size:.95rem;display:block;margin-top:4px}
+.nlist button:hover .q{background:var(--mark-on);color:#000}
+.nlist .q{font-weight:700;background:var(--mark);padding:.05em .18em}
+.nlist .t{color:var(--muted);font-size:.93rem;display:block;margin-top:4px}
+.nlist .ndate{display:block;font-size:.74rem;color:var(--muted);margin-top:4px;opacity:.8}
 
 /* floating bars */
-#selbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:12px;align-items:center;
-  background:#000;color:#fff;padding:8px 8px 8px 16px;border-radius:999px;max-width:calc(100vw - 24px);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#selbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;
+  background:#000;color:#fff;padding:7px 7px 7px 14px;border-radius:999px;max-width:calc(100vw - 24px);box-shadow:0 6px 24px rgba(0,0,0,.32)}
 #selbar[hidden]{display:none}
-#selbar span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
-#selbar button{border:0;border-radius:999px;background:#ffff64;color:#000;font-weight:800;padding:8px 16px;cursor:pointer;white-space:nowrap}
+#selbar span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42vw;font-size:.9rem}
+#selbar button{border:0;border-radius:999px;background:#ffff64;color:#000;font-weight:800;padding:7px 14px;cursor:pointer;white-space:nowrap;font-size:.86rem}
 #selbar button.sec{background:#2d2d2d;color:#fff;font-weight:700}
 #selbar button.sec:hover{background:#444}
 #selbar button[hidden]{display:none}
+
 #wordpop{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(540px,100vw);z-index:50;background:var(--card);color:var(--ink);
-  border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:16px 18px 18px;box-shadow:0 -10px 34px rgba(0,0,0,.22);max-height:70vh;overflow:auto}
+  border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:16px 18px 18px;box-shadow:0 -10px 34px rgba(0,0,0,.22);max-height:74vh;overflow:auto}
 #wordpop[hidden]{display:none}
-@media (min-width:720px){#wordpop{border-bottom:1px solid var(--line);border-radius:8px;width:360px;max-height:75vh;box-shadow:0 8px 34px rgba(0,0,0,.22);transform:none}}
+@media (min-width:720px){#wordpop{border-bottom:1px solid var(--line);border-radius:8px;width:380px;max-height:78vh;box-shadow:0 8px 34px rgba(0,0,0,.22);transform:none}}
 .wp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
-.wp-word{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;word-break:break-word}
-.wp-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:.82rem;color:var(--muted)}
-.wp-pos{background:var(--vocab-bg);color:var(--vocab);font-weight:700;padding:1px 7px;border-radius:999px;font-size:.75rem}
+.wp-word{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;word-break:break-word}
+.wp-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.wp-pos{background:var(--vocab-bg);color:var(--vocab);font-weight:700;padding:1px 7px;border-radius:999px;font-size:.73rem}
 .wp-x{border:0;background:transparent;color:var(--muted);font-size:1.3rem;line-height:1;width:30px;height:30px;border-radius:4px;cursor:pointer;flex:none;padding:0}
 .wp-x:hover{background:var(--line);color:var(--ink)}
-.wp-spk{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;cursor:pointer}
+.wp-spk{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:600;cursor:pointer}
 .wp-spk:hover{border-color:var(--ink)}
-.wp-status{font-size:.8rem;color:var(--muted);margin:6px 0 4px;display:flex;align-items:center;gap:6px}
+.wp-status{font-size:.79rem;color:var(--muted);margin:6px 0 4px;display:flex;align-items:center;gap:6px}
 .wp-status.ok{color:var(--vocab);font-weight:600}
-.wp-input{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--paper);font-size:.98rem;font-weight:600;margin:2px 0 6px}
-.wp-input:focus{border-color:var(--ink);outline:0}
-.wp-extra{font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.45}
-.wp-ctx{font-size:.82rem;color:var(--muted);padding:6px 10px;border-left:3px solid var(--line);margin:8px 0 12px;line-height:1.4}
+.wp-input,.wp-ta{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--paper);font-size:.96rem;font-weight:600;margin:2px 0 6px}
+.wp-input:focus,.wp-ta:focus{border-color:var(--ink);outline:0}
+.wp-extra{font-size:.8rem;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.wp-ctx{font-size:.8rem;color:var(--muted);padding:6px 10px;border-left:3px solid var(--line);margin:8px 0 12px;line-height:1.4}
 .wp-actions{display:flex;gap:8px;flex-wrap:wrap}
-.wp-actions .btn{padding:7px 12px;font-size:.86rem}
+.wp-actions .btn{padding:7px 12px;font-size:.84rem}
 .wp-actions .btn.vocab-save{background:var(--vocab);color:#fff;border-color:var(--vocab)}
 .wp-actions .btn.vocab-save:hover{opacity:.9}
-.wp-note-link{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.wp-note-link .btn{padding:6px 11px;font-size:.84rem;width:100%;text-align:center}
+.wp-note-link{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:8px}
+.wp-note-link .btn{padding:6px 11px;font-size:.82rem;flex:1;justify-content:center}
 
 /* kosakata page */
-.vtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.vtools input[type=text]{flex:1;min-width:190px;max-width:340px}
-.vlist{display:grid;gap:12px}
-.vcard{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--card);display:grid;gap:6px}
-.vcard.done{opacity:.78;border-style:dashed}
+.vtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.vtools input[type=text]{flex:1;min-width:190px;max-width:320px}
+.vlist{display:grid;gap:10px}
+.vcard{border:1px solid var(--line);border-radius:6px;padding:13px 15px;background:var(--card);display:grid;gap:6px}
+.vcard.done{opacity:.8;border-style:dashed}
+.vcard.due-card{border-left:4px solid var(--warn)}
 .vcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.vcard-w{font-size:1.15rem;font-weight:800;letter-spacing:-.015em}
-.vcard-m{font-size:1.02rem;font-weight:600;color:var(--vocab)}
-.vcard-ctx{font-size:.88rem;color:var(--muted);padding:3px 0 3px 10px;border-left:3px solid var(--mark-on);line-height:1.45}
+.vcard-w{font-size:1.12rem;font-weight:800;letter-spacing:-.015em}
+.vcard-m{font-size:1rem;font-weight:600;color:var(--vocab)}
+.vcard-ctx{font-size:.86rem;color:var(--muted);padding:3px 0 3px 10px;border-left:3px solid var(--mark-on);line-height:1.45}
 .vcard-ctx mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px}
-.vcard-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted)}
+.vcard-meta{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--muted)}
 .vcard-meta a{color:var(--muted);text-decoration:underline}
 .vcard-meta a:hover{color:var(--ink)}
+.due-pill{background:var(--warn-bg);color:var(--warn);font-weight:700;padding:1px 7px;border-radius:999px;font-size:.72rem}
 .vcard-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.vcard-actions .btn{padding:5px 11px;font-size:.83rem}
-.fcard{border:2px solid var(--ink);border-radius:8px;padding:34px 24px;text-align:center;background:var(--card);cursor:pointer;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;margin:10px 0 16px;user-select:none}
+.vcard-actions .btn{padding:5px 10px;font-size:.8rem}
+.fcard{border:2px solid var(--ink);border-radius:8px;padding:34px 24px;text-align:center;background:var(--card);cursor:pointer;min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;margin:10px 0 14px;user-select:none}
 .fcard:hover{border-color:var(--vocab)}
 .fcard .fw{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.03em}
 .fcard .fm{font-size:1.35rem;font-weight:700;color:var(--vocab)}
-.fcard .fctx{font-size:.95rem;color:var(--muted);max-width:34rem}
-.fcard-hint{font-size:.84rem;color:var(--muted)}
+.fcard .fctx{font-size:.94rem;color:var(--muted);max-width:34rem}
+.fcard-hint{font-size:.82rem;color:var(--muted)}
+.srs-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.srs-btn{border:1px solid var(--line);border-radius:6px;padding:9px 16px;font-weight:700;font-size:.86rem;cursor:pointer;background:var(--card);min-width:110px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.srs-btn small{font-weight:500;font-size:.72rem;color:var(--muted)}
+.srs-btn.again:hover{border-color:var(--danger);background:rgba(192,32,27,.1);color:var(--danger)}
+.srs-btn.good:hover{border-color:var(--info);background:var(--info-bg);color:var(--info)}
+.srs-btn.easy{border-color:var(--vocab);background:var(--vocab-bg);color:var(--vocab)}
+.srs-btn.easy:hover{background:var(--vocab);color:#fff}
+.srs-btn.easy:hover small{color:rgba(255,255,255,.85)}
 
+/* wrapped page */
+.whero{background:#000;color:#fff;border-radius:8px;padding:28px 24px;margin:10px 0 22px;position:relative;overflow:hidden}
+.whero::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,100,.14);pointer-events:none}
+.whero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:#ffff64;color:#000;font-size:.74rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:2px}
+.whero h1{color:#fff;margin:12px 0 6px;font-size:clamp(1.9rem,5vw,2.9rem)}
+.whero-persona{font-size:1.05rem;font-weight:700;color:#ffff64;margin:4px 0 18px}
+.wstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;margin-top:8px}
+.wstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:12px}
+.wstat b{display:block;font-size:1.7rem;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.wstat span{font-size:.78rem;color:#c9c9c9}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
+.wcard{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--card)}
+.wcard h3{margin:0 0 12px;font-size:.98rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wbar-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wbar-item a{text-decoration:none;display:block}
+.wbar-item a:hover b{text-decoration:underline}
+.wbar-top{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:4px}
+.wbar-top b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbar-track{height:7px;background:var(--soft);border-radius:999px;overflow:hidden}
+.wbar-fill{height:100%;background:#ffff64;border-radius:999px}
+@media (prefers-color-scheme:light){.wbar-fill{background:#e5d800}}
+
+/* heatmap */
+.hmap-wrap{overflow-x:auto;padding-bottom:4px}
+.hmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;width:max-content}
+.hmap-m{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:340px}
+.hcell{width:14px;height:14px;border-radius:3px;border:0;padding:0;background:var(--soft);cursor:pointer;position:relative}
+.hmap-m .hcell{width:auto;height:38px;border-radius:5px;font-size:.76rem;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.hcell.l1{background:rgba(255,235,59,.42);color:#000}
+.hcell.l2{background:rgba(255,235,59,.72);color:#000}
+.hcell.l3{background:#ffff64;color:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.hcell.l4{background:#000;color:#ffff64}
+@media (prefers-color-scheme:dark){.hcell.l4{background:#ffff64;color:#000;box-shadow:0 0 0 2px #000}}
+.hcell.sel{outline:2px solid var(--ink);outline-offset:1px}
+.hcell.empty-day{background:transparent;cursor:default}
+.hmap-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:340px;margin-bottom:4px;font-size:.7rem;font-weight:700;color:var(--muted);text-align:center}
+
+/* timeline */
+.tline{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tday h4{margin:0 0 6px;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tevents{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);padding-left:14px;display:grid;gap:8px}
+.tevt{font-size:.9rem;line-height:1.4;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tevt a{font-weight:700;text-decoration:none}
+.tevt a:hover{text-decoration:underline}
+.tevt .ttime{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.tbadge{display:inline-block;font-size:.7rem;font-weight:800;padding:1px 6px;border-radius:3px;background:var(--soft);margin-right:6px}
+.tbadge.note_add,.tbadge.note_edit{background:var(--mark);color:#000}
+.tbadge.vocab_add,.tbadge.vocab_master,.tbadge.vocab_review{background:var(--vocab-bg);color:var(--vocab)}
+.tbadge.album_add,.tbadge.song_add,.tbadge.song_done{background:var(--info-bg);color:var(--info)}
+
+/* sheet */
 #sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,100vw);z-index:40;background:var(--card);
-  border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:18px 20px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.18);max-height:62vh;overflow:auto}
+  border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:18px 20px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.18);max-height:66vh;overflow:auto}
 #sheet[hidden]{display:none}
-#sheet::before{content:"Catatan";display:block;font-weight:800;font-size:.8rem;margin-bottom:10px}
+#sheet .sh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#sheet .sh-lbl{font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+#sheet .sh-date{font-size:.74rem;color:var(--muted)}
 #sheet .q{font-weight:700;font-size:1.02rem;margin:0 0 12px;padding:2px 0 2px 12px;border-left:4px solid var(--mark-on);line-height:1.55}
 #sheet .q .w{font-weight:700}
 #sheet .t{margin:0 0 16px;line-height:1.65}
-@media (min-width:1040px){#sheet{left:auto;bottom:auto;transform:none;right:calc((100vw - 980px)/2 + 18px);top:284px;width:320px;max-height:calc(100vh - 310px);
-  border-bottom:1px solid var(--line);border-radius:4px;box-shadow:0 2px 16px rgba(0,0,0,.14)}}
+@media (min-width:1040px){#sheet{left:auto;bottom:auto;transform:none;right:calc((100vw - 980px)/2 + 18px);top:180px;width:320px;max-height:calc(100vh - 210px);
+  border-bottom:1px solid var(--line);border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.14)}}
 
 /* dialog + form */
-dialog{border:0;border-radius:6px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:22px;box-shadow:0 12px 50px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h3{margin:0 0 14px;font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
-label{display:block;font-weight:700;font-size:.88rem;margin:14px 0 5px}
-input[type=text],input[type=password],textarea{width:100%;border:1px solid var(--line);border-radius:3px;padding:9px 11px;background:var(--paper)}
-input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--ink);outline:0}
+dialog{border:0;border-radius:8px;background:var(--card);color:var(--ink);width:min(580px,calc(100vw - 24px));padding:22px;box-shadow:0 12px 50px rgba(0,0,0,.38)}
+dialog::backdrop{background:rgba(0,0,0,.62)}
+dialog h3{margin:0 0 12px;font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+label{display:block;font-weight:700;font-size:.86rem;margin:13px 0 5px}
+input[type=text],input[type=password],input[type=date],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 11px;background:var(--paper)}
+input[type=text]:focus,input[type=password]:focus,input[type=date]:focus,input[type=number]:focus,textarea:focus{border-color:var(--ink);outline:0}
 textarea{resize:vertical;line-height:1.5}
-.cprev{width:120px;aspect-ratio:1;border:1px dashed var(--line);border-radius:3px;display:grid;place-items:center;font-size:.8rem;color:var(--muted);overflow:hidden;margin-bottom:8px;text-align:center}
+.cprev{width:110px;aspect-ratio:1;border:1px dashed var(--line);border-radius:4px;display:grid;place-items:center;font-size:.78rem;color:var(--muted);overflow:hidden;margin-bottom:8px;text-align:center}
 .cprev img{width:100%;height:100%;object-fit:cover}
-.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
 
-/* editor catatan: tebal, miring, tautan, foto */
-.rte{border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+/* quick search dialog */
+dialog.qsearch{padding:16px;width:min(600px,calc(100vw - 24px));max-height:80vh;overflow:auto}
+.qs-input{font-size:1.05rem;font-weight:600;padding:11px 13px !important}
+.qs-res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.qs-res a{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:5px;text-decoration:none;border:1px solid transparent}
+.qs-res a:hover,.qs-res a:focus{background:var(--soft);border-color:var(--line)}
+.qs-res .qs-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qs-res b{font-size:.94rem}
+.qs-res small{color:var(--muted);font-size:.78rem}
+
+/* editor catatan */
+.rte{border:1px solid var(--line);border-radius:4px;background:var(--paper)}
 .rte:focus-within{border-color:var(--ink)}
-.tb{display:flex;gap:2px;padding:6px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
-.tb button{border:0;background:none;min-width:36px;height:34px;padding:0 10px;border-radius:3px;cursor:pointer;font-size:.9rem;font-weight:600}
+.tb{display:flex;gap:2px;padding:5px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.tb button{border:0;background:none;min-width:34px;height:32px;padding:0 9px;border-radius:3px;cursor:pointer;font-size:.86rem;font-weight:600}
 .tb button:hover{background:var(--mark-on);color:#000}
 .lnk{display:flex;gap:8px;padding:8px;border-bottom:1px solid var(--line)}
 .lnk[hidden]{display:none}
-.ed{min-height:150px;max-height:46vh;overflow:auto;padding:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;outline:0}
+.ed{min-height:140px;max-height:44vh;overflow:auto;padding:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;outline:0}
 .ed:empty::before{content:attr(data-ph);color:var(--muted)}
 .ed img,.rt img{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:3px}
 .ed a,.rt a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--mark-on);text-underline-offset:2px}
 .rt{overflow-wrap:anywhere;white-space:pre-wrap}
-
-.ed h2,.rt h2{font-size:1.25rem;font-weight:800;margin:12px 0 6px;letter-spacing:-.01em}
+.ed h2,.rt h2{font-size:1.25rem;font-weight:800;margin:12px 0 6px}
 .ed h3,.rt h3{font-size:1.05rem;font-weight:800;margin:10px 0 4px}
 .ed blockquote,.rt blockquote{margin:8px 0;padding:2px 0 2px 12px;border-left:4px solid var(--mark-on);color:var(--muted)}
-.ed pre,.rt pre{background:var(--line);padding:10px 12px;border-radius:3px;overflow:auto;margin:8px 0;white-space:pre-wrap;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.ed code,.rt code{background:var(--line);padding:.1em .35em;border-radius:3px;font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ed pre,.rt pre{background:var(--soft);padding:10px 12px;border-radius:3px;overflow:auto;margin:8px 0;white-space:pre-wrap;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ed code,.rt code{background:var(--soft);padding:.1em .35em;border-radius:3px;font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .ed pre code,.rt pre code{background:none;padding:0}
 .ed ul,.rt ul,.ed ol,.rt ol{margin:6px 0;padding-left:22px}
 .ed p,.rt p{margin:0}
@@ -207,38 +382,58 @@ textarea{resize:vertical;line-height:1.5}
 .mrow[hidden]{display:none}
 .mrow .pv{min-height:2.2em;padding:4px 8px;background:var(--card);border-radius:3px;overflow-x:auto}
 .chips{display:flex;gap:4px;flex-wrap:wrap}
-.chips button{border:1px solid var(--line);background:none;border-radius:3px;padding:3px 9px;cursor:pointer;font-size:.88rem}
+.chips button{border:1px solid var(--line);background:none;border-radius:3px;padding:3px 9px;cursor:pointer;font-size:.86rem}
 .chips button:hover{background:var(--mark-on);color:#000}
-.sel{border:1px solid var(--line);background:var(--paper);border-radius:3px;height:34px;padding:0 6px}
-.cl{display:inline-flex;align-items:center;gap:4px;margin:0;font-size:.82rem;font-weight:600;cursor:pointer;padding:0 6px;min-height:34px}
-.cl input[type=color]{width:26px;height:22px;border:0;padding:0;background:none}
+.sel{border:1px solid var(--line);background:var(--paper);border-radius:4px;height:34px;padding:0 8px}
+.cl{display:inline-flex;align-items:center;gap:4px;margin:0;font-size:.82rem;font-weight:600;cursor:pointer;padding:0 6px;min-height:32px}
+.cl input[type=color]{width:24px;height:20px;border:0;padding:0;background:none}
 .tb+.tb{border-top:0;padding-top:0}
-.rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;-webkit-overflow-scrolling:touch}
-.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 13px;font-weight:600;font-size:.86rem;cursor:pointer;white-space:nowrap}
 .chip:hover{border-color:var(--ink)}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip.add{border-style:dashed;color:var(--muted)}
 .acard{display:flex;flex-direction:column;gap:8px}
 .ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.ctl .btn{padding:4px 12px;min-width:38px}
+.ctl .btn{padding:4px 10px;min-width:36px}
 .ctl .btn:disabled{opacity:.35;cursor:default}
 .ctl .btn:disabled:hover{background:transparent;color:inherit}
 .ctl .sel{flex:1;min-width:0}
 .songs li.arr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .songs li.arr a{flex:1;border-bottom:0}
-footer{background:#fff;color:#b5b5b5;padding:22px 0 48px;font-size:.9rem}
-footer .btn{color:#000;border-color:#555}
-footer .btn:hover{background:#fff;color:#000}
-footer .btn.primary{background:#ffff64;color:#000;border-color:#ffff64}
-footer p{margin:12px 0 0}
-#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;border-radius:6px;z-index:100;max-width:calc(100vw - 24px);font-size:.88rem;line-height:1.35;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2);pointer-events:none}
+
+footer{background:var(--paper);border-top:1px solid var(--line);color:var(--muted);padding:22px 0 48px;font-size:.88rem}
+footer p{margin:10px 0 0}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;border-radius:6px;z-index:100;max-width:calc(100vw - 24px);font-size:.86rem;line-height:1.35;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
 #toast[hidden]{display:none}
 #kq{margin-top:10px}#kq input{max-width:260px}#kq[hidden]{display:none}
+.quick-tr-box{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+
+@media (max-width:520px){
+  header.top .wrap{gap:6px;padding:0 12px}
+  .brand{font-size:.9rem;padding:4px 8px}
+  .topnav a,.iconbtn{font-size:.82rem;padding:5px 8px}
+  .streak-pill{padding:3px 7px;font-size:.76rem}
+  .whero{padding:20px 16px}
+  .wstats{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#/">Catatan Lirik</a><nav class="topnav" aria-label="Navigasi utama"><a href="#/" id="nav-home">Album</a><a href="#/kosakata" id="nav-vocab">Kosakata <span class="vbadge" id="vbadge" hidden>0</span></a></nav></div></header>
+<header class="top"><div class="wrap">
+  <div class="brand-wrap"><a class="brand" href="#/">Catatan Lirik</a></div>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <a href="#/" id="nav-home">Album</a>
+    <a href="#/kosakata" id="nav-vocab">Kosakata <span class="vbadge" id="vbadge" hidden>0</span></a>
+    <a href="#/wrapped" id="nav-wrapped">Wrapped</a>
+    <a href="#/wrapped" class="streak-pill" id="streak-pill" title="Streak ngulik harian">🔥 0</a>
+    <button type="button" class="iconbtn" id="qsearch-btn" title="Cari cepat (Ctrl+K atau /)" aria-label="Cari cepat">🔍</button>
+  </nav>
+</div></header>
+
+<button type="button" id="focus-exit" hidden>✕ Keluar Fokus (F)</button>
 <main><div class="wrap" id="app"></div></main>
+
 <footer><div class="wrap">
   <div class="row">
     <button class="btn ghost" id="exp" type="button">Simpan cadangan (.json)</button>
@@ -247,7 +442,7 @@ footer p{margin:12px 0 0}
   </div>
   <p id="sy">Menghubungkan…</p>
   <div class="row" id="kq" hidden><input type="password" id="kk" placeholder="Kata sandi sinkron" autocomplete="off"><button class="btn primary" id="ks" type="button">Simpan</button></div>
-  <p>Data disimpan di browser ini dan disinkronkan lewat server. File cadangan (.json) tetap berguna sebagai arsip.</p>
+  <p>Data disimpan di browser ini dan disinkronkan lewat server. File cadangan (.json) tetap berguna sebagai arsip. Tip: tekan <span class="kbd">/</span> untuk cari cepat, <span class="kbd">T</span> di lagu untuk mode terjemahan, <span class="kbd">F</span> untuk fokus.</p>
 </div></footer>
 
 <div id="selbar" hidden><span id="selprev"></span><button type="button" id="seldict" class="sec" hidden>Arti</button><button type="button" id="selbtn">Beri catatan</button></div>
@@ -259,6 +454,10 @@ footer p{margin:12px 0 0}
 (function(){
 'use strict';
 var KEY='catatan-lirik-v1';
+var PREF_KEY='catatan-lirik-pref-v1';
+var TR_CACHE_KEY='catatan-lirik-tr-v1';
+var DICT_CACHE_KEY='catatan-lirik-dict-v1';
+var DAY=86400000;
 var $=function(s){return document.querySelector(s)};
 var app=$('#app');
 
@@ -281,40 +480,249 @@ function h(tag,attrs){
 }
 function uid(){return Math.random().toString(36).slice(2,8)+Date.now().toString(36)}
 var toastTimer;
-function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},3500)}
+function toast(msg,ms){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},ms||3200)}
+function pad2(n){return ('0'+n).slice(-2)}
+
+/* ---------- date helpers ---------- */
+var MONTHS_ID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var MONTHS_SHORT=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+var DAYS_ID=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+function dayKey(ts){
+  var d=new Date(ts);
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+}
+function monthKey(ts){
+  var d=new Date(ts);
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1);
+}
+function monthLabel(mk){
+  if(!mk||mk==='none')return 'Arsip / Tanpa tanggal';
+  var p=mk.split('-'),y=Number(p[0]),m=Number(p[1])-1;
+  return (MONTHS_ID[m]||'')+' '+y;
+}
+function monthShortLabel(mk){
+  if(!mk||mk==='none')return 'Arsip';
+  var p=mk.split('-'),y=p[0],m=Number(p[1])-1;
+  return (MONTHS_SHORT[m]||'')+' '+y;
+}
+function toDateInput(ts){
+  if(!ts)return '';
+  return dayKey(ts);
+}
+function fromDateInput(str,fallback){
+  if(!str)return fallback!=null?fallback:Date.now();
+  var p=str.split('-').map(Number);
+  if(p.length!==3||!p[0]||!p[1]||!p[2])return fallback!=null?fallback:Date.now();
+  var now=new Date();
+  return new Date(p[0],p[1]-1,p[2],now.getHours(),now.getMinutes(),0,0).getTime();
+}
+function fmtShortDate(ts){
+  if(!ts)return '';
+  var d=new Date(ts),now=new Date();
+  if(dayKey(ts)===dayKey(now.getTime()))return 'Hari ini';
+  if(dayKey(ts)===dayKey(now.getTime()-DAY))return 'Kemarin';
+  var sameYear=d.getFullYear()===now.getFullYear();
+  return d.getDate()+' '+MONTHS_SHORT[d.getMonth()]+(sameYear?'':' '+d.getFullYear());
+}
+function fmtFullDate(ts){
+  if(!ts)return '';
+  var d=new Date(ts);
+  return d.getDate()+' '+MONTHS_SHORT[d.getMonth()]+' '+d.getFullYear();
+}
+function fmtDayHeading(dk){
+  var p=dk.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);
+  var t=dayKey(Date.now()),y=dayKey(Date.now()-DAY);
+  var base=DAYS_ID[d.getDay()]+', '+d.getDate()+' '+MONTHS_ID[d.getMonth()]+' '+d.getFullYear();
+  if(dk===t)return 'Hari ini · '+base;
+  if(dk===y)return 'Kemarin · '+base;
+  return base;
+}
+function fmtTime(ts){
+  var d=new Date(ts);
+  return pad2(d.getHours())+':'+pad2(d.getMinutes());
+}
+function songDate(s){return s.studiedAt||s.createdAt||null}
+function songStatus(s){
+  if(s.status==='done'||s.status==='studying'||s.status==='todo')return s.status;
+  return s.notes&&s.notes.length?'studying':'todo';
+}
+
+/* ---------- prefs ---------- */
+var prefs={homeGroup:'month',bilingual:false,dailyGoal:5,vocabGroup:'all',lastSongId:''};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem(PREF_KEY)||'{}')||{})}catch(e){}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}}
 
 /* ---------- data ---------- */
 function sample(){
+  var now=Date.now();
   var lyr="I walk alone when the city sleeps\nThe streetlights count my steps\nI don't know where I'm going\nBut I'm not afraid anymore";
   var q="I'm not afraid anymore", s=lyr.indexOf(q);
   var q2="count my steps", s2=lyr.indexOf(q2);
   return {
-    albums:[{id:'a1',title:'Contoh Album',artist:'Nama Artis',cover:null}],
-    songs:[{id:'s1',albumId:'a1',title:'Contoh Lagu (tulisan sendiri)',lyrics:lyr,notes:[
-      {id:'n1',start:s2,end:s2+q2.length,quote:q2,text:'"menghitung langkahku". Lampu jalan seolah-olah ikut menghitung langkah. Ini gaya bahasa personifikasi.'},
-      {id:'n2',start:s,end:s+q.length,quote:q,text:'"Aku sudah tidak takut lagi."\nanymore = lagi (dipakai di kalimat negatif, artinya "tidak ... lagi").'}
-    ]}]
+    albums:[{id:'a1',title:'Contoh Album',artist:'Nama Artis',cover:null,createdAt:now,updatedAt:now}],
+    songs:[{id:'s1',albumId:'a1',title:'Contoh Lagu (tulisan sendiri)',lyrics:lyr,status:'studying',createdAt:now,studiedAt:now,notes:[
+      {id:'n1',start:s2,end:s2+q2.length,quote:q2,text:'"menghitung langkahku". Lampu jalan seolah-olah ikut menghitung langkah. Ini gaya bahasa personifikasi.',createdAt:now},
+      {id:'n2',start:s,end:s+q.length,quote:q,text:'"Aku sudah tidak takut lagi."\nanymore = lagi (dipakai di kalimat negatif, artinya "tidak ... lagi").',createdAt:now}
+    ]}],
+    rooms:[],vocab:[],logs:[]
   };
 }
 function load(){
   try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.albums)&&Array.isArray(d.songs))return d}}catch(e){}
   return sample();
 }
-var db=load();db.rooms=db.rooms||[];db.vocab=db.vocab||[];
-var DICT_CACHE_KEY='catatan-lirik-dict-v1';
-var dictCache={};
+var db=load();
+db.rooms=db.rooms||[];
+db.vocab=db.vocab||[];
+db.logs=db.logs||[];
+
+var dictCache={},trCache={};
 try{dictCache=JSON.parse(localStorage.getItem(DICT_CACHE_KEY)||'{}')||{}}catch(e){dictCache={}}
+try{trCache=JSON.parse(localStorage.getItem(TR_CACHE_KEY)||'{}')||{}}catch(e){trCache={}}
 function saveDictCache(){try{localStorage.setItem(DICT_CACHE_KEY,JSON.stringify(dictCache))}catch(e){}}
+function saveTrCache(){
+  try{
+    var keys=Object.keys(trCache);
+    if(keys.length>1500){
+      keys.sort(function(a,b){return (trCache[a].ts||0)-(trCache[b].ts||0)});
+      keys.slice(0,keys.length-1200).forEach(function(k){delete trCache[k]});
+    }
+    localStorage.setItem(TR_CACHE_KEY,JSON.stringify(trCache));
+  }catch(e){}
+}
+
 function cleanWord(w){return String(w||'').replace(/^[^A-Za-z]+|[^A-Za-z'’]+$/g,'').replace(/’/g,"'").trim()}
 function vocabKey(w){return cleanWord(w).toLowerCase()}
 function vocabByWord(w){var k=vocabKey(w);if(!k)return null;return db.vocab.filter(function(v){return vocabKey(v.word)===k})[0]||null}
+function isDue(v){
+  if(v.dueAt!=null)return v.dueAt<=Date.now();
+  return !v.mastered;
+}
+function dueVocabCount(){return db.vocab.filter(isDue).length}
+
+var albumById=function(id){return db.albums.filter(function(a){return a.id===id})[0]};
+var songById=function(id){return db.songs.filter(function(s){return s.id===id})[0]};
+
+/* ---------- activity log (monthly buckets: l:YYYY-MM) ---------- */
+function getLogBucket(mk){
+  var b=db.logs.filter(function(x){return x.id===mk})[0];
+  if(!b){b={id:mk,items:[]};db.logs.push(b)}
+  return b;
+}
+function logActivity(type,title,opts){
+  opts=opts||{};
+  var ts=opts.ts||Date.now();
+  var mk=monthKey(ts);
+  var b=getLogBucket(mk);
+  var id=opts.id||uid();
+  if(opts.coalesce){
+    var ex=b.items.filter(function(e){return e.id===id})[0];
+    if(ex){
+      ex.ts=ts;
+      ex.count=(ex.count||1)+1;
+      ex.title=title||ex.title;
+      ex.sub=opts.sub||ex.sub||'';
+      return;
+    }
+  }
+  b.items.unshift({
+    id:id,ts:ts,type:type,title:String(title||'').slice(0,120),
+    sub:opts.sub?String(opts.sub).slice(0,120):'',
+    refId:opts.refId||'',albumId:opts.albumId||'',songId:opts.songId||'',
+    count:opts.count||1
+  });
+  if(b.items.length>600)b.items.length=600;
+}
+function allLogEvents(){
+  var out=[],seen={};
+  db.logs.forEach(function(b){
+    (b.items||[]).forEach(function(e){
+      if(!e||!e.ts||seen[e.id])return;
+      seen[e.id]=1;out.push(e);
+    });
+  });
+  out.sort(function(a,b){return b.ts-a.ts});
+  return out;
+}
+/* Combine log events + existing item timestamps for Wrapped accuracy on legacy items */
+function getActivityDayMap(){
+  var map={};
+  function bump(ts,n){
+    if(!ts)return;
+    var k=dayKey(ts);
+    map[k]=(map[k]||0)+(n||1);
+  }
+  var hasLogFor={};
+  allLogEvents().forEach(function(e){
+    bump(e.ts,e.count||1);
+    if(e.refId)hasLogFor[e.type+':'+e.refId]=1;
+  });
+  db.albums.forEach(function(a){if(a.createdAt&&!hasLogFor['album_add:'+a.id])bump(a.createdAt,1)});
+  db.songs.forEach(function(s){
+    if(s.createdAt&&!hasLogFor['song_add:'+s.id])bump(s.createdAt,1);
+    (s.notes||[]).forEach(function(n){if(n.createdAt&&!hasLogFor['note_add:'+n.id])bump(n.createdAt,1)});
+  });
+  db.vocab.forEach(function(v){if(v.createdAt&&!hasLogFor['vocab_add:'+v.id])bump(v.createdAt,1)});
+  return map;
+}
+function calcStreaks(dayMap){
+  var dm=dayMap||getActivityDayMap();
+  var now=Date.now(),today=dayKey(now),yest=dayKey(now-DAY);
+  var cur=0,startOffset=dm[today]?0:(dm[yest]?1:-1);
+  if(startOffset>=0){
+    var d=now-startOffset*DAY;
+    while(dm[dayKey(d)]){cur++;d-=DAY}
+  }
+  var keys=Object.keys(dm).filter(function(k){return dm[k]>0}).sort();
+  var best=0,run=0,prev=null;
+  keys.forEach(function(k){
+    var p=k.split('-').map(Number),t=new Date(p[0],p[1]-1,p[2]).getTime();
+    if(prev!=null&&Math.round((t-prev)/DAY)===1)run++;
+    else run=1;
+    if(run>best)best=run;
+    prev=t;
+  });
+  return {current:cur,best:Math.max(best,cur),todayCount:dm[today]||0,totalDays:keys.length};
+}
+function calcXP(){
+  var xp=0;
+  xp+=db.albums.length*20;
+  xp+=db.songs.length*15;
+  db.songs.forEach(function(s){
+    xp+=(s.notes||[]).length*12;
+    if(songStatus(s)==='done')xp+=25;
+  });
+  xp+=db.vocab.length*8;
+  xp+=db.vocab.filter(function(v){return v.mastered}).length*15;
+  allLogEvents().forEach(function(e){if(e.type==='vocab_review')xp+=(e.count||1)*4});
+  var lvl=Math.floor(Math.sqrt(xp/45))+1;
+  var curBase=45*(lvl-1)*(lvl-1),nextBase=45*lvl*lvl;
+  var titles=['Pendengar Baru','Penikmat Lirik','Kolektor Bait','Analis Lirik','Arsitek Kosakata','Genius Muda','Master Lirik','Legenda Ngulik'];
+  return {xp:xp,level:lvl,title:titles[Math.min(titles.length-1,lvl-1)],pct:Math.min(100,Math.round((xp-curBase)/Math.max(1,nextBase-curBase)*100)),nextIn:Math.max(0,nextBase-xp)};
+}
+
 function updateNavCount(){
-  var b=$('#vbadge');if(!b)return;
-  var n=db.vocab.length;b.textContent=String(n);b.hidden=n===0;
+  var b=$('#vbadge');
+  if(b){
+    var due=dueVocabCount(),n=db.vocab.length;
+    b.textContent=due>0?String(due):String(n);
+    b.title=due>0?due+' kosakata perlu diulang':n+' kosakata tersimpan';
+    b.classList.toggle('due',due>0);
+    b.hidden=n===0;
+  }
+  var sp=$('#streak-pill');
+  if(sp){
+    var st=calcStreaks();
+    sp.textContent='🔥 '+st.current;
+    sp.classList.toggle('lit',st.todayCount>0);
+    sp.title='Streak '+st.current+' hari · Hari ini '+st.todayCount+'/'+prefs.dailyGoal+' aktivitas';
+  }
   var p=location.hash.split('/')[1]||'';
-  var nh=$('#nav-home'),nv=$('#nav-vocab');
-  if(nh)nh.classList.toggle('on',p!=='kosakata');
+  var nh=$('#nav-home'),nv=$('#nav-vocab'),nw=$('#nav-wrapped');
+  if(nh)nh.classList.toggle('on',p!=='kosakata'&&p!=='wrapped');
   if(nv)nv.classList.toggle('on',p==='kosakata');
+  if(nw)nw.classList.toggle('on',p==='wrapped');
 }
 function save(){
   stamp();
@@ -322,10 +730,15 @@ function save(){
   updateNavCount();
   queue();
 }
-var albumById=function(id){return db.albums.filter(function(a){return a.id===id})[0]};
-var songById=function(id){return db.songs.filter(function(s){return s.id===id})[0]};
+function touchSong(s){
+  if(!s)return;
+  s.studiedAt=Date.now();
+  s.updatedAt=Date.now();
+  if(songStatus(s)==='todo'&&s.notes&&s.notes.length)s.status='studying';
+  prefs.lastSongId=s.id;savePrefs();
+}
 
-/* ---------- cover ---------- */
+/* ---------- cover & link ---------- */
 function toCover(file){
   return new Promise(function(res,rej){
     var img=new Image(),url=URL.createObjectURL(file);
@@ -344,14 +757,13 @@ function coverEl(a){
   var hue=0;for(var i=0;i<a.title.length;i++)hue=(hue*31+a.title.charCodeAt(i))%360;
   return h('div',{class:'cv ph',style:'background:hsl('+hue+',38%,34%)','aria-hidden':'true'},(a.title[0]||'?').toUpperCase());
 }
-
-  function fixLink(u){u=(u||'').trim();if(!u)return '';return /^https?:\/\//i.test(u)?u:'https://'+u}
+function fixLink(u){u=(u||'').trim();if(!u)return '';return /^https?:\/\//i.test(u)?u:'https://'+u}
 function linkBtn(a){
   if(!a||!/^https?:\/\//i.test(a.link||''))return null;
-  return h('a',{class:'btn',href:a.link,target:'_blank',rel:'noopener noreferrer',title:'Buka tautan album'},'Buka tautan ↗');
+  return h('a',{class:'btn sm ghost',href:a.link,target:'_blank',rel:'noopener noreferrer',title:'Buka tautan album'},'Buka tautan ↗');
 }
-  
-/* ---------- teks kaya: aman (format ala Word, rumus, tautan, foto) ---------- */
+
+/* ---------- teks kaya: aman ---------- */
 var OKIMG=/^(data:image\/(png|jpe?g|gif|webp);base64,|https?:\/\/)/i;
 var COLOR=/^(#[0-9a-f]{3,8}|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?\))$/i;
 var TAGS={B:'b',STRONG:'b',I:'i',EM:'i',U:'u',S:'s',STRIKE:'s',DEL:'s',SUB:'sub',SUP:'sup',CODE:'code',H1:'h2',H2:'h2',H3:'h3',BLOCKQUOTE:'blockquote',PRE:'pre',UL:'ul',OL:'ol',LI:'li',P:'p',DIV:'div',SPAN:'span',FONT:'span'};
@@ -405,10 +817,11 @@ function rich(str,mode){
   })(doc.body,f,false);
   return f;
 }
-function plain(str){
+function plain(str,maxLen){
   var d=document.createElement('div');d.append(rich(str,'plain'));
   var t=d.textContent.replace(/\s+/g,' ').trim();if(d.querySelector('img'))t+=(t?' ':'')+'[foto]';
-  return t.length>220?t.slice(0,220)+'…':t;
+  var m=maxLen||220;
+  return t.length>m?t.slice(0,m)+'…':t;
 }
 function toPhoto(file){
   return new Promise(function(res,rej){
@@ -423,7 +836,7 @@ function toPhoto(file){
     img.src=url;
   });
 }
-function makeRte(html,ph){
+function makeRte(html,ph,quickTrText){
   var saved=null,editing=null,pd=function(e){e.preventDefault()};
   var ed=h('div',{class:'ed',contenteditable:'true',role:'textbox','aria-multiline':'true','data-ph':ph||'Tulis catatan…'});
   ed.append(rich(html,'edit'));
@@ -433,7 +846,6 @@ function makeRte(html,ph){
   var run=function(c,v,css){return function(){back();ex(c,v,css)}};
   ['keyup','mouseup','touchend','blur'].forEach(function(ev){ed.addEventListener(ev,keep)});
   ed.addEventListener('paste',function(e){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
-  /* tautan */
   var url=h('input',{type:'text',placeholder:'https://…',autocomplete:'off'});
   var lrow=h('div',{class:'lnk',hidden:true},url,h('button',{type:'button',class:'btn primary',onclick:function(){
     var u=url.value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;
@@ -442,13 +854,11 @@ function makeRte(html,ph){
     else document.execCommand('createLink',false,u);
     url.value='';lrow.hidden=true;keep();
   }},'Pasang'));
-  /* foto */
   var file=h('input',{type:'file',accept:'image/*',hidden:true,onchange:function(e){
     var fl=e.target.files[0];e.target.value='';if(!fl)return;
     if(current&&JSON.stringify(current).length>3.2e6){toast('Foto di lagu ini sudah terlalu banyak.');return}
     toPhoto(fl).then(function(d){back();document.execCommand('insertImage',false,d);keep()}).catch(function(){toast('Gambar tidak bisa dibaca')});
   }});
-  /* rumus matematika (LaTeX, dirender KaTeX) */
   var mi=h('input',{type:'text',placeholder:'Rumus, mis. x^{2}+y^{2}=z^{2}',autocomplete:'off',spellcheck:'false'});
   var dm=h('input',{type:'checkbox'}),pv=h('div',{class:'pv'});
   function upd(){pv.textContent='';if(window.katex){try{window.katex.render(mi.value,pv,{throwOnError:false,displayMode:dm.checked})}catch(e){pv.textContent=mi.value}}else pv.textContent=mi.value}
@@ -474,7 +884,6 @@ function makeRte(html,ph){
     var m=e.target.closest&&e.target.closest('.mth');if(!m)return;
     editing=m;mi.value=m.getAttribute('data-tex');dm.checked=m.hasAttribute('data-d');mrow.hidden=false;upd();mi.focus();
   });
-  /* toolbar */
   var btn=function(label,title,fn){return h('button',{type:'button',title:title,onpointerdown:pd,onmousedown:pd,onclick:fn},label)};
   var clr=function(txt,title,val,cmd){return h('label',{class:'cl',title:title},txt,h('input',{type:'color',value:val,onchange:function(e){back();ex(cmd,e.target.value,1)}}))};
   var sel=h('select',{class:'sel',title:'Gaya paragraf',onchange:function(e){var v=e.target.value;e.target.selectedIndex=0;if(v){back();ex('formatBlock',v)}}},
@@ -491,11 +900,32 @@ function makeRte(html,ph){
     btn('Rumus','Tambah rumus matematika',function(){keep();lrow.hidden=true;editing=null;mi.value='';dm.checked=false;upd();mrow.hidden=!mrow.hidden;if(!mrow.hidden)mi.focus()}),
     btn('</>','Kode satu baris',function(){back();var s=window.getSelection();if(s.rangeCount&&!s.isCollapsed){var r=s.getRangeAt(0),c=document.createElement('code');c.append(r.extractContents());r.insertNode(c);keep()}}),
     btn('Bersihkan','Hapus format',run('removeFormat')),btn('↶','Urungkan',run('undo')),btn('↷','Ulangi',run('redo')),file);
-  return {el:h('div',{class:'rte'},tb1,tb2,lrow,mrow,ed),focus:function(){ed.focus()},get value(){
-    var d=document.createElement('div');d.append(rich(ed.innerHTML,'store'));
-    if(!d.textContent.trim()&&!d.querySelector('img,m'))return '';
-    return d.innerHTML.replace(/(<br>)+$/,'');
-  }};
+
+  var qtr=null;
+  if(quickTrText){
+    var trBtn=h('button',{type:'button',class:'btn sm ghost',onclick:function(){
+      trBtn.disabled=true;trBtn.textContent='Menerjemahkan…';
+      translateText(quickTrText).then(function(res){
+        trBtn.disabled=false;trBtn.textContent='↻ Isi terjemahan otomatis';
+        if(!res||!res.meaning){toast('Gagal mengambil terjemahan otomatis. Cek koneksi.');return}
+        ed.focus();
+        var t=document.createTextNode('"'+res.meaning+'"\n');
+        if(ed.textContent.trim()){ed.append(document.createElement('br'),t)}
+        else{ed.append(t)}
+        keep();toast('Draft terjemahan dimasukkan. Silakan poles dengan bahasamu!');
+      });
+    }},'↻ Isi terjemahan otomatis');
+    qtr=h('div',{class:'quick-tr-box'},h('span',{},'Butuh draft cepat?'),trBtn);
+  }
+  return {
+    el:h('div',{},qtr,h('div',{class:'rte'},tb1,tb2,lrow,mrow,ed)),
+    focus:function(){ed.focus()},
+    get value(){
+      var d=document.createElement('div');d.append(rich(ed.innerHTML,'store'));
+      if(!d.textContent.trim()&&!d.querySelector('img,m'))return '';
+      return d.innerHTML.replace(/(<br>)+$/,'');
+    }
+  };
 }
 window.addEventListener('load',function(){document.querySelectorAll('.mth').forEach(renderMath)});
 
@@ -524,13 +954,15 @@ function openForm(o){
         var fl=e.target.files[0];if(!fl)return;
         toCover(fl).then(function(d){vals[f.name]=d;draw()}).catch(function(){toast('Gambar tidak bisa dibaca')});
       }});
-      var rm=h('button',{type:'button',class:'btn ghost',onclick:function(){vals[f.name]=null;draw()}},'Hapus cover');
+      var rm=h('button',{type:'button',class:'btn ghost sm',onclick:function(){vals[f.name]=null;draw()}},'Hapus cover');
       form.append(prev,h('div',{class:'row'},file,rm));
     }else if(f.type==='rich'){
-      var rt=makeRte(f.value||'',f.placeholder);inputs[f.name]=rt;form.append(rt.el);
+      var rt=makeRte(f.value||'',f.placeholder,f.quickTrText||'');inputs[f.name]=rt;form.append(rt.el);
     }else if(f.type==='select'){
-      var sl=h('select',{id:id,class:'sel',style:'width:100%;height:40px'},f.options.map(function(o){return h('option',{value:o[0]},o[1])}));
+      var sl=h('select',{id:id,class:'sel',style:'width:100%;height:40px'},f.options.map(function(op){return h('option',{value:op[0]},op[1])}));
       sl.value=f.value||'';inputs[f.name]=sl;form.append(sl);
+    }else if(f.type==='date'){
+      var de=h('input',{type:'date',id:id});de.value=f.value||'';inputs[f.name]=de;form.append(de);
     }else{
       var el=f.type==='textarea'
         ?h('textarea',{id:id,rows:f.rows||5,placeholder:f.placeholder||''})
@@ -539,7 +971,7 @@ function openForm(o){
     }
   });
   form.append(h('div',{class:'actions'},
-    h('button',{type:'button',class:'btn',onclick:function(){dlg.close()}},'Batal'),
+    h('button',{type:'button',class:'btn ghost',onclick:function(){dlg.close()}},'Batal'),
     h('button',{type:'submit',class:'btn primary'},o.submit||'Simpan')));
   dlg.append(form);
   dlg.addEventListener('close',function(){dlg.remove()});
@@ -547,7 +979,7 @@ function openForm(o){
   var first=form.querySelector('[contenteditable]')||form.querySelector('input[type=text],textarea');if(first)first.focus();
 }
 
-/* ---------- room dan urutan ---------- */
+/* ---------- room & urutan ---------- */
 var curRoom='',arrange=false;
 try{curRoom=localStorage.getItem(KEY+'-room')||''}catch(e){}
 function ordv(x){return x.ord==null?1e9:x.ord}
@@ -572,7 +1004,7 @@ function moveToRoom(a,rid){
   save();viewHome();
 }
 function addRoom(){
-  openForm({title:'Tambah room',fields:[{name:'name',label:'Nama room',type:'text',required:true,placeholder:'mis. Oktober 2026'}],
+  openForm({title:'Tambah room',fields:[{name:'name',label:'Nama room',type:'text',required:true,placeholder:'mis. Favorit Malam'}],
     onSave:function(v){var r={id:uid(),name:v.name.trim()},no=nextOrd(db.rooms);if(no!=null)r.ord=no;db.rooms.push(r);save();setRoom(r.id)}});
 }
 function editRoom(r){
@@ -588,8 +1020,14 @@ function delRoom(r){
 }
 function gridOf(list){
   return h('div',{class:'grid'},list.map(function(a){
-    var n=db.songs.filter(function(s){return s.albumId===a.id}).length;
-    var el=h('a',{class:'album',href:'#/album/'+a.id},coverEl(a),h('b',{},a.title),h('span',{class:'muted'},(a.artist||'Tanpa artis')+' · '+n+' lagu'));
+    var songs=db.songs.filter(function(s){return s.albumId===a.id});
+    var doneN=songs.filter(function(s){return songStatus(s)==='done'}).length;
+    var el=h('a',{class:'album',href:'#/album/'+a.id},
+      coverEl(a),
+      h('b',{},a.title),
+      h('span',{class:'ameta'},(a.artist||'Tanpa artis')+' · '+songs.length+' lagu'),
+      a.createdAt?h('span',{class:'adate'},fmtShortDate(a.createdAt)):null,
+      songs.length?h('div',{class:'aprog',title:doneN+' dari '+songs.length+' lagu tamat'},h('i',{style:'width:'+Math.round(doneN/songs.length*100)+'%'})):null);
     if(!arrange)return el;
     var i=list.indexOf(a),sl=null;
     if(db.rooms.length){
@@ -603,7 +1041,7 @@ function gridOf(list){
   }));
 }
 
-/* ---------- kamus & kosakata ---------- */
+/* ---------- kamus & mesin terjemahan cepat ---------- */
 var BUILTIN_DICT={
   "i":"saya / aku","i'm":"saya / aku adalah","i've":"saya sudah / pernah","i'll":"saya akan","i'd":"saya akan / lebih suka",
   "you":"kamu / engkau","you're":"kamu adalah","you've":"kamu sudah","you'll":"kamu akan","your":"milikmu","yours":"punyamu",
@@ -653,29 +1091,62 @@ function stemLookup(k){
 }
 function fetchWithTimeout(url,ms){
   var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
-  var tm=ctrl?setTimeout(function(){ctrl.abort()},ms||4500):null;
-  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error('http');return r.json()},function(e){if(tm)clearTimeout(tm);throw e});
+  var tm=ctrl?setTimeout(function(){ctrl.abort()},ms||5000):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error('http '+r.status);return r.json()},function(e){if(tm)clearTimeout(tm);throw e});
+}
+function trCacheKey(text){return String(text||'').trim().replace(/\s+/g,' ').toLowerCase()}
+function getCachedLineTr(text){
+  var k=trCacheKey(text);
+  return (k&&trCache[k]&&trCache[k].t)?trCache[k].t:'';
+}
+async function translateText(text){
+  var clean=String(text||'').trim().replace(/\s+/g,' ');
+  if(!clean)return null;
+  var k=trCacheKey(clean);
+  if(trCache[k]&&trCache[k].t)return {meaning:trCache[k].t,source:'cache'};
+  try{
+    var j=await fetchWithTimeout('https://api.mymemory.translated.net/get?q='+encodeURIComponent(clean.slice(0,480))+'&langpair=en|id',6000);
+    var tr=j&&j.responseData&&j.responseData.translatedText?String(j.responseData.translatedText).trim():'';
+    if(tr&&!/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(tr)){
+      trCache[k]={t:tr,ts:Date.now()};
+      saveTrCache();
+      var extra='';
+      if(Array.isArray(j.matches)){
+        var alts=[];
+        j.matches.forEach(function(m){
+          var t=m&&m.translation?String(m.translation).trim():'';
+          if(t&&t.toLowerCase()!==tr.toLowerCase()&&t.toLowerCase()!==k&&!/MYMEMORY WARNING/i.test(t)&&alts.indexOf(t)<0&&alts.length<2)alts.push(t);
+        });
+        if(alts.length)extra='Arti lain: '+alts.join(' · ');
+      }
+      return {meaning:tr,extra:extra,source:'online'};
+    }
+  }catch(e){}
+  return null;
 }
 function getLocalMeaning(word){
   var k=vocabKey(word);
   var sv=vocabByWord(word);
   if(sv)return {meaning:sv.meaning,pos:sv.pos||'',phonetic:sv.phonetic||'',extra:'',source:'vocab',saved:sv};
   if(dictCache[k]&&dictCache[k].meaning)return Object.assign({source:'cache'},dictCache[k]);
+  var ck=trCacheKey(word);
+  if(trCache[ck]&&trCache[ck].t)return {meaning:trCache[ck].t,pos:'',phonetic:'',extra:'',source:'cache'};
   var st=stemLookup(k);
   if(st)return {meaning:st.meaning,pos:'',phonetic:'',extra:st.base!==k?'Kata dasar: '+st.base:'',source:'builtin'};
   return null;
 }
-async function fetchOnlineMeaning(word){
-  var k=vocabKey(word),enc=encodeURIComponent(cleanWord(word));
+async function fetchOnlineMeaning(word,isLong){
+  if(isLong)return translateText(word);
+  var k=vocabKey(word),enc=encodeURIComponent(cleanWord(word)||word.trim());
   var out={meaning:'',pos:'',phonetic:'',extra:''};
-  var mm=fetchWithTimeout('https://api.mymemory.translated.net/get?q='+enc+'&langpair=en|id',4500).then(function(j){
+  var mm=fetchWithTimeout('https://api.mymemory.translated.net/get?q='+enc+'&langpair=en|id',5000).then(function(j){
     var tr=j&&j.responseData&&j.responseData.translatedText?String(j.responseData.translatedText).trim():'';
     if(tr&&tr.toLowerCase()!==k&&!/MYMEMORY WARNING/i.test(tr))out.meaning=tr;
     if(j&&Array.isArray(j.matches)){
       var alts=[];
       j.matches.forEach(function(m){
         var t=m&&m.translation?String(m.translation).trim():'';
-        if(t&&t.toLowerCase()!==out.meaning.toLowerCase()&&t.toLowerCase()!==k&&alts.indexOf(t)<0&&alts.length<3)alts.push(t);
+        if(t&&t.toLowerCase()!==out.meaning.toLowerCase()&&t.toLowerCase()!==k&&!/MYMEMORY WARNING/i.test(t)&&alts.indexOf(t)<0&&alts.length<3)alts.push(t);
       });
       if(alts.length)out.extra='Arti lain: '+alts.join(', ');
     }
@@ -699,7 +1170,7 @@ function speakWord(w){
   try{
     if(!window.speechSynthesis)return toast('Audio pelafalan tidak didukung browser ini.');
     window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(cleanWord(w));u.lang='en-US';u.rate=0.92;
+    var u=new SpeechSynthesisUtterance(String(w||'').trim());u.lang='en-US';u.rate=0.92;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -728,36 +1199,132 @@ function highlightWordIn(parent,text,word){
   if(idx<text.length)parent.append(text.slice(idx));
 }
 
+/* ---------- state ---------- */
+var current=null,pending=null,held=null,activeWordEl=null;
+var vocabFilter='all',vocabQuery='',flashMode=false,flashIdx=0,flashFlip=false;
+var openLines={}; /* songId -> { lineStart: true } */
+var bulkTrAbort=false,bulkTrRunning=false;
+var wrappedMonth='all',wrappedDay='';
+
 /* ---------- views ---------- */
-var current=null,pending=null,held=null,activeWordEl=null,vocabFilter='all',vocabQuery='',flashMode=false,flashIdx=0,flashFlip=false;
+function renderPulseStrip(){
+  var st=calcStreaks(),xp=calcXP(),due=dueVocabCount();
+  var pct=Math.min(100,Math.round(st.todayCount/Math.max(1,prefs.dailyGoal)*100));
+  var lastSong=prefs.lastSongId?songById(prefs.lastSongId):null;
+  if(!lastSong){
+    lastSong=db.songs.slice().sort(function(a,b){return (songDate(b)||0)-(songDate(a)||0)})[0]||null;
+  }
+  var lastAlbum=lastSong?albumById(lastSong.albumId):null;
+  return h('div',{class:'pulse'},
+    h('div',{class:'pcard dark'},
+      h('div',{class:'pcard-top'},h('span',{},'Streak & Target'),h('a',{href:'#/wrapped',style:'color:#ffff64;text-decoration:none'},'Wrapped →')),
+      h('div',{class:'pcard-val'},'🔥 '+st.current+' hari'),
+      h('div',{class:'small muted',style:'display:flex;justify-content:space-between;align-items:center'},
+        h('span',{},'Hari ini: '+st.todayCount+' / '+prefs.dailyGoal+' aktivitas'),
+        h('button',{type:'button',style:'border:0;background:none;color:#ffff64;font-size:.74rem;font-weight:700;cursor:pointer;padding:0',onclick:function(){
+          var opts=[3,5,10,15],idx=opts.indexOf(prefs.dailyGoal);
+          prefs.dailyGoal=opts[(idx+1)%opts.length];savePrefs();updateNavCount();viewHome();toast('Target harian diubah ke '+prefs.dailyGoal+' aktivitas');
+        }},'Ubah target')),
+      h('div',{class:'pbar'},h('i',{style:'width:'+pct+'%'}))),
+    h('div',{class:'pcard'},
+      h('div',{class:'pcard-top'},h('span',{class:'muted'},'Level '+xp.level),h('span',{class:'muted'},xp.xp+' XP')),
+      h('div',{class:'pcard-val',style:'font-size:1.1rem'},xp.title),
+      h('div',{class:'small muted'},due>0?(due+' kosakata siap diulang'):('+'+xp.nextIn+' XP ke Level '+(xp.level+1))),
+      h('div',{class:'pbar g'},h('i',{style:'width:'+xp.pct+'%'}))),
+    lastSong?h('div',{class:'pcard'},
+      h('a',{class:'pcard-link',href:'#/lagu/'+lastSong.id},
+        h('div',{class:'pcard-top'},h('span',{class:'muted'},'Lanjut Ngulik'),h('span',{class:'muted'},songDate(lastSong)?fmtShortDate(songDate(lastSong)):'')),
+        h('b',{style:'font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},lastSong.title),
+        h('span',{class:'small muted',style:'overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},(lastAlbum?lastAlbum.title+' · ':'')+(lastSong.notes.length)+' catatan'))):null
+  );
+}
+
+function monthStatsSummary(mk){
+  var albums=db.albums.filter(function(a){return (a.createdAt?monthKey(a.createdAt):'none')===mk});
+  var songs=db.songs.filter(function(s){return (s.createdAt?monthKey(s.createdAt):'none')===mk});
+  var vocab=db.vocab.filter(function(v){return (v.createdAt?monthKey(v.createdAt):'none')===mk});
+  var notes=0;
+  db.songs.forEach(function(s){(s.notes||[]).forEach(function(n){var ts=n.createdAt||s.createdAt;if((ts?monthKey(ts):'none')===mk)notes++})});
+  return {albums:albums,songs:songs.length,notes:notes,vocab:vocab.length};
+}
 
 function viewHome(){
   app.textContent='';
   if(curRoom&&curRoom!=='none'&&!roomById(curRoom))curRoom='';
   app.append(h('div',{class:'head'},
-    h('div',{},h('h1',{},'Album'),h('div',{class:'muted'},db.albums.length+' album, '+db.songs.length+' lagu')),
-    h('button',{class:'btn primary',type:'button',onclick:addAlbum},'Tambah album')));
+    h('div',{},h('h1',{},'Album'),h('div',{class:'muted'},db.albums.length+' album · '+db.songs.length+' lagu · '+db.vocab.length+' kosakata')),
+    h('div',{class:'row'},
+      h('button',{class:'btn primary',type:'button',onclick:addAlbum},'+ Tambah album'))));
+
+  if(db.albums.length||db.vocab.length)app.append(renderPulseStrip());
+
+  var segBtn=function(mode,lbl){
+    return h('button',{type:'button',class:prefs.homeGroup===mode?'on':'',onclick:function(){prefs.homeGroup=mode;arrange=false;savePrefs();viewHome()}},lbl);
+  };
+  var toolbar=h('div',{class:'row',style:'justify-content:space-between;margin:0 0 14px'},
+    h('div',{class:'seg',role:'tablist','aria-label':'Pengelompokan album'},
+      segBtn('month','Per Bulan'),
+      segBtn('room','Per Room'),
+      segBtn('all','Semua')),
+    h('div',{class:'row'},
+      prefs.homeGroup!=='month'&&db.albums.length?h('button',{type:'button',class:'btn sm'+(arrange?' primary':' ghost'),onclick:function(){arrange=!arrange;viewHome()}},arrange?'Selesai mengatur':'Atur urutan'):null,
+      h('button',{type:'button',class:'btn sm ghost',onclick:addRoom},'+ Room')));
+  app.append(toolbar);
+
+  if(!db.albums.length&&!db.rooms.length){
+    app.append(h('div',{class:'empty'},'Belum ada album. Tekan "+ Tambah album" untuk mulai.'));return;
+  }
+
+  if(prefs.homeGroup==='month'){
+    var groups={};
+    db.albums.forEach(function(a){
+      var mk=a.createdAt?monthKey(a.createdAt):'none';
+      if(!groups[mk])groups[mk]=[];
+      groups[mk].push(a);
+    });
+    var mkeys=Object.keys(groups).sort(function(a,b){
+      if(a==='none')return 1;if(b==='none')return -1;
+      return b.localeCompare(a);
+    });
+    mkeys.forEach(function(mk){
+      var list=groups[mk].slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+      var st=monthStatsSummary(mk);
+      var metaParts=[list.length+' album'];
+      if(st.songs)metaParts.push(st.songs+' lagu');
+      if(st.notes)metaParts.push(st.notes+' anotasi');
+      if(st.vocab)metaParts.push(st.vocab+' kata');
+      app.append(
+        h('div',{class:'mhead'},
+          h('h2',{},monthLabel(mk)),
+          h('div',{class:'mhead-meta'},
+            h('span',{},metaParts.join(' · ')),
+            mk!=='none'?h('a',{href:'#/wrapped/'+mk},'Wrapped '+monthShortLabel(mk)+' →'):null)),
+        gridOf(list)
+      );
+    });
+    return;
+  }
+
+  if(prefs.homeGroup==='all'){
+    app.append(gridOf(sorted(db.albums)));
+    return;
+  }
+
+  /* room mode */
   var rooms=sorted(db.rooms),r0=roomById(curRoom);
   var chip=function(v,label){return h('button',{type:'button',class:'chip'+(curRoom===v?' on':''),onclick:function(){setRoom(v)}},label)};
   var bar=h('div',{class:'rooms'});
   if(rooms.length)bar.append(chip('','Semua'));
   rooms.forEach(function(r){bar.append(chip(r.id,r.name))});
   if(rooms.length&&db.albums.some(function(a){return !rkey(a)}))bar.append(chip('none','Tanpa room'));
-  bar.append(h('button',{type:'button',class:'chip add',onclick:addRoom},'+ Room'));
   app.append(bar);
-  var ctl=h('div',{class:'row',style:'margin:0 0 20px'});
-  if(db.albums.length)ctl.append(h('button',{type:'button',class:'btn'+(arrange?' primary':''),onclick:function(){arrange=!arrange;viewHome()}},arrange?'Selesai mengatur':'Atur urutan'));
   if(r0){
     var ri=rooms.indexOf(r0);
-    ctl.append(
-      h('button',{type:'button',class:'btn',onclick:function(){editRoom(r0)}},'Ubah nama room'),
-      h('button',{type:'button',class:'btn',title:'Geser room ke kiri',disabled:ri<1,onclick:function(){move(rooms,r0,-1);viewHome()}},'◀ Room'),
-      h('button',{type:'button',class:'btn',title:'Geser room ke kanan',disabled:ri>rooms.length-2,onclick:function(){move(rooms,r0,1);viewHome()}},'Room ▶'),
-      h('button',{type:'button',class:'btn danger',onclick:function(){delRoom(r0)}},'Hapus room'));
-  }
-  if(ctl.childNodes.length)app.append(ctl);
-  if(!db.albums.length&&!rooms.length){
-    app.append(h('div',{class:'empty'},'Belum ada album. Tekan "Tambah album" untuk mulai.'));return;
+    app.append(h('div',{class:'row',style:'margin:0 0 18px'},
+      h('button',{type:'button',class:'btn sm ghost',onclick:function(){editRoom(r0)}},'Ubah nama room'),
+      h('button',{type:'button',class:'btn sm ghost',title:'Geser room ke kiri',disabled:ri<1,onclick:function(){move(rooms,r0,-1);viewHome()}},'◀ Room'),
+      h('button',{type:'button',class:'btn sm ghost',title:'Geser room ke kanan',disabled:ri>rooms.length-2,onclick:function(){move(rooms,r0,1);viewHome()}},'Room ▶'),
+      h('button',{type:'button',class:'btn sm danger',onclick:function(){delRoom(r0)}},'Hapus room')));
   }
   if(!rooms.length){app.append(gridOf(albumsIn('')));return}
   if(curRoom===''){
@@ -770,25 +1337,40 @@ function viewHome(){
     if(rest.length){app.append(h('h2',{},'Tanpa room ('+rest.length+')'));app.append(gridOf(rest))}
   }else{
     var l2=albumsIn(curRoom==='none'?'':curRoom);
-    app.append(l2.length?gridOf(l2):h('div',{class:'empty'},'Belum ada album di room ini. Tekan "Tambah album", atau pindahkan album lewat "Atur urutan".'));
+    app.append(l2.length?gridOf(l2):h('div',{class:'empty'},'Belum ada album di room ini. Tekan "+ Tambah album", atau pindahkan album lewat "Atur urutan".'));
   }
 }
 
 function viewAlbum(a){
   app.textContent='';
   var songs=sorted(db.songs.filter(function(s){return s.albumId===a.id}));
+  var doneN=songs.filter(function(s){return songStatus(s)==='done'}).length;
+  var lastTouched=songs.reduce(function(mx,s){var t=songDate(s)||0;return t>mx?t:mx},a.updatedAt||a.createdAt||0);
   app.append(h('a',{class:'back',href:'#/'},'← Semua album'));
-  app.append(h('div',{class:'ahead'},coverEl(a),h('div',{},
-    h('h1',{},a.title),h('div',{class:'muted'},a.artist||'Tanpa artis'),
+  app.append(h('div',{class:'ahead'},coverEl(a),h('div',{style:'flex:1;min-width:220px'},
+    h('h1',{},a.title),
+    h('div',{class:'muted',style:'font-weight:600'},a.artist||'Tanpa artis'),
+    h('div',{class:'meta-line'},
+      a.createdAt?h('span',{},'Ditambah ',h('b',{},fmtFullDate(a.createdAt))):h('span',{},'Belum bertanggal (atur lewat Ubah album)'),
+      lastTouched?h('span',{},'· Terakhir diulik ',h('b',{},fmtShortDate(lastTouched))):null,
+      songs.length?h('span',{},'· ',h('b',{},doneN+'/'+songs.length),' tamat'):null),
+    songs.length?h('div',{class:'pbar g',style:'max-width:280px;margin-top:8px'},h('i',{style:'width:'+Math.round(doneN/songs.length*100)+'%'})):null,
     h('div',{class:'row',style:'margin-top:14px'},
+      h('button',{class:'btn primary',type:'button',onclick:function(){addSong(a)}},'+ Tambah lagu'),
+      h('button',{class:'btn sm ghost',type:'button',onclick:function(){editAlbum(a)}},'Ubah album'),
       linkBtn(a),
-      h('button',{class:'btn primary',type:'button',onclick:function(){addSong(a)}},'Tambah lagu'),
-      h('button',{class:'btn',type:'button',onclick:function(){editAlbum(a)}},'Ubah album'),
-      h('button',{class:'btn danger',type:'button',onclick:function(){delAlbum(a)}},'Hapus')))));
+      h('button',{class:'btn sm danger',type:'button',onclick:function(){delAlbum(a)}},'Hapus')))));
   if(!songs.length){app.append(h('div',{class:'empty'},'Album ini belum punya lagu.'));return}
-  if(songs.length>1)app.append(h('div',{class:'row',style:'margin:0 0 12px'},h('button',{type:'button',class:'btn'+(arrange?' primary':''),onclick:function(){arrange=!arrange;viewAlbum(a)}},arrange?'Selesai mengatur':'Atur urutan lagu')));
+  if(songs.length>1)app.append(h('div',{class:'row',style:'margin:0 0 12px'},h('button',{type:'button',class:'btn sm'+(arrange?' primary':' ghost'),onclick:function(){arrange=!arrange;viewAlbum(a)}},arrange?'Selesai mengatur':'Atur urutan lagu')));
   app.append(h('ul',{class:'songs'},songs.map(function(s,i){
-    var row=h('a',{href:'#/lagu/'+s.id},h('span',{},s.title),h('span',{class:'muted n'},s.notes.length+' catatan'));
+    var st=songStatus(s),sd=songDate(s);
+    var row=h('a',{href:'#/lagu/'+s.id},
+      h('span',{class:'stitle'},
+        h('i',{class:'dot '+st,title:st==='done'?'Tamat':st==='studying'?'Lagi diulik':'Belum mulai'}),
+        h('span',{},s.title)),
+      h('span',{class:'sright'},
+        sd?h('span',{class:'sdate'},fmtShortDate(sd)):null,
+        h('span',{},s.notes.length+' catatan')));
     if(!arrange||songs.length<2)return h('li',{},row);
     return h('li',{class:'arr'},row,h('div',{class:'ctl'},
       h('button',{class:'btn',type:'button',title:'Naik',disabled:i<1,onclick:function(){move(songs,s,-1);viewAlbum(a)}},'▲'),
@@ -796,6 +1378,7 @@ function viewAlbum(a){
   })));
 }
 
+/* ---------- lyrics helpers ---------- */
 function lineBoundsAt(lyrics,pos){
   var ls=lyrics.lastIndexOf('\n',Math.max(0,pos-1));
   ls=ls<0?0:ls+1;
@@ -809,6 +1392,42 @@ function trimRange(lyrics,a,b){
   b-=t.length-t.replace(/\s+$/,'').length;
   return {start:a,end:b};
 }
+function lineOpenMap(songId){
+  if(!openLines[songId])openLines[songId]={};
+  return openLines[songId];
+}
+function makeLineTransEl(song,ls,le,lineText,lineNotes,autoTr){
+  var box=h('div',{class:'ltrans '+(lineNotes.length?'user':'auto')});
+  if(lineNotes.length){
+    lineNotes.forEach(function(n){
+      var txt=plain(n.text,260);
+      box.append(h('div',{class:'lt-row'},
+        h('span',{class:'lt-txt'},h('span',{class:'lt-tag'},'Catatanmu'),txt),
+        h('span',{class:'lt-acts'},
+          h('button',{type:'button',class:'lt-btn',onclick:function(){openSheet(n.id)}},'Buka'))));
+    });
+  }
+  if(autoTr){
+    box.append(h('div',{class:'lt-row'},
+      h('span',{class:'lt-txt'},h('span',{class:'lt-tag'},'Terjemahan'),autoTr),
+      h('span',{class:'lt-acts'},
+        !lineNotes.length?h('button',{type:'button',class:'lt-btn',onclick:function(){
+          var tr=trimRange(song.lyrics,ls,le);
+          var note={id:uid(),start:tr.start,end:tr.end,quote:song.lyrics.slice(tr.start,tr.end),text:'"'+autoTr+'"',createdAt:Date.now()};
+          song.notes.push(note);touchSong(song);
+          logActivity('note_add',song.title,{sub:note.quote,refId:note.id,songId:song.id,albumId:song.albumId});
+          save();viewSong(song);toast('Terjemahan disimpan sebagai anotasi!');
+        }},'Simpan jadi catatan'):null,
+        h('button',{type:'button',class:'lt-btn',onclick:function(){
+          if(navigator.clipboard)navigator.clipboard.writeText(autoTr).then(function(){toast('Terjemahan disalin')}).catch(function(){});
+        }},'Salin'),
+        !prefs.bilingual?h('button',{type:'button',class:'lt-btn',onclick:function(){
+          delete lineOpenMap(song.id)[ls];var lyr=$('#lyrics');if(lyr)renderLyrics(song,lyr);
+        }},'Tutup'):null)));
+  }
+  return box;
+}
+
 function renderLyrics(song,el){
   el.textContent='';
   var text=song.lyrics||'';
@@ -816,6 +1435,8 @@ function renderLyrics(song,el){
   var cleanNotes=[],lastEnd=0;
   notes.forEach(function(n){if(n.start>=lastEnd&&n.end>n.start&&n.end<=text.length){cleanNotes.push(n);lastEnd=n.end}});
   var lines=text.split('\n'),offset=0;
+  var omap=lineOpenMap(song.id);
+
   lines.forEach(function(line){
     var ls=offset,le=ls+line.length;offset=le+1;
     if(!line.trim()){
@@ -832,13 +1453,80 @@ function renderLyrics(song,el){
       pos=e;
     });
     if(pos<le)appendClickableWords(ltxt,text.slice(pos,le),ls,le,line);
+
+    var cachedTr=getCachedLineTr(line);
+    var isOpen=!!omap[ls];
+    var trBtn=h('button',{type:'button',class:'lact'+(isOpen?' tr-on':''),'data-tr':'1','data-ls':ls,'data-le':le,'data-line':line,
+      title:'Terjemahkan baris ini ke Indonesia', 'aria-label':'Terjemahkan baris ini'},'文A');
+    var spkBtn=h('button',{type:'button',class:'lact','data-spk':'1','data-line':line,
+      title:'Dengarkan baris ini', 'aria-label':'Dengarkan baris ini'},'🔊');
     var act=h('button',{type:'button',class:'lact'+(lineNotes.length?' has':''),'data-ls':ls,'data-le':le,
       title:lineNotes.length?'Lihat atau ubah anotasi baris ini':'Tambah anotasi baris ini',
       'aria-label':lineNotes.length?'Lihat anotasi baris ini':'Tambah anotasi baris ini'},
       lineNotes.length?'✎ '+lineNotes.length:'+');
-    el.append(h('div',{class:'lline','data-ls':ls,'data-le':le},ltxt,act));
+    el.append(h('div',{class:'lline','data-ls':ls,'data-le':le},ltxt,h('span',{class:'lacts'+(lineNotes.length||isOpen?' has':'')},trBtn,spkBtn,act)));
+
+    /* Sibling .ltrans element: outside .lline so lyricOffset() remains 100% accurate! */
+    var showBox=(prefs.bilingual&&(lineNotes.length||cachedTr))||(isOpen&&(lineNotes.length||cachedTr));
+    if(showBox){
+      el.append(makeLineTransEl(song,ls,le,line,lineNotes,cachedTr));
+    }
   });
 }
+
+function toggleLineTranslate(song,ls,le,lineText){
+  var omap=lineOpenMap(song.id);
+  var cached=getCachedLineTr(lineText);
+  if(omap[ls]&&cached){delete omap[ls];renderLyrics(song,$('#lyrics'));return}
+  omap[ls]=true;
+  if(cached){renderLyrics(song,$('#lyrics'));return}
+  toast('Menerjemahkan baris…',1600);
+  translateText(lineText).then(function(res){
+    if(!current||current.id!==song.id)return;
+    if(!res||!res.meaning){delete omap[ls];toast('Gagal menerjemahkan baris. Cek koneksi atau coba lagi.');return}
+    var lyr=$('#lyrics');
+    if(lyr)renderLyrics(song,lyr);
+  });
+}
+
+async function translateAllLines(song,statusEl,btnEl){
+  if(bulkTrRunning){bulkTrAbort=true;return}
+  var lines=song.lyrics.split('\n'),seen={},todo=[];
+  lines.forEach(function(line){
+    var t=line.trim();
+    if(!t||t.length<2||/^\[.*\]$/.test(t))return;
+    var k=trCacheKey(t);
+    if(seen[k]||getCachedLineTr(t))return;
+    seen[k]=1;todo.push(t);
+  });
+  prefs.bilingual=true;savePrefs();
+  if(!todo.length){
+    viewSong(song);
+    toast('Semua baris sudah ada terjemahannya!');
+    return;
+  }
+  bulkTrRunning=true;bulkTrAbort=false;
+  btnEl.textContent='■ Stop ('+todo.length+')';
+  var done=0,fail=0;
+  for(var i=0;i<todo.length;i++){
+    if(bulkTrAbort||!current||current.id!==song.id)break;
+    statusEl.textContent='Menerjemahkan '+done+'/'+todo.length+'…';
+    btnEl.textContent='■ Stop ('+(todo.length-i)+')';
+    var res=await translateText(todo[i]);
+    if(res&&res.meaning)done++;else fail++;
+    var lyr=$('#lyrics');
+    if(lyr&&current&&current.id===song.id)renderLyrics(song,lyr);
+    if(i<todo.length-1&&!bulkTrAbort)await new Promise(function(r){setTimeout(r,260)});
+  }
+  bulkTrRunning=false;
+  if(current&&current.id===song.id){
+    btnEl.textContent='文A Terjemahkan Semua';
+    statusEl.textContent=done?('Selesai: '+done+' baris diterjemahkan'+(fail?' ('+fail+' gagal)':'')):(fail?'Gagal mengambil terjemahan otomatis':'');
+    viewSong(song);
+  }
+  if(done)toast(done+' baris diterjemahkan & disimpan di cache!');
+}
+
 function annotateLine(song,ls,le){
   var t=trimRange(song.lyrics,ls,le);
   if(t.end<=t.start)return;
@@ -862,35 +1550,77 @@ function annotateRange(song,start,end){
     return;
   }
   var quote=song.lyrics.slice(t.start,t.end);
-  openForm({title:'Anotasi: '+(quote.length>56?quote.slice(0,56)+'…':quote),
-    fields:[{name:'text',label:'Terjemahan / penjelasan ulang versi saya',type:'rich',required:true,placeholder:'Tulis arti, parafrasa versi kamu, penjelasan kata, atau tata bahasanya'}],
+  var prefill=getCachedLineTr(quote)?('"'+getCachedLineTr(quote)+'"<br>'):'';
+  openForm({title:'Anotasi: '+(quote.length>54?quote.slice(0,54)+'…':quote),
+    fields:[{name:'text',label:'Terjemahan / penjelasan ulang versi saya',type:'rich',value:prefill,required:true,quickTrText:quote,placeholder:'Tulis arti, parafrasa versi kamu, penjelasan kata, atau tata bahasanya'}],
     onSave:function(v){
-      var note={id:uid(),start:t.start,end:t.end,quote:quote,text:v.text.trim()};
+      var now=Date.now();
+      var note={id:uid(),start:t.start,end:t.end,quote:quote,text:v.text.trim(),createdAt:now,updatedAt:now};
       song.notes.push(note);
+      touchSong(song);
+      logActivity('note_add',song.title,{sub:quote,refId:note.id,songId:song.id,albumId:song.albumId,ts:now});
       save();
       var sel=window.getSelection();if(sel)sel.removeAllRanges();
       $('#selbar').hidden=true;pending=null;
       viewSong(song);openSheet(note.id);
-      toast('Anotasi disimpan');
+      toast('Anotasi disimpan (+1 aktivitas 🔥)');
     }});
+}
+
+function setSongStatus(song,st){
+  var old=songStatus(song);
+  song.status=st;song.studiedAt=Date.now();song.updatedAt=Date.now();
+  if(st==='done'&&old!=='done'){
+    logActivity('song_done','Tamat: '+song.title,{refId:song.id,songId:song.id,albumId:song.albumId});
+    toast('Mantap! "'+song.title+'" ditandai tamat 🎉');
+  }
+  save();viewSong(song);
 }
 
 function viewSong(s){
   current=s;
-  var a=albumById(s.albumId);
+  prefs.lastSongId=s.id;savePrefs();
+  var a=albumById(s.albumId),st=songStatus(s);
   app.textContent='';
-  app.append(h('a',{class:'back',href:a?'#/album/'+a.id:'#/'},'← '+(a?a.title:'Semua album')));
-  app.append(h('div',{class:'shead'},a?coverEl(a):null,h('div',{},
-    h('h1',{},s.title),h('div',{class:'muted'},a?a.artist:''),
-    h('div',{class:'row',style:'margin-top:14px'},
+  app.append(h('a',{class:'back focus-only-hide',href:a?'#/album/'+a.id:'#/'},'← '+(a?a.title:'Semua album')));
+  var statusBar=h('div',{class:'status-row'},
+    [['todo','Belum'],['studying','Lagi diulik'],['done','✓ Tamat']].map(function(o){
+      return h('button',{type:'button',class:'schip '+o[0]+(st===o[0]?' on':''),onclick:function(){setSongStatus(s,o[0])}},o[1]);
+    }));
+  app.append(h('div',{class:'shead'},a?coverEl(a):null,h('div',{style:'flex:1;min-width:220px'},
+    h('h1',{},s.title),
+    h('div',{class:'muted',style:'font-weight:600'},a?a.artist:''),
+    h('div',{class:'meta-line'},
+      s.createdAt?h('span',{},'Ditambah ',h('b',{},fmtFullDate(s.createdAt))):null,
+      s.studiedAt?h('span',{},(s.createdAt?'· ':'')+'Terakhir diulik ',h('b',{},fmtShortDate(s.studiedAt))):null,
+      h('span',{},'· ',h('b',{},s.notes.length),' catatan')),
+    statusBar,
+    h('div',{class:'row focus-only-hide',style:'margin-top:12px'},
       linkBtn(a),
-      h('button',{class:'btn',type:'button',onclick:function(){editSong(s)}},'Ubah lagu'),
-      h('button',{class:'btn vocab-jump',type:'button',onclick:function(){location.hash='#/kosakata'}},'Daftar Kosakata ('+db.vocab.length+')'),
-      h('button',{class:'btn danger',type:'button',onclick:function(){delSong(s)}},'Hapus')))));
-  app.append(h('p',{class:'hint'},'Klik kata bahasa Inggris untuk melihat artinya & simpan ke Daftar Kosakata. Klik tombol + di kanan baris atau blok lirik untuk menambahkan anotasi/penjelasan ulang versimu.'));
-  app.append(h('div',{class:'legend'},
-    h('span',{},h('i',{class:'sw-note'}),'Sudah dianotasi (klik untuk baca/ubah)'),
-    h('span',{},h('i',{class:'sw-vocab'}),'Tersimpan di Daftar Kosakata')));
+      h('button',{class:'btn sm ghost',type:'button',onclick:function(){editSong(s)}},'Ubah lagu'),
+      h('button',{class:'btn sm ghost',type:'button',onclick:toggleFocusMode},'Mode Fokus'),
+      h('button',{class:'btn sm vocab-jump ghost',type:'button',onclick:function(){location.hash='#/kosakata'}},'Kosakata ('+db.vocab.length+')'),
+      h('button',{class:'btn sm danger',type:'button',onclick:function(){delSong(s)}},'Hapus')))));
+
+  var trStatusEl=h('span',{class:'tbar-status'});
+  var trAllBtn=h('button',{type:'button',class:'btn sm ghost',onclick:function(){translateAllLines(s,trStatusEl,trAllBtn)}},bulkTrRunning?'■ Stop':'文A Terjemahkan Semua');
+  var biBtn=h('button',{type:'button',class:'btn sm'+(prefs.bilingual?' active':' primary'),onclick:function(){
+    prefs.bilingual=!prefs.bilingual;savePrefs();
+    biBtn.className='btn sm'+(prefs.bilingual?' active':' primary');
+    biBtn.textContent=prefs.bilingual?'⇄ Terjemahan: ON':'⇄ Tampilkan Terjemahan';
+    renderLyrics(s,$('#lyrics'));
+    toast(prefs.bilingual?'Mode bilingual aktif: catatan & terjemahan tampil di bawah baris':'Mode bilingual disembunyikan',2200);
+  }},prefs.bilingual?'⇄ Terjemahan: ON':'⇄ Tampilkan Terjemahan');
+
+  app.append(h('div',{class:'tbar'},
+    h('div',{class:'tbar-grp'},biBtn,trAllBtn),
+    trStatusEl));
+  app.append(h('div',{class:'legend focus-only-hide'},
+    h('span',{},h('i',{class:'sw-note'}),'Anotasi kamu'),
+    h('span',{},h('i',{class:'sw-vocab'}),'Di Kosakata'),
+    h('span',{},h('i',{class:'sw-tr'}),'Terjemahan inline'),
+    h('span',{},'Shortcut: ',h('span',{class:'kbd'},'T'),' bilingual · ',h('span',{class:'kbd'},'F'),' fokus')));
+
   var lyr=h('div',{class:'lyrics',id:'lyrics'});
   app.append(lyr);renderLyrics(s,lyr);
   lyr.addEventListener('click',function(e){
@@ -899,6 +1629,14 @@ function viewSong(s){
     var act=e.target.closest&&e.target.closest('.lact');
     if(act){
       e.preventDefault();closeWordPop();
+      if(act.getAttribute('data-tr')){
+        toggleLineTranslate(s,Number(act.getAttribute('data-ls')),Number(act.getAttribute('data-le')),act.getAttribute('data-line')||'');
+        return;
+      }
+      if(act.getAttribute('data-spk')){
+        speakWord(act.getAttribute('data-line')||'');
+        return;
+      }
       annotateLine(s,Number(act.getAttribute('data-ls')),Number(act.getAttribute('data-le')));
       return;
     }
@@ -909,11 +1647,8 @@ function viewSong(s){
       e.preventDefault();
       var lsAttr=w.getAttribute('data-ls'),leAttr=w.getAttribute('data-le');
       openWordPop(w.getAttribute('data-w'),{
-        anchor:w,
-        song:s,
-        context:w.getAttribute('data-ctx')||'',
-        lineStart:lsAttr!==''?Number(lsAttr):null,
-        lineEnd:leAttr!==''?Number(leAttr):null
+        anchor:w,song:s,context:w.getAttribute('data-ctx')||'',
+        lineStart:lsAttr!==''?Number(lsAttr):null,lineEnd:leAttr!==''?Number(leAttr):null
       });
     }
   });
@@ -922,14 +1657,24 @@ function viewSong(s){
     var m=e.target.closest&&e.target.closest('mark.note');if(m){e.preventDefault();openSheet(m.getAttribute('data-id'))}
   });
   if(s.notes.length){
-    app.append(h('h2',{},'Semua catatan ('+s.notes.length+')'));
-    app.append(h('ul',{class:'nlist'},s.notes.slice().sort(function(a,b){return a.start-b.start}).map(function(n){
-      return h('li',{},h('button',{type:'button',onclick:function(){closeWordPop();openSheet(n.id)}},h('span',{class:'q'},n.quote),h('span',{class:'t'},plain(n.text))));
+    app.append(h('h2',{class:'focus-only-hide'},'Semua catatan ('+s.notes.length+')'));
+    app.append(h('ul',{class:'nlist focus-only-hide'},s.notes.slice().sort(function(a,b){return a.start-b.start}).map(function(n){
+      return h('li',{},h('button',{type:'button',onclick:function(){closeWordPop();openSheet(n.id)}},
+        h('span',{class:'q'},n.quote),
+        h('span',{class:'t'},plain(n.text)),
+        n.createdAt?h('span',{class:'ndate'},fmtFullDate(n.createdAt)):null));
     })));
   }
 }
 
-/* ---------- notes (annotation) & word lookup ---------- */
+function toggleFocusMode(){
+  var on=document.body.classList.toggle('focus-mode');
+  $('#focus-exit').hidden=!on;
+  toast(on?'Mode Fokus aktif. Tekan F atau tombol kanan atas untuk keluar.':'Keluar dari Mode Fokus',2200);
+}
+$('#focus-exit').addEventListener('click',toggleFocusMode);
+
+/* ---------- selection & word lookup ---------- */
 function textLenIn(root,node,off){
   var r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length;
 }
@@ -939,6 +1684,7 @@ function lyricOffset(lyr,node,off){
   if(!lineEl||!lyr.contains(lineEl)){
     if(node===lyr){
       var ch=lyr.children[off];
+      while(ch&&!ch.classList.contains('lline'))ch=ch.nextElementSibling;
       if(ch)return Number(ch.getAttribute('data-ls'))||0;
       return current?current.lyrics.length:0;
     }
@@ -954,12 +1700,15 @@ function lyricOffset(lyr,node,off){
 }
 document.addEventListener('selectionchange',function(){
   var lyr=$('#lyrics'),bar=$('#selbar'),dbtn=$('#seldict');
-  if(!lyr||!current){return}
+  if(!lyr||!current)return;
   var hide=function(){bar.hidden=true;pending=null};
   var sel=window.getSelection();
   if(!sel||!sel.rangeCount||sel.isCollapsed)return hide();
   var r=sel.getRangeAt(0);
   if(!lyr.contains(r.startContainer)||!lyr.contains(r.endContainer))return hide();
+  /* Ignore selections inside inline translation boxes */
+  var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+  if(sc&&sc.closest&&sc.closest('.ltrans'))return hide();
   var a=lyricOffset(lyr,r.startContainer,r.startOffset),b=lyricOffset(lyr,r.endContainer,r.endOffset);
   if(b<a){var tmp=a;a=b;b=tmp}
   var t=trimRange(current.lyrics,a,b);
@@ -968,8 +1717,9 @@ document.addEventListener('selectionchange',function(){
   var snippet=current.lyrics.slice(a,b).replace(/\s+/g,' ');
   pending={start:a,end:b};
   $('#selprev').textContent=snippet;
-  var wc=snippet.split(/\s+/).filter(Boolean).length;
-  dbtn.hidden=!(wc>=1&&wc<=4&&/[A-Za-z]/.test(snippet));
+  /* Now "Arti" works for ANY length (word, phrase, line, or stanza!) */
+  dbtn.hidden=!/[A-Za-z]/.test(snippet);
+  dbtn.textContent=snippet.split(/\s+/).length<=4?'Arti':'Terjemahkan';
   bar.hidden=false;
 });
 $('#selbar').addEventListener('pointerdown',function(e){e.preventDefault();held=pending});
@@ -984,9 +1734,10 @@ $('#seldict').addEventListener('click',function(){
   if(!p||!current)return;
   var phrase=current.lyrics.slice(p.start,p.end).replace(/\s+/g,' ').trim();
   var lb=lineBoundsAt(current.lyrics,p.start);
+  var wc=phrase.split(/\s+/).filter(Boolean).length;
   var wEl=window.getSelection().anchorNode;
   var anchor=wEl&&wEl.nodeType===1?wEl:(wEl&&wEl.parentElement);
-  openWordPop(phrase,{anchor:anchor,song:current,context:lb.text,lineStart:lb.start,lineEnd:lb.end,isPhrase:phrase.indexOf(' ')>=0});
+  openWordPop(phrase,{anchor:anchor,song:current,context:lb.text,lineStart:p.start,lineEnd:p.end,isPhrase:phrase.indexOf(' ')>=0,isLong:wc>4});
 });
 
 function closeWordPop(){
@@ -998,17 +1749,12 @@ function positionWordPop(wp,anchor){
     wp.style.left='';wp.style.top='';wp.style.bottom='';wp.style.transform='';
     return;
   }
-  var r=anchor.getBoundingClientRect();
-  var w=360,margin=14;
-  wp.style.transform='none';
-  wp.style.bottom='auto';
+  var r=anchor.getBoundingClientRect(),w=380,margin=14;
+  wp.style.transform='none';wp.style.bottom='auto';
   var left=Math.max(margin,Math.min(window.innerWidth-w-margin,r.left+r.width/2-w/2));
   wp.style.left=left+'px';
-  var top=r.bottom+10;
-  var estH=wp.offsetHeight||280;
-  if(top+estH>window.innerHeight-margin){
-    top=Math.max(margin,r.top-estH-10);
-  }
+  var top=r.bottom+10,estH=wp.offsetHeight||280;
+  if(top+estH>window.innerHeight-margin)top=Math.max(margin,r.top-estH-10);
   wp.style.top=top+'px';
 }
 function refreshWordMarks(word){
@@ -1019,7 +1765,7 @@ function refreshWordMarks(word){
 }
 function openWordPop(rawWord,opts){
   opts=opts||{};
-  var clean=opts.isPhrase?rawWord.trim():cleanWord(rawWord);
+  var clean=opts.isPhrase||opts.isLong?rawWord.trim():cleanWord(rawWord);
   if(!clean)return;
   closeWordPop();
   if(opts.anchor&&opts.anchor.classList&&opts.anchor.classList.contains('w')){
@@ -1027,8 +1773,8 @@ function openWordPop(rawWord,opts){
   }
   var wp=$('#wordpop');wp.textContent='';
   var reqId=uid();wp.setAttribute('data-req',reqId);
-  var existing=vocabByWord(clean);
-  var local=getLocalMeaning(clean);
+  var existing=!opts.isLong?vocabByWord(clean):null;
+  var local=!opts.isLong?getLocalMeaning(clean):(getCachedLineTr(clean)?{meaning:getCachedLineTr(clean),source:'cache'}:null);
   var userEdited=false;
   var meta={pos:(local&&local.pos)||'',phonetic:(local&&local.phonetic)||''};
 
@@ -1036,46 +1782,69 @@ function openWordPop(rawWord,opts){
   var ipaEl=h('span',{hidden:!meta.phonetic},meta.phonetic);
   var spkBtn=h('button',{type:'button',class:'wp-spk',title:'Dengarkan pelafalan',onclick:function(){speakWord(clean)}},'🔊 Dengar');
   var statusEl=h('div',{class:'wp-status'+(existing?' ok':'')},
-    existing?'✓ Sudah ada di Daftar Kosakata':(local?(local.source==='cache'?'Arti dari riwayat kamus (Indonesia)':local.source==='builtin'?'Arti cepat (Indonesia) — memuat detail…':'Arti bahasa Indonesia'):'Mencari arti bahasa Indonesia…'));
-  var inputEl=h('input',{type:'text',class:'wp-input',id:'wp-meaning',placeholder:'Tulis atau koreksi arti bahasa Indonesia…',value:(local&&local.meaning)||'',autocomplete:'off'});
+    existing?'✓ Sudah ada di Daftar Kosakata':(local?(local.source==='cache'?'Terjemahan dari cache lokal':local.source==='builtin'?'Arti cepat — memuat detail…':'Arti bahasa Indonesia'):'Mencari terjemahan bahasa Indonesia…'));
+  var inputEl=opts.isLong
+    ?h('textarea',{class:'wp-ta',rows:3,placeholder:'Terjemahan bahasa Indonesia…'})
+    :h('input',{type:'text',class:'wp-input',id:'wp-meaning',placeholder:'Tulis atau koreksi arti bahasa Indonesia…',value:(local&&local.meaning)||'',autocomplete:'off'});
+  if(opts.isLong&&local&&local.meaning)inputEl.value=local.meaning;
   inputEl.addEventListener('input',function(){userEdited=true});
   var extraEl=h('p',{class:'wp-extra',hidden:!(local&&local.extra)},(local&&local.extra)||'');
-  var saveBtn=h('button',{type:'button',class:'btn vocab-save',id:'wp-save-btn'},existing?'Perbarui Daftar Kosakata':'Simpan ke Daftar Kosakata');
-  var delBtn=h('button',{type:'button',class:'btn danger',hidden:!existing,id:'wp-del-btn',onclick:function(){
-    if(!existing)return;
-    db.vocab=db.vocab.filter(function(v){return v!==existing});
-    save();refreshWordMarks(clean);
-    existing=null;saveBtn.textContent='Simpan ke Daftar Kosakata';delBtn.hidden=true;var bt=app.querySelector('.shead .vocab-jump');if(bt)bt.textContent='Daftar Kosakata ('+db.vocab.length+')';
-    statusEl.className='wp-status';statusEl.textContent='Dihapus dari Daftar Kosakata';
-    toast('"'+clean+'" dihapus dari Daftar Kosakata');
-  }},'Hapus');
 
-  saveBtn.addEventListener('click',function(){
-    var meaning=inputEl.value.trim();
-    if(!meaning){inputEl.focus();toast('Isi arti bahasa Indonesia terlebih dahulu');return}
-    var song=opts.song||current;
-    if(existing){
-      existing.meaning=meaning;
-      existing.pos=meta.pos||existing.pos||'';
-      existing.phonetic=meta.phonetic||existing.phonetic||'';
-      if(opts.context&&!existing.context)existing.context=opts.context;
+  var saveBtn=null,delBtn=null;
+  if(!opts.isLong){
+    saveBtn=h('button',{type:'button',class:'btn vocab-save',id:'wp-save-btn'},existing?'Perbarui Kosakata':'Simpan ke Kosakata');
+    delBtn=h('button',{type:'button',class:'btn danger',hidden:!existing,id:'wp-del-btn',onclick:function(){
+      if(!existing)return;
+      db.vocab=db.vocab.filter(function(v){return v!==existing});
       save();refreshWordMarks(clean);
-      statusEl.className='wp-status ok';statusEl.textContent='✓ Kosakata diperbarui';
-      toast('"'+clean+'" diperbarui di Daftar Kosakata');
-    }else{
-      var item={id:uid(),word:clean,meaning:meaning,pos:meta.pos||'',phonetic:meta.phonetic||'',
-        context:opts.context||'',songId:song?song.id:'',songTitle:song?song.title:'',
-        note:'',mastered:false,createdAt:Date.now()};
-      db.vocab.unshift(item);existing=item;
-      save();refreshWordMarks(clean);
-      saveBtn.textContent='Perbarui Daftar Kosakata';delBtn.hidden=false;
-      statusEl.className='wp-status ok';statusEl.textContent='✓ Tersimpan di Daftar Kosakata';
-      toast('"'+clean+'" disimpan ke Daftar Kosakata');
-    }
-    var btnTop=app.querySelector('.shead .vocab-jump');
-    if(btnTop)btnTop.textContent='Daftar Kosakata ('+db.vocab.length+')';
-  });
-  inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveBtn.click()}});
+      existing=null;saveBtn.textContent='Simpan ke Kosakata';delBtn.hidden=true;
+      var bt=app.querySelector('.shead .vocab-jump');if(bt)bt.textContent='Kosakata ('+db.vocab.length+')';
+      statusEl.className='wp-status';statusEl.textContent='Dihapus dari Daftar Kosakata';
+      toast('"'+clean+'" dihapus dari Daftar Kosakata');
+    }},'Hapus');
+    saveBtn.addEventListener('click',function(){
+      var meaning=inputEl.value.trim();
+      if(!meaning){inputEl.focus();toast('Isi arti bahasa Indonesia terlebih dahulu');return}
+      var song=opts.song||current,now=Date.now();
+      if(existing){
+        existing.meaning=meaning;existing.pos=meta.pos||existing.pos||'';existing.phonetic=meta.phonetic||existing.phonetic||'';
+        if(opts.context&&!existing.context)existing.context=opts.context;
+        if(song)touchSong(song);
+        save();refreshWordMarks(clean);
+        statusEl.className='wp-status ok';statusEl.textContent='✓ Kosakata diperbarui';
+        toast('"'+clean+'" diperbarui di Daftar Kosakata');
+      }else{
+        var item={id:uid(),word:clean,meaning:meaning,pos:meta.pos||'',phonetic:meta.phonetic||'',
+          context:opts.context||'',songId:song?song.id:'',songTitle:song?song.title:'',
+          note:'',mastered:false,createdAt:now,dueAt:now,interval:0,ease:2.5,reps:0};
+        db.vocab.unshift(item);existing=item;
+        if(song)touchSong(song);
+        logActivity('vocab_add',clean+' — '+meaning,{sub:song?song.title:'',refId:item.id,songId:song?song.id:'',albumId:song?song.albumId:'',ts:now});
+        save();refreshWordMarks(clean);
+        saveBtn.textContent='Perbarui Kosakata';delBtn.hidden=false;
+        statusEl.className='wp-status ok';statusEl.textContent='✓ Tersimpan di Daftar Kosakata';
+        toast('"'+clean+'" disimpan (+1 aktivitas 🔥)');
+      }
+      var btnTop=app.querySelector('.shead .vocab-jump');
+      if(btnTop)btnTop.textContent='Kosakata ('+db.vocab.length+')';
+    });
+    inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveBtn.click()}});
+  }else{
+    saveBtn=h('button',{type:'button',class:'btn primary',onclick:function(){
+      var tr=inputEl.value.trim();if(!tr)return toast('Terjemahan masih kosong');
+      var sg=opts.song||current;if(!sg)return;
+      var rg=trimRange(sg.lyrics,opts.lineStart,opts.lineEnd);
+      if(sg.notes.some(function(n){return rg.start<n.end&&rg.end>n.start})){
+        closeWordPop();annotateRange(sg,rg.start,rg.end);return;
+      }
+      var now=Date.now();
+      var note={id:uid(),start:rg.start,end:rg.end,quote:sg.lyrics.slice(rg.start,rg.end),text:'"'+tr+'"',createdAt:now,updatedAt:now};
+      sg.notes.push(note);touchSong(sg);
+      logActivity('note_add',sg.title,{sub:note.quote,refId:note.id,songId:sg.id,albumId:sg.albumId,ts:now});
+      save();closeWordPop();viewSong(sg);openSheet(note.id);
+      toast('Terjemahan disimpan sebagai anotasi!');
+    }},'Simpan jadi anotasi');
+  }
 
   wp.append(
     h('div',{class:'wp-head'},
@@ -1086,18 +1855,19 @@ function openWordPop(rawWord,opts){
     statusEl,
     inputEl,
     extraEl,
-    opts.context?h('div',{class:'wp-ctx'},opts.context):null,
+    (opts.context&&!opts.isLong)?h('div',{class:'wp-ctx'},opts.context):null,
     h('div',{class:'wp-actions'},saveBtn,delBtn),
     (opts.song&&opts.lineStart!=null&&opts.lineEnd!=null&&opts.lineEnd>opts.lineStart)
       ?h('div',{class:'wp-note-link'},h('button',{type:'button',class:'btn ghost',id:'wp-annot-btn',onclick:function(){
-        var sg=opts.song,ls=opts.lineStart,le=opts.lineEnd;closeWordPop();annotateLine(sg,ls,le);
-      }},'✎ Anotasi baris ini')):null
+        var sg=opts.song,ls=opts.lineStart,le=opts.lineEnd,isL=opts.isLong;closeWordPop();
+        if(isL)annotateRange(sg,ls,le);else annotateLine(sg,ls,le);
+      }},opts.isLong?'✎ Buka editor catatan':'✎ Anotasi baris ini')):null
   );
   wp.hidden=false;
   positionWordPop(wp,opts.anchor);
 
   if(!existing||!existing.phonetic||!existing.pos){
-    fetchOnlineMeaning(clean).then(function(res){
+    fetchOnlineMeaning(clean,opts.isLong).then(function(res){
       if(wp.hidden||wp.getAttribute('data-req')!==reqId)return;
       if(!res){
         if(!inputEl.value.trim()){
@@ -1112,9 +1882,9 @@ function openWordPop(rawWord,opts){
       if(res.phonetic){meta.phonetic=res.phonetic;ipaEl.textContent=res.phonetic;ipaEl.hidden=false}
       if(res.extra){extraEl.textContent=res.extra;extraEl.hidden=false}
       if(!userEdited&&!existing&&res.meaning){
-        if(!inputEl.value.trim()||local&&local.source==='builtin'){
+        if(!inputEl.value.trim()||(local&&local.source==='builtin')){
           inputEl.value=res.meaning;
-          statusEl.textContent='Arti bahasa Indonesia (bisa diubah sebelum disimpan)';
+          statusEl.textContent='Terjemahan bahasa Indonesia (bisa diubah sebelum disimpan)';
         }
       }
       positionWordPop(wp,opts.anchor);
@@ -1143,24 +1913,64 @@ function openSheet(id){
   var canExpand=(n.start>lb.start||n.end<lb.end)&&n.quote.indexOf('\n')<0&&
     !song.notes.some(function(x){return x.id!==n.id&&lb.start<x.end&&lb.end>x.start});
   var sh=$('#sheet');sh.textContent='';
-  sh.append(qEl,h('div',{class:'t rt'},rich(n.text)),
+  sh.append(
+    h('div',{class:'sh-head'},
+      h('span',{class:'sh-lbl'},'Catatan'),
+      n.createdAt?h('span',{class:'sh-date'},fmtFullDate(n.createdAt)):null),
+    qEl,
+    h('div',{class:'t rt'},rich(n.text)),
     h('div',{class:'row'},
-      h('button',{class:'btn',type:'button',onclick:function(){
-        openForm({title:'Ubah catatan',fields:[{name:'text',label:'Terjemahan / penjelasan ulang versi saya',type:'rich',value:n.text,required:true}],
-          onSave:function(v){n.text=v.text.trim();save();viewSong(song);openSheet(id)}});
+      h('button',{class:'btn sm',type:'button',onclick:function(){
+        openForm({title:'Ubah catatan',fields:[{name:'text',label:'Terjemahan / penjelasan ulang versi saya',type:'rich',value:n.text,required:true,quickTrText:n.quote}],
+          onSave:function(v){
+            n.text=v.text.trim();n.updatedAt=Date.now();touchSong(song);
+            logActivity('note_edit',song.title,{sub:n.quote,refId:n.id,songId:song.id,albumId:song.albumId,id:'ne-'+n.id+'-'+dayKey(Date.now()),coalesce:true});
+            save();viewSong(song);openSheet(id);
+          }});
       }},'Ubah'),
-      canExpand?h('button',{class:'btn ghost',type:'button',onclick:function(){
+      canExpand?h('button',{class:'btn sm ghost',type:'button',onclick:function(){
         var tr=trimRange(song.lyrics,lb.start,lb.end);
-        n.start=tr.start;n.end=tr.end;n.quote=song.lyrics.slice(tr.start,tr.end);
+        n.start=tr.start;n.end=tr.end;n.quote=song.lyrics.slice(tr.start,tr.end);n.updatedAt=Date.now();
         save();viewSong(song);openSheet(id);toast('Anotasi diperluas ke 1 baris penuh');
-      }},'Perluas ke 1 baris'):null,
-      h('button',{class:'btn danger',type:'button',onclick:function(){
+      }},'Perluas 1 baris'):null,
+      h('button',{class:'btn sm danger',type:'button',onclick:function(){
         if(!confirm('Hapus catatan ini?'))return;
         song.notes=song.notes.filter(function(x){return x.id!==id});
         save();closeSheet();viewSong(song);
       }},'Hapus'),
-      h('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Tutup')));
+      h('button',{class:'btn sm ghost',type:'button',onclick:closeSheet},'Tutup')));
   sh.hidden=false;
+}
+
+/* ---------- SM-2 lightweight spaced repetition ---------- */
+function applyReview(v,rating){
+  /* rating: 0 = lupa (10m), 1 = lumayan (1-3d), 2 = hafal (exponential) */
+  var now=Date.now();
+  var ease=v.ease||2.5,interval=v.interval||0,reps=v.reps||0;
+  if(rating===0){
+    reps=0;interval=0;ease=Math.max(1.3,ease-0.2);
+    v.dueAt=now+10*60*1000;v.mastered=false;
+  }else if(rating===1){
+    reps=reps+1;interval=interval<1?1:Math.max(2,Math.round(interval*1.3));
+    v.dueAt=now+interval*DAY;v.mastered=interval>=7;
+  }else{
+    reps=reps+1;
+    if(interval<1)interval=3;
+    else if(interval<4)interval=7;
+    else interval=Math.min(180,Math.round(interval*ease));
+    ease=Math.min(3.2,ease+0.1);
+    v.dueAt=now+interval*DAY;v.mastered=true;
+  }
+  v.ease=ease;v.interval=interval;v.reps=reps;v.lastReviewedAt=now;
+  logActivity('vocab_review','Review flashcard',{id:'rv-'+dayKey(now),coalesce:true,sub:'Mengulas kosakata'});
+  if(rating===2)logActivity('vocab_master','Hafal: '+v.word,{refId:v.id,songId:v.songId||''});
+  return interval;
+}
+function nextIntervalLabel(v,rating){
+  var ease=v.ease||2.5,iv=v.interval||0;
+  if(rating===0)return '10 menit';
+  if(rating===1)return (iv<1?1:Math.max(2,Math.round(iv*1.3)))+' hr';
+  return (iv<1?3:(iv<4?7:Math.min(180,Math.round(iv*ease))))+' hr';
 }
 
 /* ---------- Daftar Kosakata view ---------- */
@@ -1175,14 +1985,16 @@ function addVocabForm(existing){
       {name:'note',label:'Catatan belajar (opsional)',type:'textarea',rows:3,value:existing?existing.note||'':'',placeholder:'Sinonim, cara pakai, atau tips mengingat'}
     ],
     onSave:function(v){
-      var w=v.word.trim(),m=v.meaning.trim();
+      var w=v.word.trim(),m=v.meaning.trim(),now=Date.now();
       if(existing){
         existing.word=w;existing.meaning=m;existing.pos=v.pos.trim();existing.context=v.context.trim();existing.note=v.note.trim();
         save();viewVocab();toast('Kosakata diperbarui');
       }else{
         var dup=vocabByWord(w);
         if(dup){dup.meaning=m;if(v.pos.trim())dup.pos=v.pos.trim();if(v.context.trim())dup.context=v.context.trim();if(v.note.trim())dup.note=v.note.trim();save();viewVocab();toast('"'+w+'" diperbarui di Daftar Kosakata');return}
-        db.vocab.unshift({id:uid(),word:w,meaning:m,pos:v.pos.trim(),phonetic:'',context:v.context.trim(),songId:'',songTitle:'',note:v.note.trim(),mastered:false,createdAt:Date.now()});
+        var item={id:uid(),word:w,meaning:m,pos:v.pos.trim(),phonetic:'',context:v.context.trim(),songId:'',songTitle:'',note:v.note.trim(),mastered:false,createdAt:now,dueAt:now,interval:0,ease:2.5,reps:0};
+        db.vocab.unshift(item);
+        logActivity('vocab_add',w+' — '+m,{refId:item.id,ts:now});
         save();viewVocab();toast('"'+w+'" ditambahkan ke Daftar Kosakata');
       }
     }
@@ -1191,9 +2003,9 @@ function addVocabForm(existing){
 function exportVocabCsv(){
   if(!db.vocab.length)return toast('Daftar Kosakata masih kosong');
   var esc=function(s){return '"'+String(s||'').replace(/"/g,'""')+'"'};
-  var rows=[['Kata Inggris','Arti Indonesia','Jenis Kata','Pelafalan','Konteks Lirik','Lagu','Status','Catatan'].join(',')];
+  var rows=[['Kata Inggris','Arti Indonesia','Jenis Kata','Pelafalan','Konteks Lirik','Lagu','Tanggal Disimpan','Status','Catatan'].join(',')];
   db.vocab.forEach(function(v){
-    rows.push([v.word,v.meaning,v.pos||'',v.phonetic||'',v.context||'',v.songTitle||'',v.mastered?'Hafal':'Belajar',v.note||''].map(esc).join(','));
+    rows.push([v.word,v.meaning,v.pos||'',v.phonetic||'',v.context||'',v.songTitle||'',v.createdAt?fmtFullDate(v.createdAt):'',v.mastered?'Hafal':'Belajar',v.note||''].map(esc).join(','));
   });
   var blob=new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
   var a=h('a',{href:URL.createObjectURL(blob),download:'daftar-kosakata.csv'});
@@ -1203,82 +2015,25 @@ function viewVocab(){
   app.textContent='';
   var total=db.vocab.length;
   var mastered=db.vocab.filter(function(v){return v.mastered}).length;
+  var due=dueVocabCount();
   app.append(h('div',{class:'head'},
-    h('div',{},h('h1',{},'Daftar Kosakata'),h('div',{class:'muted'},total+' kata tersimpan · '+mastered+' sudah hafal · '+(total-mastered)+' perlu belajar')),
+    h('div',{},h('h1',{},'Daftar Kosakata'),h('div',{class:'muted'},total+' kata · '+due+' siap diulang · '+mastered+' hafal')),
     h('div',{class:'row'},
-      h('button',{type:'button',class:'btn'+(flashMode?' primary':''),onclick:function(){flashMode=!flashMode;flashIdx=0;flashFlip=false;viewVocab()}},flashMode?'Tampilan Daftar':'Mode Flashcard'),
-      h('button',{type:'button',class:'btn ghost',onclick:exportVocabCsv},'Unduh CSV'),
-      h('button',{type:'button',class:'btn primary',onclick:function(){addVocabForm()}},'+ Tambah kata'))));
+      h('button',{type:'button',class:'btn'+(flashMode?' active':' primary'),onclick:function(){
+        flashMode=!flashMode;flashIdx=0;flashFlip=false;
+        if(flashMode&&due>0&&vocabFilter==='all')vocabFilter='due';
+        viewVocab();
+      }},flashMode?'Tampilan Daftar':'▶ Mode Flashcard'),
+      h('button',{type:'button',class:'btn sm ghost',onclick:exportVocabCsv},'CSV'),
+      h('button',{type:'button',class:'btn sm ghost',onclick:function(){addVocabForm()}},'+ Tambah kata'))));
   if(!total){
-    app.append(h('div',{class:'empty'},'Belum ada kosakata tersimpan. Buka lagu, klik kata bahasa Inggris mana pun, lalu tekan "Simpan ke Daftar Kosakata".'));
+    app.append(h('div',{class:'empty'},'Belum ada kosakata tersimpan. Buka lagu, klik kata bahasa Inggris mana pun, lalu tekan "Simpan ke Kosakata".'));
     return;
   }
-  var q=vocabQuery.toLowerCase();
-  var filtered=db.vocab.filter(function(v){
-    if(vocabFilter==='todo'&&v.mastered)return false;
-    if(vocabFilter==='done'&&!v.mastered)return false;
-    if(q){
-      var hay=(v.word+' '+v.meaning+' '+(v.songTitle||'')+' '+(v.context||'')+' '+(v.note||'')).toLowerCase();
-      if(hay.indexOf(q)<0)return false;
-    }
-    return true;
-  });
-  var searchEl=h('input',{type:'text',placeholder:'Cari kata, arti, atau judul lagu…',value:vocabQuery,autocomplete:'off'});
-  var chip=function(id,lbl){return h('button',{type:'button',class:'chip'+(vocabFilter===id?' on':''),onclick:function(){vocabFilter=id;flashIdx=0;flashFlip=false;viewVocab()}},lbl)};
-  var listWrap=h('div',{id:'vlist-wrap'});
-  app.append(h('div',{class:'vtools'},searchEl,chip('all','Semua ('+total+')'),chip('todo','Perlu belajar ('+(total-mastered)+')'),chip('done','Sudah hafal ('+mastered+')')));
-  app.append(listWrap);
-
-  function renderList(items){
-    listWrap.textContent='';
-    if(!items.length){listWrap.append(h('div',{class:'empty'},'Tidak ada kosakata yang cocok dengan filter ini.'));return}
-    if(flashMode){
-      if(flashIdx>=items.length)flashIdx=0;
-      if(flashIdx<0)flashIdx=items.length-1;
-      var cur=items[flashIdx];
-      var fc=h('div',{class:'fcard',tabindex:'0',role:'button',onclick:function(){flashFlip=!flashFlip;renderList(items)}},
-        h('div',{class:'fcard-hint'},'Kartu '+(flashIdx+1)+' dari '+items.length+(cur.mastered?' · ✓ Sudah hafal':' · Perlu belajar')),
-        h('div',{class:'fw'},cur.word),
-        cur.phonetic?h('div',{class:'muted'},cur.phonetic):null,
-        flashFlip?h('div',{class:'fm'},cur.meaning):h('div',{class:'fcard-hint'},'Klik kartu untuk membuka arti bahasa Indonesia'),
-        (flashFlip&&cur.context)?h('div',{class:'fctx'},'"'+cur.context+'"'):null,
-        (flashFlip&&cur.note)?h('div',{class:'muted'},cur.note):null);
-      fc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flashFlip=!flashFlip;renderList(items)}});
-      listWrap.append(fc,h('div',{class:'row',style:'justify-content:center'},
-        h('button',{type:'button',class:'btn ghost',onclick:function(){flashIdx--;flashFlip=false;renderList(items)}},'← Sebelumnya'),
-        h('button',{type:'button',class:'btn ghost',onclick:function(){speakWord(cur.word)}},'🔊 Dengar'),
-        h('button',{type:'button',class:'btn'+(cur.mastered?'':' primary'),onclick:function(){cur.mastered=!cur.mastered;save();viewVocab()}},cur.mastered?'Tandai belum hafal':'Tandai sudah hafal'),
-        h('button',{type:'button',class:'btn ghost',onclick:function(){flashIdx++;flashFlip=false;renderList(items)}},'Berikutnya →')));
-      return;
-    }
-    var grid=h('div',{class:'vlist'});
-    items.forEach(function(v){
-      var ctxEl=null;
-      if(v.context){ctxEl=h('div',{class:'vcard-ctx'});highlightWordIn(ctxEl,v.context,v.word)}
-      var songLink=v.songId&&songById(v.songId)?h('a',{href:'#/lagu/'+v.songId},'Dari lagu: '+(v.songTitle||songById(v.songId).title)):(v.songTitle?h('span',{},'Lagu: '+v.songTitle):null);
-      grid.append(h('div',{class:'vcard'+(v.mastered?' done':'')},
-        h('div',{class:'vcard-top'},
-          h('div',{},
-            h('div',{class:'vcard-w'},v.word,' ',h('button',{type:'button',class:'wp-spk',onclick:function(){speakWord(v.word)}},'🔊')),
-            h('div',{class:'vcard-m'},v.meaning)),
-          v.pos?h('span',{class:'wp-pos'},v.pos):null),
-        ctxEl,
-        v.note?h('div',{class:'muted',style:'font-size:.88rem'},v.note):null,
-        h('div',{class:'vcard-meta'},
-          v.phonetic?h('span',{},v.phonetic):null,
-          songLink,
-          h('span',{},v.mastered?'✓ Sudah hafal':'Belum hafal')),
-        h('div',{class:'vcard-actions'},
-          h('button',{type:'button',class:'btn'+(v.mastered?'':' primary'),onclick:function(){v.mastered=!v.mastered;save();viewVocab()}},v.mastered?'Belum hafal':'Sudah hafal'),
-          h('button',{type:'button',class:'btn ghost',onclick:function(){addVocabForm(v)}},'Ubah'),
-          h('button',{type:'button',class:'btn danger',onclick:function(){if(!confirm('Hapus "'+v.word+'" dari Daftar Kosakata?'))return;db.vocab=db.vocab.filter(function(x){return x!==v});save();viewVocab()}},'Hapus'))));
-    });
-    listWrap.append(grid);
-  }
-  searchEl.addEventListener('input',function(){
-    vocabQuery=searchEl.value;
-    var nq=vocabQuery.toLowerCase();
-    var sub=db.vocab.filter(function(v){
+  function filterItems(qStr){
+    var nq=(qStr||'').toLowerCase();
+    return db.vocab.filter(function(v){
+      if(vocabFilter==='due'&&!isDue(v))return false;
       if(vocabFilter==='todo'&&v.mastered)return false;
       if(vocabFilter==='done'&&!v.mastered)return false;
       if(nq){
@@ -1287,31 +2042,462 @@ function viewVocab(){
       }
       return true;
     });
-    flashIdx=0;flashFlip=false;renderList(sub);
+  }
+  var searchEl=h('input',{type:'text',placeholder:'Cari kata, arti, atau judul lagu…',value:vocabQuery,autocomplete:'off'});
+  var chip=function(id,lbl){return h('button',{type:'button',class:'chip'+(vocabFilter===id?' on':''),onclick:function(){vocabFilter=id;flashIdx=0;flashFlip=false;viewVocab()}},lbl)};
+  var grpBtn=function(mode,lbl){return h('button',{type:'button',class:prefs.vocabGroup===mode?'on':'',onclick:function(){prefs.vocabGroup=mode;savePrefs();viewVocab()}},lbl)};
+  var listWrap=h('div',{id:'vlist-wrap'});
+  app.append(h('div',{class:'vtools'},
+    searchEl,
+    chip('due','Siap diulang ('+due+')'),
+    chip('all','Semua ('+total+')'),
+    chip('todo','Belajar ('+(total-mastered)+')'),
+    chip('done','Hafal ('+mastered+')'),
+    !flashMode?h('div',{class:'seg',style:'margin-left:auto'},grpBtn('all','Urut baru'),grpBtn('month','Per Bulan')):null));
+  app.append(listWrap);
+
+  function renderVocabCard(v){
+    var ctxEl=null;
+    if(v.context){ctxEl=h('div',{class:'vcard-ctx'});highlightWordIn(ctxEl,v.context,v.word)}
+    var songLink=v.songId&&songById(v.songId)?h('a',{href:'#/lagu/'+v.songId},v.songTitle||songById(v.songId).title):(v.songTitle?h('span',{},v.songTitle):null);
+    var dv=isDue(v);
+    return h('div',{class:'vcard'+(v.mastered?' done':'')+(dv&&!v.mastered?' due-card':'')},
+      h('div',{class:'vcard-top'},
+        h('div',{},
+          h('div',{class:'vcard-w'},v.word,' ',h('button',{type:'button',class:'wp-spk',onclick:function(){speakWord(v.word)}},'🔊')),
+          h('div',{class:'vcard-m'},v.meaning)),
+        h('div',{class:'row',style:'gap:6px'},
+          dv?h('span',{class:'due-pill'},'Siap diulang'):null,
+          v.pos?h('span',{class:'wp-pos'},v.pos):null)),
+      ctxEl,
+      v.note?h('div',{class:'muted small'},v.note):null,
+      h('div',{class:'vcard-meta'},
+        v.createdAt?h('span',{},fmtShortDate(v.createdAt)):null,
+        v.phonetic?h('span',{},v.phonetic):null,
+        songLink,
+        h('span',{},v.mastered?'✓ Hafal':'Belajar'),
+        v.interval?h('span',{},'Interval: '+v.interval+' hr'):null),
+      h('div',{class:'vcard-actions'},
+        h('button',{type:'button',class:'btn'+(v.mastered?' ghost':' primary'),onclick:function(){
+          v.mastered=!v.mastered;
+          if(v.mastered){v.dueAt=Date.now()+14*DAY;v.interval=Math.max(7,v.interval||7);logActivity('vocab_master','Hafal: '+v.word,{refId:v.id,songId:v.songId||''});}
+          else{v.dueAt=Date.now();v.interval=0;}
+          save();viewVocab();
+        }},v.mastered?'Belum hafal':'✓ Sudah hafal'),
+        h('button',{type:'button',class:'btn ghost',onclick:function(){addVocabForm(v)}},'Ubah'),
+        h('button',{type:'button',class:'btn danger',onclick:function(){if(!confirm('Hapus "'+v.word+'" dari Daftar Kosakata?'))return;db.vocab=db.vocab.filter(function(x){return x!==v});save();viewVocab()}},'Hapus')));
+  }
+
+  function renderList(items){
+    listWrap.textContent='';
+    if(!items.length){
+      listWrap.append(h('div',{class:'empty'},vocabFilter==='due'?'Semua kosakata sudah direview untuk hari ini! Mantap 🎉':'Tidak ada kosakata yang cocok dengan filter ini.'));
+      return;
+    }
+    if(flashMode){
+      if(flashIdx>=items.length)flashIdx=0;
+      if(flashIdx<0)flashIdx=items.length-1;
+      var cur=items[flashIdx];
+      var rate=function(r){
+        var iv=applyReview(cur,r);
+        save();
+        toast(r===0?'Oke, muncul lagi 10 menit lagi':r===1?'Lumayan! Ulang '+iv+' hari lagi':'Mantap! Hafal ('+iv+' hr lagi)',1900);
+        flashFlip=false;
+        if(vocabFilter==='due'){
+          var rem=filterItems(vocabQuery);
+          if(flashIdx>=rem.length)flashIdx=0;
+          viewVocab();
+        }else{
+          flashIdx++;renderList(items);
+        }
+      };
+      var fc=h('div',{class:'fcard',tabindex:'0',role:'button',onclick:function(){flashFlip=!flashFlip;renderList(items)}},
+        h('div',{class:'fcard-hint'},'Kartu '+(flashIdx+1)+' dari '+items.length+(cur.pos?' · '+cur.pos:'')),
+        h('div',{class:'fw'},cur.word),
+        cur.phonetic?h('div',{class:'muted'},cur.phonetic):null,
+        flashFlip?h('div',{class:'fm'},cur.meaning):h('div',{class:'fcard-hint'},'Klik kartu atau tekan Space untuk membuka arti'),
+        (flashFlip&&cur.context)?h('div',{class:'fctx'},'"'+cur.context+'"'):null,
+        (flashFlip&&cur.note)?h('div',{class:'muted small'},cur.note):null);
+      fc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flashFlip=!flashFlip;renderList(items)}});
+      listWrap.append(
+        fc,
+        flashFlip?h('div',{class:'srs-row'},
+          h('button',{type:'button',class:'srs-btn again',onclick:function(){rate(0)}},'Lupa (1)',h('small',{},nextIntervalLabel(cur,0))),
+          h('button',{type:'button',class:'srs-btn good',onclick:function(){rate(1)}},'Lumayan (2)',h('small',{},nextIntervalLabel(cur,1))),
+          h('button',{type:'button',class:'srs-btn easy',onclick:function(){rate(2)}},'Hafal! (3)',h('small',{},nextIntervalLabel(cur,2)))):null,
+        h('div',{class:'row',style:'justify-content:center;margin-top:8px'},
+          h('button',{type:'button',class:'btn sm ghost',onclick:function(){flashIdx--;flashFlip=false;renderList(items)}},'← Sebelumnya'),
+          h('button',{type:'button',class:'btn sm ghost',onclick:function(){speakWord(cur.word)}},'🔊 Dengar (R)'),
+          h('button',{type:'button',class:'btn sm ghost',onclick:function(){flashIdx++;flashFlip=false;renderList(items)}},'Berikutnya →')),
+        h('p',{class:'hint',style:'text-align:center;margin:10px auto 0'},'Shortcut: ',h('span',{class:'kbd'},'Space'),' balik · ',h('span',{class:'kbd'},'1'),'/',h('span',{class:'kbd'},'2'),'/',h('span',{class:'kbd'},'3'),' nilai · ',h('span',{class:'kbd'},'R'),' dengar'));
+      window._flashActive={cur:cur,flip:function(){flashFlip=!flashFlip;renderList(items)},rate:rate,isFlipped:function(){return flashFlip},nav:function(d){flashIdx+=d;flashFlip=false;renderList(items)}};
+      return;
+    }
+    window._flashActive=null;
+    if(prefs.vocabGroup==='month'){
+      var groups={};
+      items.forEach(function(v){var mk=v.createdAt?monthKey(v.createdAt):'none';if(!groups[mk])groups[mk]=[];groups[mk].push(v)});
+      Object.keys(groups).sort(function(a,b){if(a==='none')return 1;if(b==='none')return -1;return b.localeCompare(a)}).forEach(function(mk){
+        listWrap.append(h('div',{class:'mhead'},h('h2',{},monthLabel(mk)),h('div',{class:'mhead-meta'},groups[mk].length+' kata')));
+        var g=h('div',{class:'vlist'});
+        groups[mk].forEach(function(v){g.append(renderVocabCard(v))});
+        listWrap.append(g);
+      });
+      return;
+    }
+    var grid=h('div',{class:'vlist'});
+    items.forEach(function(v){grid.append(renderVocabCard(v))});
+    listWrap.append(grid);
+  }
+  searchEl.addEventListener('input',function(){
+    vocabQuery=searchEl.value;flashIdx=0;flashFlip=false;renderList(filterItems(vocabQuery));
   });
-  renderList(filtered);
+  renderList(filterItems(vocabQuery));
 }
+
+/* ---------- Wrapped view & PNG Card generator ---------- */
+function gatherWrappedData(period){
+  /* period: 'all' or 'YYYY-MM' */
+  var inPeriod=function(ts){
+    if(period==='all')return true;
+    return ts&&monthKey(ts)===period;
+  };
+  var albums=db.albums.filter(function(a){return inPeriod(a.createdAt)});
+  var songs=db.songs.filter(function(s){return inPeriod(s.createdAt)||inPeriod(s.studiedAt)});
+  var notes=0,songScore={},artistScore={};
+  function addSongScore(s,pts){
+    if(!s)return;
+    songScore[s.id]=(songScore[s.id]||0)+pts;
+    var a=albumById(s.albumId);
+    if(a&&a.artist)artistScore[a.artist]=(artistScore[a.artist]||0)+pts;
+  }
+  db.songs.forEach(function(s){
+    (s.notes||[]).forEach(function(n){
+      var ts=n.createdAt||s.createdAt;
+      if(inPeriod(ts)){notes++;addSongScore(s,3)}
+    });
+  });
+  var vocab=db.vocab.filter(function(v){return inPeriod(v.createdAt)});
+  vocab.forEach(function(v){if(v.songId)addSongScore(songById(v.songId),2)});
+
+  var evs=allLogEvents().filter(function(e){return inPeriod(e.ts)});
+  var reviews=0,mastered=0,hours={},dayMap={};
+  evs.forEach(function(e){
+    var dk=dayKey(e.ts);dayMap[dk]=(dayMap[dk]||0)+(e.count||1);
+    var hr=new Date(e.ts).getHours();hours[hr]=(hours[hr]||0)+(e.count||1);
+    if(e.type==='vocab_review')reviews+=(e.count||1);
+    if(e.type==='vocab_master')mastered++;
+    if(e.songId)addSongScore(songById(e.songId),1);
+  });
+  /* Include timestamped items missing from logs */
+  albums.forEach(function(a){if(a.createdAt){var dk=dayKey(a.createdAt);dayMap[dk]=dayMap[dk]||1}});
+  db.songs.forEach(function(s){
+    if(inPeriod(s.createdAt)){var dk=dayKey(s.createdAt);dayMap[dk]=dayMap[dk]||1;addSongScore(s,1)}
+    (s.notes||[]).forEach(function(n){if(inPeriod(n.createdAt)){var dk=dayKey(n.createdAt);dayMap[dk]=dayMap[dk]||1}});
+  });
+  vocab.forEach(function(v){if(inPeriod(v.createdAt)){var dk=dayKey(v.createdAt);dayMap[dk]=dayMap[dk]||1}});
+
+  var topSongs=Object.keys(songScore).map(function(id){return {song:songById(id),score:songScore[id]}}).filter(function(x){return x.song}).sort(function(a,b){return b.score-a.score}).slice(0,5);
+  var topArtists=Object.keys(artistScore).map(function(name){return {name:name,score:artistScore[name]}}).sort(function(a,b){return b.score-a.score}).slice(0,5);
+  var peakHour=null,peakCount=0;
+  Object.keys(hours).forEach(function(hr){if(hours[hr]>peakCount){peakCount=hours[hr];peakHour=Number(hr)}});
+  var totalAct=Object.keys(dayMap).reduce(function(s,k){return s+dayMap[k]},0);
+  var activeDays=Object.keys(dayMap).length;
+  var masteredTotal=Math.max(mastered,vocab.filter(function(v){return v.mastered}).length);
+
+  var persona='Penjelajah Lirik Baru',personaSub='Mulai kumpulkan album & catatan pertamamu!';
+  if(totalAct>0){
+    if(notes>=vocab.length&&notes>=5){persona='Analis Lirik Garis Keras';personaSub='Jago membedah makna & nuansa tiap baris.'}
+    else if(vocab.length>notes&&vocab.length>=5){persona='Kolektor Kosakata';personaSub='Lirik jadi ladang kosakata baru buatmu.'}
+    else if(reviews>=15){persona='Flashcard Speedrunner';personaSub='Konsisten ngulang sampai nempel di kepala!'}
+    else if(peakHour!=null&&(peakHour>=22||peakHour<=4)){persona='Night Owl Ngulik';personaSub='Ide & terjemahan terbaik muncul tengah malam.'}
+    else if(albums.length>=3){persona='Kurator Album';personaSub='Rajin mengoleksi & mengelompokkan album.'}
+    else{persona='Pemburu Makna';personaSub='Pelan-pelan tapi pasti makin jago bahasa Inggris.'}
+  }
+  return {
+    period:period,albums:albums.length,songs:songs.length,notes:notes,vocab:vocab.length,
+    reviews:reviews,mastered:masteredTotal,totalAct:totalAct,activeDays:activeDays,
+    topSongs:topSongs,topArtists:topArtists,peakHour:peakHour,dayMap:dayMap,
+    events:evs,persona:persona,personaSub:personaSub,streaks:calcStreaks()
+  };
+}
+function availableMonths(){
+  var set={};
+  set[monthKey(Date.now())]=1;
+  db.albums.forEach(function(a){if(a.createdAt)set[monthKey(a.createdAt)]=1});
+  db.songs.forEach(function(s){if(s.createdAt)set[monthKey(s.createdAt)]=1;(s.notes||[]).forEach(function(n){if(n.createdAt)set[monthKey(n.createdAt)]=1})});
+  db.vocab.forEach(function(v){if(v.createdAt)set[monthKey(v.createdAt)]=1});
+  db.logs.forEach(function(b){if(/^\d{4}-\d{2}$/.test(b.id))set[b.id]=1});
+  return Object.keys(set).sort(function(a,b){return b.localeCompare(a)});
+}
+function heatLevel(n){
+  if(!n)return '';
+  if(n<=1)return 'l1';
+  if(n<=3)return 'l2';
+  if(n<=6)return 'l3';
+  return 'l4';
+}
+function downloadWrappedPng(data){
+  var c=document.createElement('canvas');c.width=1080;c.height=1350;
+  var x=c.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,1080,1350);
+  /* subtle yellow glow */
+  var g=x.createRadialGradient(900,180,40,900,180,520);
+  g.addColorStop(0,'rgba(255,255,100,0.28)');g.addColorStop(1,'rgba(255,255,100,0)');
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  /* top badge */
+  x.fillStyle='#ffff64';x.fillRect(72,82,290,48);
+  x.fillStyle='#000';x.font='900 26px Inter,system-ui,sans-serif';
+  x.fillText('CATATAN LIRIK',92,115);
+  /* period title */
+  x.fillStyle='#ffff64';x.font='800 30px Inter,system-ui,sans-serif';
+  x.fillText('WRAPPED · '+(data.period==='all'?'SEPANJANG WAKTU':monthLabel(data.period).toUpperCase()),72,196);
+  x.fillStyle='#fff';x.font='900 66px Inter,system-ui,sans-serif';
+  x.fillText(data.persona,72,280);
+  x.fillStyle='#b8b8b8';x.font='500 30px Inter,system-ui,sans-serif';
+  x.fillText(data.personaSub.slice(0,52),72,332);
+  /* big stat cards */
+  var stats=[
+    ['ALBUM',data.albums],['LAGU',data.songs],
+    ['ANOTASI',data.notes],['KOSAKATA',data.vocab],
+    ['HARI AKTIF',data.activeDays],['STREAK TERBAIK',data.streaks.best+' hr']
+  ];
+  stats.forEach(function(st,i){
+    var col=i%2,row=Math.floor(i/2);
+    var bx=72+col*480,by=400+row*180;
+    x.fillStyle='#141414';x.fillRect(bx,by,456,154);
+    x.strokeStyle='#2c2c2c';x.lineWidth=2;x.strokeRect(bx,by,456,154);
+    x.fillStyle='#ffff64';x.font='900 62px Inter,system-ui,sans-serif';
+    x.fillText(String(st[1]),bx+28,by+86);
+    x.fillStyle='#bdbdbd';x.font='700 22px Inter,system-ui,sans-serif';
+    x.fillText(st[0],bx+28,by+126);
+  });
+  /* top songs */
+  if(data.topSongs.length){
+    x.fillStyle='#ffff64';x.font='800 24px Inter,system-ui,sans-serif';
+    x.fillText('TOP LAGU PALING DIULIK',72,1000);
+    data.topSongs.slice(0,3).forEach(function(ts,i){
+      x.fillStyle='#fff';x.font='800 34px Inter,system-ui,sans-serif';
+      x.fillText((i+1)+'. '+ts.song.title.slice(0,36),72,1060+i*56);
+    });
+  }
+  x.fillStyle='#666';x.font='600 22px Inter,system-ui,sans-serif';
+  x.fillText('Dibuat dengan Catatan Lirik · '+fmtFullDate(Date.now()),72,1280);
+  var a=document.createElement('a');
+  a.href=c.toDataURL('image/png');
+  a.download='wrapped-catatan-lirik-'+(data.period||'all')+'.png';
+  document.body.append(a);a.click();a.remove();
+  toast('Kartu Wrapped (.png) berhasil diunduh!');
+}
+
+function viewWrapped(monthParam){
+  if(monthParam)wrappedMonth=monthParam;
+  var months=availableMonths();
+  if(wrappedMonth!=='all'&&months.indexOf(wrappedMonth)<0)wrappedMonth='all';
+  var data=gatherWrappedData(wrappedMonth);
+  var xp=calcXP();
+  app.textContent='';
+
+  app.append(h('div',{class:'head'},
+    h('div',{},h('h1',{},'Wrapped'),h('div',{class:'muted'},'Ringkasan perjalanan ngulik lirik & kosakata kamu')),
+    h('div',{class:'row'},
+      h('button',{type:'button',class:'btn primary',onclick:function(){downloadWrappedPng(data)}},'↓ Unduh Kartu (.png)'))));
+
+  /* period pills */
+  var pills=h('div',{class:'rooms'});
+  pills.append(h('button',{type:'button',class:'chip'+(wrappedMonth==='all'?' on':''),onclick:function(){wrappedMonth='all';wrappedDay='';location.hash='#/wrapped'}},'Sepanjang Waktu'));
+  months.forEach(function(mk){
+    pills.append(h('button',{type:'button',class:'chip'+(wrappedMonth===mk?' on':''),onclick:function(){wrappedMonth=mk;wrappedDay='';location.hash='#/wrapped/'+mk}},monthShortLabel(mk)));
+  });
+  app.append(pills);
+
+  /* Hero card */
+  app.append(h('div',{class:'whero'},
+    h('span',{class:'whero-eyebrow'},'Wrapped · '+(wrappedMonth==='all'?'Sepanjang Waktu':monthLabel(wrappedMonth))),
+    h('h1',{},data.persona),
+    h('div',{class:'whero-persona'},data.personaSub),
+    h('div',{class:'wstats'},
+      h('div',{class:'wstat'},h('b',{},data.albums),h('span',{},'Album')),
+      h('div',{class:'wstat'},h('b',{},data.songs),h('span',{},'Lagu')),
+      h('div',{class:'wstat'},h('b',{},data.notes),h('span',{},'Anotasi')),
+      h('div',{class:'wstat'},h('b',{},data.vocab),h('span',{},'Kosakata Baru')),
+      h('div',{class:'wstat'},h('b',{},data.mastered),h('span',{},'Hafal')),
+      h('div',{class:'wstat'},h('b',{},data.totalAct),h('span',{},'Total Aktivitas')))));
+
+  /* Heatmap + Insights */
+  var hcard=h('div',{class:'wcard'},
+    h('h3',{},
+      h('span',{},wrappedMonth==='all'?'Aktivitas 12 Minggu Terakhir':'Kalender '+monthLabel(wrappedMonth)),
+      wrappedDay?h('button',{type:'button',class:'btn sm ghost',onclick:function(){wrappedDay='';viewWrapped()}},'Reset filter'):null));
+
+  if(wrappedMonth==='all'){
+    var grid=h('div',{class:'hmap'});
+    var end=new Date();end.setHours(0,0,0,0);
+    var start=new Date(end.getTime()-83*DAY);
+    var startDow=(start.getDay()+6)%7; /* Mon=0 */
+    start=new Date(start.getTime()-startDow*DAY);
+    var t=start.getTime();
+    while(t<=end.getTime()){
+      (function(ts){
+        var dk=dayKey(ts),cnt=data.dayMap[dk]||0;
+        grid.append(h('button',{type:'button',class:'hcell '+heatLevel(cnt)+(wrappedDay===dk?' sel':''),title:fmtFullDate(ts)+': '+cnt+' aktivitas',onclick:function(){wrappedDay=wrappedDay===dk?'':dk;viewWrapped()}}));
+      })(t);
+      t+=DAY;
+    }
+    hcard.append(h('div',{class:'hmap-wrap'},grid));
+  }else{
+    var mp=wrappedMonth.split('-').map(Number),y=mp[0],m=mp[1]-1;
+    var first=new Date(y,m,1),daysIn=new Date(y,m+1,0).getDate();
+    var lead=(first.getDay()+6)%7;
+    hcard.append(h('div',{class:'hmap-dow'},['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(function(d){return h('span',{},d)})));
+    var mg=h('div',{class:'hmap-m'});
+    for(var b=0;b<lead;b++)mg.append(h('div',{class:'hcell empty-day'}));
+    for(var dnum=1;dnum<=daysIn;dnum++){
+      (function(dn){
+        var ts=new Date(y,m,dn).getTime(),dk=dayKey(ts),cnt=data.dayMap[dk]||0;
+        mg.append(h('button',{type:'button',class:'hcell '+heatLevel(cnt)+(wrappedDay===dk?' sel':''),title:dn+' '+MONTHS_SHORT[m]+': '+cnt+' aktivitas',onclick:function(){wrappedDay=wrappedDay===dk?'':dk;viewWrapped()}},String(dn)));
+      })(dnum);
+    }
+    hcard.append(mg);
+  }
+  hcard.append(h('div',{class:'small muted',style:'margin-top:10px'},
+    'Klik tanggal untuk filter jejak aktivitas. ',
+    'Streak sekarang: ',h('b',{},data.streaks.current+' hari'),' · Terbaik: ',h('b',{},data.streaks.best+' hari')));
+
+  var peakTxt=data.peakHour!=null?(pad2(data.peakHour)+':00 – '+pad2((data.peakHour+1)%24)+':00'):'Belum cukup data';
+  var icard=h('div',{class:'wcard'},
+    h('h3',{},'Sorotan Kebiasaan'),
+    h('ul',{class:'wbar-list'},
+      h('li',{class:'small'},h('span',{class:'muted'},'Jam ngulik favorit: '),h('b',{},peakTxt)),
+      h('li',{class:'small'},h('span',{class:'muted'},'Hari aktif: '),h('b',{},data.activeDays+' hari')),
+      h('li',{class:'small'},h('span',{class:'muted'},'Sesi review flashcard: '),h('b',{},data.reviews+' kartu')),
+      h('li',{class:'small'},h('span',{class:'muted'},'Level produktivitas: '),h('b',{},'Lv '+xp.level+' · '+xp.title+' ('+xp.xp+' XP)'))),
+    h('div',{class:'pbar g',style:'margin-top:12px'},h('i',{style:'width:'+xp.pct+'%'})));
+
+  app.append(h('div',{class:'wgrid'},hcard,icard));
+
+  /* Top Songs & Top Artists */
+  var maxS=data.topSongs.length?data.topSongs[0].score:1;
+  var maxA=data.topArtists.length?data.topArtists[0].score:1;
+  app.append(h('div',{class:'wgrid'},
+    h('div',{class:'wcard'},
+      h('h3',{},'Top 5 Lagu Paling Diulik'),
+      data.topSongs.length?h('ul',{class:'wbar-list'},data.topSongs.map(function(ts){
+        return h('li',{class:'wbar-item'},h('a',{href:'#/lagu/'+ts.song.id},
+          h('div',{class:'wbar-top'},h('b',{},ts.song.title),h('span',{class:'muted small'},ts.song.notes.length+' catatan')),
+          h('div',{class:'wbar-track'},h('div',{class:'wbar-fill',style:'width:'+Math.round(ts.score/maxS*100)+'%'}))));
+      })):h('div',{class:'muted small'},'Belum ada aktivitas lagu di periode ini.')),
+    h('div',{class:'wcard'},
+      h('h3',{},'Top Artis'),
+      data.topArtists.length?h('ul',{class:'wbar-list'},data.topArtists.map(function(ta){
+        return h('li',{class:'wbar-item'},
+          h('div',{class:'wbar-top'},h('b',{},ta.name),h('span',{class:'muted small'},ta.score+' poin')),
+          h('div',{class:'wbar-track'},h('div',{class:'wbar-fill',style:'width:'+Math.round(ta.score/maxA*100)+'%'})));
+      })):h('div',{class:'muted small'},'Belum ada data artis di periode ini.'))));
+
+  /* Timeline Jejak Aktivitas */
+  var shownEvents=data.events.filter(function(e){return !wrappedDay||dayKey(e.ts)===wrappedDay});
+  app.append(h('h2',{},'Jejak Aktivitas'+(wrappedDay?' · '+fmtFullDate(fromDateInput(wrappedDay)):'')));
+  if(!shownEvents.length){
+    app.append(h('div',{class:'empty'},'Belum ada catatan aktivitas di '+(wrappedDay?'tanggal ini':'periode ini')+'. Mulai tambah album, anotasi, atau simpan kosakata!'));
+    return;
+  }
+  var byDay={};
+  shownEvents.slice(0,150).forEach(function(e){var dk=dayKey(e.ts);if(!byDay[dk])byDay[dk]=[];byDay[dk].push(e)});
+  var TYPE_LABEL={
+    album_add:'Album',song_add:'Lagu',note_add:'Anotasi',note_edit:'Edit',
+    vocab_add:'Kosakata',vocab_master:'Hafal',vocab_review:'Review',song_done:'Tamat'
+  };
+  app.append(h('ul',{class:'tline'},Object.keys(byDay).sort(function(a,b){return b.localeCompare(a)}).map(function(dk){
+    return h('li',{class:'tday'},
+      h('h4',{},fmtDayHeading(dk)),
+      h('ul',{class:'tevents'},byDay[dk].map(function(e){
+        var href=e.songId&&songById(e.songId)?'#/lagu/'+e.songId:(e.albumId&&albumById(e.albumId)?'#/album/'+e.albumId:(e.type==='vocab_add'||e.type==='vocab_review'||e.type==='vocab_master'?'#/kosakata':''));
+        var titleNode=href?h('a',{href:href},e.title+(e.count>1?' ('+e.count+'×)':'')):h('b',{},e.title+(e.count>1?' ('+e.count+'×)':''));
+        return h('li',{class:'tevt'},
+          h('span',{},h('span',{class:'tbadge '+e.type},TYPE_LABEL[e.type]||e.type),titleNode,e.sub?h('span',{class:'muted small'},' — '+e.sub):null),
+          h('span',{class:'ttime'},fmtTime(e.ts)));
+      })));
+  })));
+}
+
+/* ---------- Quick Search Modal (Ctrl+K or /) ---------- */
+function openQuickSearch(){
+  if(document.querySelector('dialog.qsearch'))return;
+  var dlg=h('dialog',{class:'qsearch'});
+  var inp=h('input',{type:'text',class:'qs-input',placeholder:'Cari album, lagu, lirik, anotasi, atau kosakata…',autocomplete:'off'});
+  var resList=h('ul',{class:'qs-res'});
+  function renderRes(q){
+    resList.textContent='';
+    var nq=q.trim().toLowerCase();
+    var hits=[];
+    db.albums.forEach(function(a){
+      if(!nq||((a.title+' '+(a.artist||'')).toLowerCase().indexOf(nq)>=0)){
+        hits.push({href:'#/album/'+a.id,badge:'Album',title:a.title,sub:(a.artist||'Tanpa artis')+(a.createdAt?' · '+fmtShortDate(a.createdAt):'')});
+      }
+    });
+    db.songs.forEach(function(s){
+      var a=albumById(s.albumId),hay=(s.title+' '+(a?a.title:'')).toLowerCase();
+      if(!nq||hay.indexOf(nq)>=0){
+        hits.push({href:'#/lagu/'+s.id,badge:'Lagu',title:s.title,sub:(a?a.title:'')+' · '+s.notes.length+' catatan'});
+      }else if(s.lyrics&&s.lyrics.toLowerCase().indexOf(nq)>=0){
+        var idx=s.lyrics.toLowerCase().indexOf(nq),lb=lineBoundsAt(s.lyrics,idx);
+        hits.push({href:'#/lagu/'+s.id,badge:'Lirik',title:s.title,sub:'"'+lb.text.slice(0,90)+'"'});
+      }else{
+        var nm=(s.notes||[]).filter(function(n){return plain(n.text).toLowerCase().indexOf(nq)>=0})[0];
+        if(nm)hits.push({href:'#/lagu/'+s.id,badge:'Anotasi',title:s.title,sub:plain(nm.text,90)});
+      }
+    });
+    db.vocab.forEach(function(v){
+      if(nq&&((v.word+' '+v.meaning).toLowerCase().indexOf(nq)>=0)){
+        hits.push({href:'#/kosakata',badge:'Kosakata',title:v.word,sub:v.meaning});
+      }
+    });
+    hits.slice(0,18).forEach(function(ht){
+      resList.append(h('li',{},h('a',{href:ht.href,onclick:function(){dlg.close()}},
+        h('div',{class:'qs-top'},h('b',{},ht.title),h('span',{class:'tbadge'},ht.badge)),
+        ht.sub?h('small',{},ht.sub):null)));
+    });
+    if(!hits.length)resList.append(h('li',{class:'muted small',style:'padding:10px'},'Tidak ada hasil untuk "'+q+'".'));
+  }
+  inp.addEventListener('input',function(){renderRes(inp.value)});
+  dlg.append(
+    h('div',{class:'row',style:'justify-content:space-between;margin-bottom:8px'},
+      h('b',{},'Cari Cepat'),
+      h('button',{type:'button',class:'btn sm ghost',onclick:function(){dlg.close()}},'Tutup (Esc)')),
+    inp,resList);
+  dlg.addEventListener('close',function(){dlg.remove()});
+  document.body.append(dlg);dlg.showModal();
+  inp.focus();renderRes('');
+}
+$('#qsearch-btn').addEventListener('click',openQuickSearch);
 
 /* ---------- CRUD ---------- */
 function addAlbum(){
   var f=[
     {name:'title',label:'Judul album',type:'text',required:true},
     {name:'artist',label:'Artis',type:'text'},
+    {name:'date',label:'Tanggal ditambahkan / mulai ngulik',type:'date',value:toDateInput(Date.now())},
     {name:'cover',label:'Cover',type:'cover'},
     {name:'link',label:'Tautan album (opsional)',type:'text',placeholder:'https://…'}];
   if(db.rooms.length)f.push(roomField(curRoom==='none'?'':curRoom));
   openForm({title:'Tambah album',fields:f,
     onSave:function(v){
-      var a={id:uid(),title:v.title.trim(),artist:v.artist.trim(),cover:v.cover,link:fixLink(v.link)};
+      var ts=fromDateInput(v.date,Date.now());
+      var a={id:uid(),title:v.title.trim(),artist:v.artist.trim(),cover:v.cover,link:fixLink(v.link),createdAt:ts,updatedAt:Date.now()};
       if(v.roomId!==undefined)a.roomId=v.roomId;
       var no=nextOrd(db.albums.filter(function(x){return rkey(x)===rkey(a)}));if(no!=null)a.ord=no;
-      db.albums.push(a);save();location.hash='#/album/'+a.id;
+      db.albums.push(a);
+      logActivity('album_add',a.title,{sub:a.artist||'',refId:a.id,albumId:a.id,ts:ts});
+      save();location.hash='#/album/'+a.id;
+      toast('Album ditambahkan (+1 aktivitas 🔥)');
     }});
 }
 function editAlbum(a){
   var f=[
     {name:'title',label:'Judul album',type:'text',required:true,value:a.title},
     {name:'artist',label:'Artis',type:'text',value:a.artist},
+    {name:'date',label:'Tanggal ditambahkan / mulai ngulik',type:'date',value:toDateInput(a.createdAt)},
     {name:'cover',label:'Cover',type:'cover',value:a.cover},
     {name:'link',label:'Tautan album (opsional)',type:'text',placeholder:'https://…',value:a.link||''}];
   if(db.rooms.length)f.push(roomField(rkey(a)));
@@ -1319,6 +2505,8 @@ function editAlbum(a){
     onSave:function(v){
       var old=rkey(a);
       a.title=v.title.trim();a.artist=v.artist.trim();a.cover=v.cover;a.link=fixLink(v.link);
+      if(v.date)a.createdAt=fromDateInput(v.date,a.createdAt);
+      a.updatedAt=Date.now();
       if(v.roomId!==undefined&&v.roomId!==old){
         a.roomId=v.roomId;
         var no=nextOrd(db.albums.filter(function(x){return x!==a&&rkey(x)===v.roomId}));
@@ -1337,17 +2525,23 @@ function delAlbum(a){
 function addSong(a){
   openForm({title:'Tambah lagu ke '+a.title,fields:[
     {name:'title',label:'Judul lagu',type:'text',required:true},
-    {name:'lyrics',label:'Lirik (tempel di sini)',type:'textarea',rows:12,required:true}],
+    {name:'date',label:'Tanggal ditambahkan',type:'date',value:toDateInput(Date.now())},
+    {name:'lyrics',label:'Lirik (tempel di sini)',type:'textarea',rows:11,required:true}],
     onSave:function(v){
-      var s={id:uid(),albumId:a.id,title:v.title.trim(),lyrics:v.lyrics.replace(/\r\n?/g,'\n').replace(/\s+$/,''),notes:[]};
+      var ts=fromDateInput(v.date,Date.now());
+      var s={id:uid(),albumId:a.id,title:v.title.trim(),lyrics:v.lyrics.replace(/\r\n?/g,'\n').replace(/\s+$/,''),notes:[],status:'todo',createdAt:ts,studiedAt:ts};
       var no=nextOrd(db.songs.filter(function(x){return x.albumId===a.id}));if(no!=null)s.ord=no;
-      db.songs.push(s);save();location.hash='#/lagu/'+s.id;
+      db.songs.push(s);a.updatedAt=Date.now();
+      logActivity('song_add',s.title,{sub:a.title,refId:s.id,songId:s.id,albumId:a.id,ts:ts});
+      save();location.hash='#/lagu/'+s.id;
+      toast('Lagu ditambahkan (+1 aktivitas 🔥)');
     }});
 }
 function editSong(s){
   openForm({title:'Ubah lagu',fields:[
     {name:'title',label:'Judul lagu',type:'text',required:true,value:s.title},
-    {name:'lyrics',label:'Lirik',type:'textarea',rows:12,required:true,value:s.lyrics}],
+    {name:'date',label:'Tanggal ditambahkan',type:'date',value:toDateInput(s.createdAt)},
+    {name:'lyrics',label:'Lirik',type:'textarea',rows:11,required:true,value:s.lyrics}],
     onSave:function(v){
       var lyr=v.lyrics.replace(/\r\n?/g,'\n').replace(/\s+$/,''),before=s.notes.length,kept=[];
       s.notes.slice().sort(function(a,b){return a.start-b.start}).forEach(function(n){
@@ -1357,7 +2551,10 @@ function editSong(s){
         if(last&&st<last.end)return;
         n.start=st;n.end=st+n.quote.length;kept.push(n);
       });
-      s.title=v.title.trim();s.lyrics=lyr;s.notes=kept;save();viewSong(s);
+      s.title=v.title.trim();s.lyrics=lyr;s.notes=kept;
+      if(v.date)s.createdAt=fromDateInput(v.date,s.createdAt);
+      s.updatedAt=Date.now();
+      save();viewSong(s);
       if(kept.length<before)toast((before-kept.length)+' catatan dihapus karena teks liriknya berubah');
     }});
 }
@@ -1370,7 +2567,7 @@ function delSong(s){
 /* ---------- backup ---------- */
 $('#exp').addEventListener('click',function(){
   var blob=new Blob([JSON.stringify(db)],{type:'application/json'});
-  var a=h('a',{href:URL.createObjectURL(blob),download:'catatan-lirik-cadangan.json'});
+  var a=h('a',{href:URL.createObjectURL(blob),download:'catatan-lirik-cadangan-'+dayKey(Date.now())+'.json'});
   document.body.append(a);a.click();a.remove();
 });
 $('#imp').addEventListener('click',function(){$('#impfile').click()});
@@ -1382,17 +2579,25 @@ $('#impfile').addEventListener('change',function(e){
       var d=JSON.parse(r.result);
       if(!d||!Array.isArray(d.albums)||!Array.isArray(d.songs))throw new Error('format');
       if(!confirm('Data di browser ini akan diganti dengan isi cadangan. Lanjut?'))return;
-      db=d;db.rooms=db.rooms||[];db.vocab=db.vocab||[];save();location.hash='#/';go();toast('Cadangan dipulihkan');
+      db=d;db.rooms=db.rooms||[];db.vocab=db.vocab||[];db.logs=db.logs||[];save();location.hash='#/';go();toast('Cadangan dipulihkan');
     }catch(err){toast('File cadangan tidak valid')}
   };
   r.readAsText(f);e.target.value='';
 });
 
-/* ---------- sinkron antar perangkat ---------- */
+/* ---------- sinkron antar perangkat (termasuk log l:YYYY-MM dengan merge) ---------- */
 var KY='',snap={},busy=0,again=0,later=0,tq=0,lastV=null,warned=0;
 try{KY=localStorage.getItem(KEY+'-k')||''}catch(e){}
 function sig(o){return JSON.stringify(o,function(k,v){return k==='u'?undefined:v})}
-function ents(){var m={};db.albums.forEach(function(a){m['a:'+a.id]=a});db.songs.forEach(function(s){m['s:'+s.id]=s});db.rooms.forEach(function(r){m['r:'+r.id]=r});db.vocab.forEach(function(v){m['v:'+v.id]=v});return m}
+function ents(){
+  var m={};
+  db.albums.forEach(function(a){m['a:'+a.id]=a});
+  db.songs.forEach(function(s){m['s:'+s.id]=s});
+  db.rooms.forEach(function(r){m['r:'+r.id]=r});
+  db.vocab.forEach(function(v){m['v:'+v.id]=v});
+  db.logs.forEach(function(l){m['l:'+l.id]=l});
+  return m;
+}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){return false}}
 function stamp(){
   var now=Date.now(),c=ents(),k;db.del=db.del||{};
@@ -1422,13 +2627,35 @@ async function api(m,qs,body){
   if(!r.ok)throw 1;
   return r.json();
 }
+function mergeLogBucket(local,remote){
+  var map={};
+  (remote.items||[]).forEach(function(e){if(e&&e.id)map[e.id]=e});
+  var addedLocal=false;
+  (local.items||[]).forEach(function(e){
+    if(!e||!e.id)return;
+    var ex=map[e.id];
+    if(!ex){map[e.id]=e;addedLocal=true}
+    else if((e.count||1)>(ex.count||1)||(e.ts||0)>(ex.ts||0)){map[e.id]=e;addedLocal=true}
+  });
+  var merged=Object.keys(map).map(function(id){return map[id]}).sort(function(a,b){return (b.ts||0)-(a.ts||0)}).slice(0,600);
+  local.items=merged;
+  local.u=addedLocal?Math.max(Date.now(),(remote.u||0)+1):(remote.u||local.u||Date.now());
+  return addedLocal;
+}
 function put(k,o){
-  var arr=k.charAt(0)==='a'?db.albums:k.charAt(0)==='r'?db.rooms:k.charAt(0)==='v'?db.vocab:db.songs,id=k.slice(2),i=-1,old;
+  var prefix=k.charAt(0);
+  var arr=prefix==='a'?db.albums:prefix==='r'?db.rooms:prefix==='v'?db.vocab:prefix==='l'?db.logs:db.songs,id=k.slice(2),i=-1,old;
   arr.forEach(function(x,n){if(x.id===id)i=n});
   if(o.del){if(i>=0)arr.splice(i,1);db.del[k]=o.u;delete snap[k];return}
   delete db.del[k];
+  if(prefix==='l'&&i>=0){
+    var needPush=mergeLogBucket(arr[i],o);
+    snap[k]=sig(arr[i]);
+    return needPush;
+  }
   if(i>=0){old=arr[i];Object.keys(old).forEach(function(p){delete old[p]});Object.assign(old,o)}else arr.push(o);
   snap[k]=sig(o);
+  return false;
 }
 function refresh(){
   if(!$('#sheet').hidden||!$('#selbar').hidden||!$('#wordpop').hidden||document.querySelector('dialog')){later=1;return}
@@ -1446,7 +2673,11 @@ async function sync(){
     for(k in db.del){if(!c[k]&&db.del[k]>(rem[k]||0))push[k]={id:k.slice(2),del:1,u:db.del[k]}}
     for(i=0;i<pull.length;i+=6){
       var it=(await api('GET','?k='+encodeURIComponent(pull.slice(i,i+6).join(',')))).items||{};
-      for(k in it){put(k,it[k]);changed=1}
+      for(k in it){
+        var needPush=put(k,it[k]);
+        if(needPush)push[k]=ents()[k];
+        changed=1;
+      }
     }
     var batch={},size=0,n=0,len;
     var send=async function(){if(n){await api('PUT','',{items:batch});batch={};size=0;n=0}};
@@ -1454,7 +2685,7 @@ async function sync(){
     await send();
     if(changed){persist();refresh()}
     lastV=v;
-    var d=new Date();st('Tersinkron pukul '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2));
+    var d=new Date();st('Tersinkron pukul '+pad2(d.getHours())+':'+pad2(d.getMinutes()));
   }catch(e){if(e!==0)st('Belum tersinkron. Data tetap aman di perangkat ini.')}
   busy=0;
   if(again){again=0;queue()}
@@ -1467,10 +2698,31 @@ function queue(){clearTimeout(tq);tq=setTimeout(sync,1200)}
 
 /* ---------- router & global listeners ---------- */
 document.addEventListener('keydown',function(e){
-  if(e.key!=='Escape')return;
-  if(document.querySelector('dialog'))return;
-  if(!$('#wordpop').hidden){closeWordPop();return}
-  if(!$('#sheet').hidden){closeSheet();return}
+  var tag=(e.target&&e.target.tagName)||'';
+  var typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||(e.target&&e.target.isContentEditable);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openQuickSearch();return}
+  if(e.key==='Escape'){
+    if(document.querySelector('dialog'))return;
+    if(!$('#wordpop').hidden){closeWordPop();return}
+    if(!$('#sheet').hidden){closeSheet();return}
+    if(document.body.classList.contains('focus-mode')){toggleFocusMode();return}
+    return;
+  }
+  if(typing||document.querySelector('dialog'))return;
+  if(e.key==='/'){e.preventDefault();openQuickSearch();return}
+  if(current&&e.key.toLowerCase()==='t'){
+    e.preventDefault();prefs.bilingual=!prefs.bilingual;savePrefs();viewSong(current);
+    toast(prefs.bilingual?'Mode bilingual ON':'Mode bilingual OFF',1600);return;
+  }
+  if(current&&e.key.toLowerCase()==='f'){e.preventDefault();toggleFocusMode();return}
+  if(window._flashActive&&location.hash.indexOf('#/kosakata')===0&&flashMode){
+    var fa=window._flashActive;
+    if(e.key===' '){e.preventDefault();fa.flip();return}
+    if(e.key.toLowerCase()==='r'){e.preventDefault();speakWord(fa.cur.word);return}
+    if(e.key==='ArrowLeft'){fa.nav(-1);return}
+    if(e.key==='ArrowRight'){fa.nav(1);return}
+    if(fa.isFlipped()&&(e.key==='1'||e.key==='2'||e.key==='3')){fa.rate(Number(e.key)-1);return}
+  }
 });
 document.addEventListener('click',function(e){
   var wp=$('#wordpop');
@@ -1484,11 +2736,16 @@ window.addEventListener('resize',function(){
   if(wp&&!wp.hidden&&activeWordEl)positionWordPop(wp,activeWordEl);
 });
 function go(){
-  closeSheet();closeWordPop();current=null;pending=null;held=null;$('#selbar').hidden=true;
+  bulkTrAbort=true;
+  closeSheet();closeWordPop();current=null;pending=null;held=null;$('#selbar').hidden=true;window._flashActive=null;
+  if(document.body.classList.contains('focus-mode')&&location.hash.indexOf('#/lagu/')!==0){
+    document.body.classList.remove('focus-mode');$('#focus-exit').hidden=true;
+  }
   updateNavCount();
   window.scrollTo(0,0);
   var p=location.hash.split('/'),page=p[1],id=p[2];
   if(page==='kosakata')return viewVocab();
+  if(page==='wrapped')return viewWrapped(id||'');
   if(page==='album'&&albumById(id))return viewAlbum(albumById(id));
   if(page==='lagu'&&songById(id))return viewSong(songById(id));
   viewHome();
