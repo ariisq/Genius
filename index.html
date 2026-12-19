@@ -10,9 +10,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
 <style>
-:root{--paper:#fff;--card:#fff;--ink:#000;--muted:#757575;--line:#e1e1e1;--mark:#fff8a6;--mark-on:#ffff64;--accent:#ffff64;--accent-ink:#000;--danger:#c0201b;
+:root{--paper:#fff;--card:#fff;--ink:#000;--muted:#757575;--line:#e1e1e1;--mark:#fff8a6;--mark-on:#ffff64;--accent:#ffff64;--accent-ink:#000;--danger:#c0201b;--vocab:#136f54;--vocab-bg:rgba(19,111,84,.12);
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--paper:#121212;--card:#1d1d1d;--ink:#f5f5f5;--muted:#a3a3a3;--line:#333;--mark:#4d4a00;--mark-on:#7d7800;--danger:#ff8a80}}
+@media (prefers-color-scheme:dark){:root{--paper:#121212;--card:#1d1d1d;--ink:#f5f5f5;--muted:#a3a3a3;--line:#333;--mark:#4d4a00;--mark-on:#7d7800;--danger:#ff8a80;--vocab:#5fd3ad;--vocab-bg:rgba(95,211,173,.16)}}
+[hidden]{display:none !important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
@@ -21,8 +22,14 @@ button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
 header.top{background:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{background:#ffff64;color:#000;font-weight:800;font-size:1rem;letter-spacing:-.02em;text-decoration:none;padding:4px 10px;border-radius:2px}
+header.top{background:#fff;border-bottom:1px solid #ececec}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{background:#ffff64;color:#000;font-weight:800;font-size:1rem;letter-spacing:-.02em;text-decoration:none;padding:4px 10px;border-radius:2px;white-space:nowrap}
+.topnav{display:flex;align-items:center;gap:6px}
+.topnav a{color:#333;text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 11px;border-radius:3px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.topnav a:hover{background:#f2f2f2;color:#000}
+.topnav a.on{background:#000;color:#fff}
+.vbadge{font-size:.75rem;font-weight:800;padding:1px 6px;border-radius:999px;background:#ffff64;color:#000;line-height:1.3}
 main{padding:32px 0 140px;min-height:70vh}
 h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;line-height:1.05;margin:0 0 6px;letter-spacing:-.035em}
 h2{font-size:1.15rem;font-weight:800;margin:40px 0 12px;letter-spacing:-.01em}
@@ -62,10 +69,29 @@ h2{font-size:1.15rem;font-weight:800;margin:40px 0 12px;letter-spacing:-.01em}
 .songs .n{font-size:.9rem;font-weight:400}
 
 /* song page */
-.lyrics{font-size:1.06rem;line-height:1.95;white-space:pre-wrap;max-width:36rem;margin:30px 0 0;overflow-wrap:anywhere}
+.lyrics{font-size:1.08rem;line-height:1.85;max-width:35.5rem;margin:26px 0 0;overflow-wrap:anywhere}
+.lline{display:flex;align-items:flex-start;gap:10px;padding:2px 6px 2px 4px;margin:0 -6px 0 -4px;border-radius:4px;transition:background .12s;position:relative}
+.lline:hover{background:rgba(128,128,128,.06)}
+.lline.blank{height:1.2em;padding:0;margin:0}
+.lline.blank:hover{background:none}
+.ltxt{flex:1;min-width:0;white-space:pre-wrap}
+.lact{flex:none;align-self:center;width:28px;height:28px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.62;transition:opacity .12s,background .12s,color .12s,border-color .12s;user-select:none;-webkit-user-select:none;padding:0}
+.lline:hover .lact,.lline:focus-within .lact,.lact.has{opacity:1}
+.lact:hover{background:var(--mark-on);color:#000;border-color:var(--accent-ink)}
+.lact.has{background:var(--mark);color:#000;border-color:transparent;width:auto;padding:0 7px;font-size:.74rem;gap:2px}
+@media (hover:none){.lact{opacity:.75}}
+.w{cursor:pointer;border-radius:2px;transition:background .1s,box-shadow .1s}
+.w:hover{background:rgba(255,255,100,.42);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){.w:hover{background:rgba(255,255,100,.22)}}
+.w.saved{box-shadow:inset 0 -2px 0 var(--vocab)}
+.w.won{background:var(--mark-on);color:#000}
 mark.note{background:var(--mark);color:inherit;padding:.12em 0;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-mark.note:hover,mark.note.on{background:var(--mark-on)}
-.hint{max-width:36rem;font-size:.92rem;color:var(--muted);margin:14px 0 0}
+mark.note:hover,mark.note.on{background:var(--mark-on);color:#000}
+.hint{max-width:35.5rem;font-size:.92rem;color:var(--muted);margin:14px 0 0;line-height:1.55}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw-note{display:inline-block;width:14px;height:10px;background:var(--mark);border-radius:2px;border:1px solid rgba(0,0,0,.1)}
+.sw-vocab{display:inline-block;width:14px;height:4px;border-bottom:2px solid var(--vocab)}
 .nlist{list-style:none;margin:0;padding:0;max-width:36rem}
 .nlist li{border-top:1px solid var(--line)}
 .nlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 2px;cursor:pointer}
@@ -79,13 +105,65 @@ mark.note:hover,mark.note.on{background:var(--mark-on)}
 #selbar[hidden]{display:none}
 #selbar span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
 #selbar button{border:0;border-radius:999px;background:#ffff64;color:#000;font-weight:800;padding:8px 16px;cursor:pointer;white-space:nowrap}
+#selbar button.sec{background:#2d2d2d;color:#fff;font-weight:700}
+#selbar button.sec:hover{background:#444}
+#selbar button[hidden]{display:none}
+#wordpop{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(540px,100vw);z-index:50;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:16px 18px 18px;box-shadow:0 -10px 34px rgba(0,0,0,.22);max-height:70vh;overflow:auto}
+#wordpop[hidden]{display:none}
+@media (min-width:720px){#wordpop{border-bottom:1px solid var(--line);border-radius:8px;width:360px;max-height:75vh;box-shadow:0 8px 34px rgba(0,0,0,.22);transform:none}}
+.wp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.wp-word{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;word-break:break-word}
+.wp-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:.82rem;color:var(--muted)}
+.wp-pos{background:var(--vocab-bg);color:var(--vocab);font-weight:700;padding:1px 7px;border-radius:999px;font-size:.75rem}
+.wp-x{border:0;background:transparent;color:var(--muted);font-size:1.3rem;line-height:1;width:30px;height:30px;border-radius:4px;cursor:pointer;flex:none;padding:0}
+.wp-x:hover{background:var(--line);color:var(--ink)}
+.wp-spk{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;cursor:pointer}
+.wp-spk:hover{border-color:var(--ink)}
+.wp-status{font-size:.8rem;color:var(--muted);margin:6px 0 4px;display:flex;align-items:center;gap:6px}
+.wp-status.ok{color:var(--vocab);font-weight:600}
+.wp-input{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--paper);font-size:.98rem;font-weight:600;margin:2px 0 6px}
+.wp-input:focus{border-color:var(--ink);outline:0}
+.wp-extra{font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.wp-ctx{font-size:.82rem;color:var(--muted);padding:6px 10px;border-left:3px solid var(--line);margin:8px 0 12px;line-height:1.4}
+.wp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.wp-actions .btn{padding:7px 12px;font-size:.86rem}
+.wp-actions .btn.vocab-save{background:var(--vocab);color:#fff;border-color:var(--vocab)}
+.wp-actions .btn.vocab-save:hover{opacity:.9}
+.wp-note-link{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wp-note-link .btn{padding:6px 11px;font-size:.84rem;width:100%;text-align:center}
+
+/* kosakata page */
+.vtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.vtools input[type=text]{flex:1;min-width:190px;max-width:340px}
+.vlist{display:grid;gap:12px}
+.vcard{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--card);display:grid;gap:6px}
+.vcard.done{opacity:.78;border-style:dashed}
+.vcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.vcard-w{font-size:1.15rem;font-weight:800;letter-spacing:-.015em}
+.vcard-m{font-size:1.02rem;font-weight:600;color:var(--vocab)}
+.vcard-ctx{font-size:.88rem;color:var(--muted);padding:3px 0 3px 10px;border-left:3px solid var(--mark-on);line-height:1.45}
+.vcard-ctx mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px}
+.vcard-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted)}
+.vcard-meta a{color:var(--muted);text-decoration:underline}
+.vcard-meta a:hover{color:var(--ink)}
+.vcard-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.vcard-actions .btn{padding:5px 11px;font-size:.83rem}
+.fcard{border:2px solid var(--ink);border-radius:8px;padding:34px 24px;text-align:center;background:var(--card);cursor:pointer;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;margin:10px 0 16px;user-select:none}
+.fcard:hover{border-color:var(--vocab)}
+.fcard .fw{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.03em}
+.fcard .fm{font-size:1.35rem;font-weight:700;color:var(--vocab)}
+.fcard .fctx{font-size:.95rem;color:var(--muted);max-width:34rem}
+.fcard-hint{font-size:.84rem;color:var(--muted)}
+
 #sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,100vw);z-index:40;background:var(--card);
   border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:18px 20px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.18);max-height:62vh;overflow:auto}
 #sheet[hidden]{display:none}
 #sheet::before{content:"Catatan";display:block;font-weight:800;font-size:.8rem;margin-bottom:10px}
-#sheet .q{font-weight:700;font-size:1.02rem;margin:0 0 12px;padding:2px 0 2px 12px;border-left:4px solid var(--mark-on)}
+#sheet .q{font-weight:700;font-size:1.02rem;margin:0 0 12px;padding:2px 0 2px 12px;border-left:4px solid var(--mark-on);line-height:1.55}
+#sheet .q .w{font-weight:700}
 #sheet .t{margin:0 0 16px;line-height:1.65}
-@media (min-width:1040px){#sheet{left:auto;bottom:auto;transform:none;right:calc((100vw - 980px)/2 + 18px);top:92px;width:340px;max-height:calc(100vh - 124px);
+@media (min-width:1040px){#sheet{left:auto;bottom:auto;transform:none;right:calc((100vw - 980px)/2 + 18px);top:284px;width:320px;max-height:calc(100vh - 310px);
   border-bottom:1px solid var(--line);border-radius:4px;box-shadow:0 2px 16px rgba(0,0,0,.14)}}
 
 /* dialog + form */
@@ -153,13 +231,13 @@ footer .btn{color:#000;border-color:#555}
 footer .btn:hover{background:#fff;color:#000}
 footer .btn.primary{background:#ffff64;color:#000;border-color:#ffff64}
 footer p{margin:12px 0 0}
-#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:4px;z-index:100;max-width:calc(100vw - 24px)}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;border-radius:6px;z-index:100;max-width:calc(100vw - 24px);font-size:.88rem;line-height:1.35;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2);pointer-events:none}
 #toast[hidden]{display:none}
 #kq{margin-top:10px}#kq input{max-width:260px}#kq[hidden]{display:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#/">Catatan Lirik</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#/">Catatan Lirik</a><nav class="topnav" aria-label="Navigasi utama"><a href="#/" id="nav-home">Album</a><a href="#/kosakata" id="nav-vocab">Kosakata <span class="vbadge" id="vbadge" hidden>0</span></a></nav></div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap">
   <div class="row">
@@ -172,8 +250,9 @@ footer p{margin:12px 0 0}
   <p>Data disimpan di browser ini dan disinkronkan lewat server. File cadangan (.json) tetap berguna sebagai arsip.</p>
 </div></footer>
 
-<div id="selbar" hidden><span id="selprev"></span><button type="button" id="selbtn">Beri catatan</button></div>
+<div id="selbar" hidden><span id="selprev"></span><button type="button" id="seldict" class="sec" hidden>Arti</button><button type="button" id="selbtn">Beri catatan</button></div>
 <div id="sheet" hidden></div>
+<div id="wordpop" hidden role="dialog" aria-label="Arti kata"></div>
 <div id="toast" hidden></div>
 
 <script>
@@ -221,10 +300,26 @@ function load(){
   try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.albums)&&Array.isArray(d.songs))return d}}catch(e){}
   return sample();
 }
-var db=load();db.rooms=db.rooms||[];
+var db=load();db.rooms=db.rooms||[];db.vocab=db.vocab||[];
+var DICT_CACHE_KEY='catatan-lirik-dict-v1';
+var dictCache={};
+try{dictCache=JSON.parse(localStorage.getItem(DICT_CACHE_KEY)||'{}')||{}}catch(e){dictCache={}}
+function saveDictCache(){try{localStorage.setItem(DICT_CACHE_KEY,JSON.stringify(dictCache))}catch(e){}}
+function cleanWord(w){return String(w||'').replace(/^[^A-Za-z]+|[^A-Za-z'’]+$/g,'').replace(/’/g,"'").trim()}
+function vocabKey(w){return cleanWord(w).toLowerCase()}
+function vocabByWord(w){var k=vocabKey(w);if(!k)return null;return db.vocab.filter(function(v){return vocabKey(v.word)===k})[0]||null}
+function updateNavCount(){
+  var b=$('#vbadge');if(!b)return;
+  var n=db.vocab.length;b.textContent=String(n);b.hidden=n===0;
+  var p=location.hash.split('/')[1]||'';
+  var nh=$('#nav-home'),nv=$('#nav-vocab');
+  if(nh)nh.classList.toggle('on',p!=='kosakata');
+  if(nv)nv.classList.toggle('on',p==='kosakata');
+}
 function save(){
   stamp();
   if(!persist())toast('Penyimpanan penuh atau diblokir. Simpan cadangan (.json) dulu.');
+  updateNavCount();
   queue();
 }
 var albumById=function(id){return db.albums.filter(function(a){return a.id===id})[0]};
@@ -508,8 +603,133 @@ function gridOf(list){
   }));
 }
 
+/* ---------- kamus & kosakata ---------- */
+var BUILTIN_DICT={
+  "i":"saya / aku","i'm":"saya / aku adalah","i've":"saya sudah / pernah","i'll":"saya akan","i'd":"saya akan / lebih suka",
+  "you":"kamu / engkau","you're":"kamu adalah","you've":"kamu sudah","you'll":"kamu akan","your":"milikmu","yours":"punyamu",
+  "we":"kita / kami","we're":"kita / kami adalah","they":"mereka","they're":"mereka adalah","he":"dia (laki-laki)","she":"dia (perempuan)","it":"itu","it's":"itu adalah",
+  "my":"milikku","me":"saya / aku (objek)","our":"milik kita","their":"milik mereka","his":"miliknya (laki-laki)","her":"miliknya (perempuan)",
+  "don't":"tidak","doesn't":"tidak","didn't":"tidak (lampau)","won't":"tidak akan","can't":"tidak bisa","couldn't":"tidak bisa (lampau)","isn't":"tidak / bukan","aren't":"tidak / bukan","wasn't":"tidak (lampau)","weren't":"tidak (lampau)","haven't":"belum / tidak punya","hasn't":"belum / tidak punya","shouldn't":"seharusnya tidak","wouldn't":"tidak akan",
+  "walk":"berjalan","alone":"sendirian / sendiri","when":"ketika / saat","the":"(kata sandang) itu","city":"kota","sleep":"tidur","sleeps":"tidur","sleeping":"sedang tidur",
+  "streetlight":"lampu jalan","streetlights":"lampu-lampu jalan","light":"cahaya / lampu","lights":"lampu-lampu","street":"jalan","count":"menghitung","step":"langkah","steps":"langkah-langkah",
+  "know":"tahu / mengenal","where":"di mana / ke mana","go":"pergi","going":"pergi / sedang menuju","gone":"pergi / hilang","but":"tetapi / namun","not":"tidak / bukan","afraid":"takut","anymore":"lagi (dalam kalimat negatif)",
+  "love":"cinta / mencintai","heart":"hati / jantung","night":"malam","tonight":"malam ini","day":"hari","today":"hari ini","tomorrow":"besok","yesterday":"kemarin",
+  "dark":"gelap","darkness":"kegelapan","bright":"terang","shine":"bersinar","star":"bintang","stars":"bintang-bintang","moon":"bulan","sun":"matahari","sky":"langit","rain":"hujan","wind":"angin","fire":"api",
+  "dream":"mimpi / bermimpi","dreams":"mimpi-mimpi","time":"waktu","world":"dunia","life":"hidup / kehidupan","live":"hidup / tinggal","die":"mati","alive":"hidup",
+  "eye":"mata","eyes":"mata","hand":"tangan","hands":"tangan","face":"wajah","voice":"suara","mind":"pikiran","soul":"jiwa","breath":"napas","breathe":"bernapas",
+  "home":"rumah","away":"jauh / pergi","stay":"tinggal / tetap","leave":"meninggalkan / pergi","come":"datang","back":"kembali / belakang","here":"di sini","there":"di sana",
+  "remember":"mengingat","forget":"melupakan","believe":"percaya","hope":"harapan / berharap","fear":"rasa takut / takut","tear":"air mata","tears":"air mata","cry":"menangis","smile":"senyum / tersenyum","laugh":"tertawa",
+  "broken":"hancur / patah","break":"memecahkan / patah","lost":"tersesat / hilang","lose":"kehilangan","found":"menemukan / ditemukan","find":"menemukan","feel":"merasa","feeling":"perasaan","hurt":"sakit / menyakiti","pain":"rasa sakit",
+  "hold":"memegang / memeluk","let":"membiarkan","fall":"jatuh","falling":"jatuh","rise":"bangkit / naik","fly":"terbang","run":"berlari","running":"berlari","stand":"berdiri","wait":"menunggu",
+  "say":"mengatakan","said":"berkata (lampau)","tell":"memberi tahu","speak":"berbicara","talk":"berbicara","hear":"mendengar","listen":"mendengarkan","see":"melihat","look":"melihat / tampak","watch":"menonton / memperhatikan",
+  "give":"memberi","take":"mengambil","make":"membuat","made":"membuat (lampau)","keep":"menjaga / tetap","need":"membutuhkan","want":"ingin","wish":"berharap / keinginan","try":"mencoba","stop":"berhenti",
+  "start":"mulai","begin":"mulai","end":"akhir / berakhir","change":"berubah / perubahan","grow":"tumbuh","fade":"memudar","burn":"terbakar / membakar","save":"menyelamatkan / menyimpan",
+  "everything":"segalanya","nothing":"tidak ada apa-apa","something":"sesuatu","anything":"apa saja","everyone":"semua orang","nobody":"tidak seorang pun","someone":"seseorang","somebody":"seseorang",
+  "forever":"selamanya","never":"tidak pernah","always":"selalu","maybe":"mungkin","sometimes":"kadang-kadang","still":"masih","again":"lagi","only":"hanya","just":"hanya / baru saja","even":"bahkan",
+  "all":"semua","more":"lebih","less":"kurang","most":"paling","much":"banyak","many":"banyak","some":"beberapa","every":"setiap","each":"masing-masing","both":"keduanya",
+  "before":"sebelum","after":"sesudah / setelah","until":"sampai / hingga","while":"sementara / saat","because":"karena","though":"meskipun","through":"melalui / menembus","without":"tanpa","within":"di dalam",
+  "with":"dengan","from":"dari","into":"ke dalam","over":"di atas / berakhir","under":"di bawah","between":"di antara","around":"di sekitar","down":"turun / ke bawah","up":"naik / ke atas","out":"keluar","off":"mati / lepas",
+  "good":"baik","bad":"buruk","beautiful":"indah / cantik","true":"benar / sejati","wrong":"salah","right":"benar / kanan","cold":"dingin","warm":"hangat","hot":"panas","quiet":"hening / tenang","silence":"keheningan","silent":"diam / sunyi",
+  "empty":"kosong","full":"penuh","heavy":"berat","deep":"dalam","high":"tinggi","low":"rendah","long":"panjang / lama","short":"pendek","slow":"lambat","fast":"cepat","hard":"keras / sulit","soft":"lembut",
+  "old":"tua / lama","new":"baru","young":"muda","free":"bebas","safe":"aman","strong":"kuat","weak":"lemah","sweet":"manis","bitter":"pahit","happy":"bahagia","sad":"sedih","tired":"lelah","fine":"baik-baik saja",
+  "sorry":"maaf","please":"tolong / silakan","thank":"berterima kasih","friend":"teman","friends":"teman-teman","stranger":"orang asing","ghost":"hantu / bayangan","shadow":"bayangan","memory":"kenangan","memories":"kenangan-kenangan",
+  "story":"cerita","song":"lagu","music":"musik","dance":"menari","road":"jalan","way":"jalan / cara","door":"pintu","window":"jendela","wall":"dinding","skyline":"cakrawala kota","water":"air","ocean":"lautan","sea":"laut","river":"sungai","blood":"darah","bone":"tulang",
+  "reason":"alasan","truth":"kebenaran","lie":"kebohongan / berbohong","promise":"janji","secret":"rahasia","mistake":"kesalahan","chance":"kesempatan","moment":"momen / saat","place":"tempat","space":"ruang","distance":"jarak","far":"jauh","near":"dekat","close":"dekat / menutup",
+  "turn":"berbalik / giliran","call":"memanggil / menelepon","sing":"bernyanyi","write":"menulis","read":"membaca","think":"berpikir","thought":"pikiran / berpikir (lampau)","dreaming":"sedang bermimpi","waking":"terbangun","wake":"bangun","open":"buka / terbuka","hide":"bersembunyi","reach":"meraih","touch":"menyentuh","miss":"merindukan / melewatkan","care":"peduli","trust":"percaya",
+  "what":"apa","who":"siapa","why":"mengapa","how":"bagaimana","which":"yang mana","whose":"milik siapa","that":"itu / bahwa","this":"ini","these":"ini (jamak)","those":"itu (jamak)",
+  "and":"dan","or":"atau","if":"jika / seandainya","so":"jadi / begitu","as":"seperti / saat","for":"untuk","to":"ke / untuk","of":"dari","in":"di / dalam","on":"di atas / pada","at":"di / pada","by":"oleh / di samping","about":"tentang"
+};
+var POS_ID={noun:'kata benda',verb:'kata kerja',adjective:'kata sifat',adverb:'kata keterangan',pronoun:'kata ganti',preposition:'kata depan',conjunction:'kata sambung',interjection:'kata seru'};
+function stemLookup(k){
+  if(BUILTIN_DICT[k])return {meaning:BUILTIN_DICT[k],base:k};
+  var tries=[];
+  if(k.endsWith('ies')&&k.length>4)tries.push(k.slice(0,-3)+'y');
+  if(k.endsWith('ing')&&k.length>5){tries.push(k.slice(0,-3));tries.push(k.slice(0,-3)+'e');if(k[k.length-4]===k[k.length-5])tries.push(k.slice(0,-4))}
+  if(k.endsWith('ed')&&k.length>4){tries.push(k.slice(0,-2));tries.push(k.slice(0,-1));if(k[k.length-3]===k[k.length-4])tries.push(k.slice(0,-3))}
+  if(k.endsWith('es')&&k.length>4)tries.push(k.slice(0,-2));
+  if(k.endsWith('s')&&k.length>3)tries.push(k.slice(0,-1));
+  for(var i=0;i<tries.length;i++){if(BUILTIN_DICT[tries[i]])return {meaning:BUILTIN_DICT[tries[i]],base:tries[i]}}
+  return null;
+}
+function fetchWithTimeout(url,ms){
+  var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  var tm=ctrl?setTimeout(function(){ctrl.abort()},ms||4500):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error('http');return r.json()},function(e){if(tm)clearTimeout(tm);throw e});
+}
+function getLocalMeaning(word){
+  var k=vocabKey(word);
+  var sv=vocabByWord(word);
+  if(sv)return {meaning:sv.meaning,pos:sv.pos||'',phonetic:sv.phonetic||'',extra:'',source:'vocab',saved:sv};
+  if(dictCache[k]&&dictCache[k].meaning)return Object.assign({source:'cache'},dictCache[k]);
+  var st=stemLookup(k);
+  if(st)return {meaning:st.meaning,pos:'',phonetic:'',extra:st.base!==k?'Kata dasar: '+st.base:'',source:'builtin'};
+  return null;
+}
+async function fetchOnlineMeaning(word){
+  var k=vocabKey(word),enc=encodeURIComponent(cleanWord(word));
+  var out={meaning:'',pos:'',phonetic:'',extra:''};
+  var mm=fetchWithTimeout('https://api.mymemory.translated.net/get?q='+enc+'&langpair=en|id',4500).then(function(j){
+    var tr=j&&j.responseData&&j.responseData.translatedText?String(j.responseData.translatedText).trim():'';
+    if(tr&&tr.toLowerCase()!==k&&!/MYMEMORY WARNING/i.test(tr))out.meaning=tr;
+    if(j&&Array.isArray(j.matches)){
+      var alts=[];
+      j.matches.forEach(function(m){
+        var t=m&&m.translation?String(m.translation).trim():'';
+        if(t&&t.toLowerCase()!==out.meaning.toLowerCase()&&t.toLowerCase()!==k&&alts.indexOf(t)<0&&alts.length<3)alts.push(t);
+      });
+      if(alts.length)out.extra='Arti lain: '+alts.join(', ');
+    }
+  }).catch(function(){});
+  var fd=fetchWithTimeout('https://api.dictionaryapi.dev/api/v2/entries/en/'+enc,4500).then(function(j){
+    var e=Array.isArray(j)?j[0]:null;if(!e)return;
+    out.phonetic=e.phonetic||((e.phonetics||[]).filter(function(p){return p&&p.text})[0]||{}).text||'';
+    var m=(e.meanings||[])[0];
+    if(m&&m.partOfSpeech)out.pos=POS_ID[m.partOfSpeech]||m.partOfSpeech;
+  }).catch(function(){});
+  await Promise.all([mm,fd]);
+  if(out.meaning){
+    var prev=dictCache[k]||{};
+    dictCache[k]={meaning:out.meaning,pos:out.pos||prev.pos||'',phonetic:out.phonetic||prev.phonetic||'',extra:out.extra||prev.extra||'',ts:Date.now()};
+    saveDictCache();
+    return Object.assign({source:'online'},dictCache[k]);
+  }
+  return out.phonetic||out.pos?out:null;
+}
+function speakWord(w){
+  try{
+    if(!window.speechSynthesis)return toast('Audio pelafalan tidak didukung browser ini.');
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(cleanWord(w));u.lang='en-US';u.rate=0.92;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function appendClickableWords(parent,text,ls,le,lineText){
+  var re=/[A-Za-z]+(?:['’][A-Za-z]+)*/g,last=0,m;
+  while((m=re.exec(text))!==null){
+    if(m.index>last)parent.append(text.slice(last,m.index));
+    var raw=m[0],sv=vocabByWord(raw);
+    var sp=h('span',{class:'w'+(sv?' saved':''),'data-w':raw,'data-ls':ls!=null?ls:'','data-le':le!=null?le:'','data-ctx':lineText||'',title:'Klik untuk arti "'+raw+'"'},raw);
+    parent.append(sp);
+    last=m.index+raw.length;
+  }
+  if(last<text.length)parent.append(text.slice(last));
+}
+function highlightWordIn(parent,text,word){
+  var k=vocabKey(word);if(!k){parent.append(text);return}
+  var esc=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]");
+  var re=new RegExp('(^|[^A-Za-z])('+esc+')(?=$|[^A-Za-z])','i');
+  var idx=0,m;
+  while((m=re.exec(text.slice(idx)))!==null){
+    var start=idx+m.index+m[1].length;
+    if(start>idx)parent.append(text.slice(idx,start));
+    parent.append(h('mark',{},text.slice(start,start+m[2].length)));
+    idx=start+m[2].length;
+  }
+  if(idx<text.length)parent.append(text.slice(idx));
+}
+
 /* ---------- views ---------- */
-var current=null,pending=null,held=null;
+var current=null,pending=null,held=null,activeWordEl=null,vocabFilter='all',vocabQuery='',flashMode=false,flashIdx=0,flashFlip=false;
 
 function viewHome(){
   app.textContent='';
@@ -576,15 +796,83 @@ function viewAlbum(a){
   })));
 }
 
+function lineBoundsAt(lyrics,pos){
+  var ls=lyrics.lastIndexOf('\n',Math.max(0,pos-1));
+  ls=ls<0?0:ls+1;
+  var le=lyrics.indexOf('\n',pos);
+  le=le<0?lyrics.length:le;
+  return {start:ls,end:le,text:lyrics.slice(ls,le)};
+}
+function trimRange(lyrics,a,b){
+  var t=lyrics.slice(a,b);
+  a+=t.length-t.replace(/^\s+/,'').length;
+  b-=t.length-t.replace(/\s+$/,'').length;
+  return {start:a,end:b};
+}
 function renderLyrics(song,el){
   el.textContent='';
-  var notes=song.notes.slice().sort(function(a,b){return a.start-b.start}),pos=0;
-  notes.forEach(function(n){
-    if(n.start>pos)el.append(song.lyrics.slice(pos,n.start));
-    el.append(h('mark',{class:'note','data-id':n.id,tabindex:'0',role:'button'},song.lyrics.slice(n.start,n.end)));
-    pos=n.end;
+  var text=song.lyrics||'';
+  var notes=song.notes.slice().sort(function(a,b){return a.start-b.start});
+  var cleanNotes=[],lastEnd=0;
+  notes.forEach(function(n){if(n.start>=lastEnd&&n.end>n.start&&n.end<=text.length){cleanNotes.push(n);lastEnd=n.end}});
+  var lines=text.split('\n'),offset=0;
+  lines.forEach(function(line){
+    var ls=offset,le=ls+line.length;offset=le+1;
+    if(!line.trim()){
+      el.append(h('div',{class:'lline blank','data-ls':ls,'data-le':le,'aria-hidden':'true'}));
+      return;
+    }
+    var ltxt=h('span',{class:'ltxt'});
+    var lineNotes=cleanNotes.filter(function(n){return n.start<le&&n.end>ls});
+    var pos=ls;
+    lineNotes.forEach(function(n){
+      var s=Math.max(ls,n.start),e=Math.min(le,n.end);
+      if(s>pos)appendClickableWords(ltxt,text.slice(pos,s),ls,le,line);
+      ltxt.append(h('mark',{class:'note','data-id':n.id,tabindex:'0',role:'button'},text.slice(s,e)));
+      pos=e;
+    });
+    if(pos<le)appendClickableWords(ltxt,text.slice(pos,le),ls,le,line);
+    var act=h('button',{type:'button',class:'lact'+(lineNotes.length?' has':''),'data-ls':ls,'data-le':le,
+      title:lineNotes.length?'Lihat atau ubah anotasi baris ini':'Tambah anotasi baris ini',
+      'aria-label':lineNotes.length?'Lihat anotasi baris ini':'Tambah anotasi baris ini'},
+      lineNotes.length?'✎ '+lineNotes.length:'+');
+    el.append(h('div',{class:'lline','data-ls':ls,'data-le':le},ltxt,act));
   });
-  el.append(song.lyrics.slice(pos));
+}
+function annotateLine(song,ls,le){
+  var t=trimRange(song.lyrics,ls,le);
+  if(t.end<=t.start)return;
+  var overlap=song.notes.filter(function(n){return t.start<n.end&&t.end>n.start}).sort(function(a,b){return a.start-b.start});
+  if(overlap.length){
+    openSheet(overlap[0].id);
+    if(overlap[0].start>t.start||overlap[0].end<t.end){
+      toast('Baris ini sudah punya anotasi. Tekan "Perluas ke 1 baris" atau blok bagian kosong.');
+    }
+    return;
+  }
+  annotateRange(song,t.start,t.end);
+}
+function annotateRange(song,start,end){
+  var t=trimRange(song.lyrics,start,end);
+  if(t.end<=t.start)return;
+  if(song.notes.some(function(n){return t.start<n.end&&t.end>n.start})){
+    var ex=song.notes.filter(function(n){return t.start<n.end&&t.end>n.start})[0];
+    if(ex)openSheet(ex.id);
+    toast('Bagian ini sudah punya catatan. Ubah catatan yang ada atau pilih bagian lain.');
+    return;
+  }
+  var quote=song.lyrics.slice(t.start,t.end);
+  openForm({title:'Anotasi: '+(quote.length>56?quote.slice(0,56)+'…':quote),
+    fields:[{name:'text',label:'Terjemahan / penjelasan ulang versi saya',type:'rich',required:true,placeholder:'Tulis arti, parafrasa versi kamu, penjelasan kata, atau tata bahasanya'}],
+    onSave:function(v){
+      var note={id:uid(),start:t.start,end:t.end,quote:quote,text:v.text.trim()};
+      song.notes.push(note);
+      save();
+      var sel=window.getSelection();if(sel)sel.removeAllRanges();
+      $('#selbar').hidden=true;pending=null;
+      viewSong(song);openSheet(note.id);
+      toast('Anotasi disimpan');
+    }});
 }
 
 function viewSong(s){
@@ -597,11 +885,38 @@ function viewSong(s){
     h('div',{class:'row',style:'margin-top:14px'},
       linkBtn(a),
       h('button',{class:'btn',type:'button',onclick:function(){editSong(s)}},'Ubah lagu'),
+      h('button',{class:'btn vocab-jump',type:'button',onclick:function(){location.hash='#/kosakata'}},'Daftar Kosakata ('+db.vocab.length+')'),
       h('button',{class:'btn danger',type:'button',onclick:function(){delSong(s)}},'Hapus')))));
-  app.append(h('p',{class:'hint'},'Blok kata atau baris di lirik, lalu tekan "Beri catatan" untuk menulis terjemahan (bisa pakai format seperti Word, rumus matematika, tautan, dan foto). Tekan bagian yang berwarna kuning untuk membaca catatannya.'));
+  app.append(h('p',{class:'hint'},'Klik kata bahasa Inggris untuk melihat artinya & simpan ke Daftar Kosakata. Klik tombol + di kanan baris atau blok lirik untuk menambahkan anotasi/penjelasan ulang versimu.'));
+  app.append(h('div',{class:'legend'},
+    h('span',{},h('i',{class:'sw-note'}),'Sudah dianotasi (klik untuk baca/ubah)'),
+    h('span',{},h('i',{class:'sw-vocab'}),'Tersimpan di Daftar Kosakata')));
   var lyr=h('div',{class:'lyrics',id:'lyrics'});
   app.append(lyr);renderLyrics(s,lyr);
-  lyr.addEventListener('click',function(e){var m=e.target.closest('mark.note');if(m)openSheet(m.getAttribute('data-id'))});
+  lyr.addEventListener('click',function(e){
+    var sel=window.getSelection();
+    if(sel&&!sel.isCollapsed&&sel.toString().trim().length>0)return;
+    var act=e.target.closest&&e.target.closest('.lact');
+    if(act){
+      e.preventDefault();closeWordPop();
+      annotateLine(s,Number(act.getAttribute('data-ls')),Number(act.getAttribute('data-le')));
+      return;
+    }
+    var m=e.target.closest&&e.target.closest('mark.note');
+    if(m){closeWordPop();openSheet(m.getAttribute('data-id'));return}
+    var w=e.target.closest&&e.target.closest('.w');
+    if(w){
+      e.preventDefault();
+      var lsAttr=w.getAttribute('data-ls'),leAttr=w.getAttribute('data-le');
+      openWordPop(w.getAttribute('data-w'),{
+        anchor:w,
+        song:s,
+        context:w.getAttribute('data-ctx')||'',
+        lineStart:lsAttr!==''?Number(lsAttr):null,
+        lineEnd:leAttr!==''?Number(leAttr):null
+      });
+    }
+  });
   lyr.addEventListener('keydown',function(e){
     if(e.key!=='Enter'&&e.key!==' ')return;
     var m=e.target.closest&&e.target.closest('mark.note');if(m){e.preventDefault();openSheet(m.getAttribute('data-id'))}
@@ -609,49 +924,203 @@ function viewSong(s){
   if(s.notes.length){
     app.append(h('h2',{},'Semua catatan ('+s.notes.length+')'));
     app.append(h('ul',{class:'nlist'},s.notes.slice().sort(function(a,b){return a.start-b.start}).map(function(n){
-      return h('li',{},h('button',{type:'button',onclick:function(){openSheet(n.id)}},h('span',{class:'q'},n.quote),h('span',{class:'t'},plain(n.text))));
+      return h('li',{},h('button',{type:'button',onclick:function(){closeWordPop();openSheet(n.id)}},h('span',{class:'q'},n.quote),h('span',{class:'t'},plain(n.text))));
     })));
   }
 }
 
-/* ---------- notes (annotation) ---------- */
-function offsetOf(container,node,off){
-  var r=document.createRange();r.selectNodeContents(container);r.setEnd(node,off);return r.toString().length;
+/* ---------- notes (annotation) & word lookup ---------- */
+function textLenIn(root,node,off){
+  var r=document.createRange();r.setStart(root,0);r.setEnd(node,off);return r.toString().length;
+}
+function lyricOffset(lyr,node,off){
+  var el=node.nodeType===1?node:node.parentElement;
+  var lineEl=el&&el.closest?el.closest('.lline'):null;
+  if(!lineEl||!lyr.contains(lineEl)){
+    if(node===lyr){
+      var ch=lyr.children[off];
+      if(ch)return Number(ch.getAttribute('data-ls'))||0;
+      return current?current.lyrics.length:0;
+    }
+    return 0;
+  }
+  var ls=Number(lineEl.getAttribute('data-ls'))||0;
+  var le=Number(lineEl.getAttribute('data-le'))||ls;
+  var ltxt=lineEl.querySelector('.ltxt');
+  if(!ltxt)return ls;
+  if(ltxt.contains(node))return ls+Math.min(le-ls,textLenIn(ltxt,node,off));
+  if(node===lineEl&&off===0)return ls;
+  return le;
 }
 document.addEventListener('selectionchange',function(){
-  var lyr=$('#lyrics'),bar=$('#selbar');
+  var lyr=$('#lyrics'),bar=$('#selbar'),dbtn=$('#seldict');
   if(!lyr||!current){return}
   var hide=function(){bar.hidden=true;pending=null};
   var sel=window.getSelection();
   if(!sel||!sel.rangeCount||sel.isCollapsed)return hide();
   var r=sel.getRangeAt(0);
   if(!lyr.contains(r.startContainer)||!lyr.contains(r.endContainer))return hide();
-  var a=offsetOf(lyr,r.startContainer,r.startOffset),b=offsetOf(lyr,r.endContainer,r.endOffset);
-  var t=current.lyrics.slice(a,b);
-  a+=t.length-t.replace(/^\s+/,'').length;
-  b-=t.length-t.replace(/\s+$/,'').length;
+  var a=lyricOffset(lyr,r.startContainer,r.startOffset),b=lyricOffset(lyr,r.endContainer,r.endOffset);
+  if(b<a){var tmp=a;a=b;b=tmp}
+  var t=trimRange(current.lyrics,a,b);
+  a=t.start;b=t.end;
   if(b<=a)return hide();
+  var snippet=current.lyrics.slice(a,b).replace(/\s+/g,' ');
   pending={start:a,end:b};
-  $('#selprev').textContent=current.lyrics.slice(a,b).replace(/\s+/g,' ');
+  $('#selprev').textContent=snippet;
+  var wc=snippet.split(/\s+/).filter(Boolean).length;
+  dbtn.hidden=!(wc>=1&&wc<=4&&/[A-Za-z]/.test(snippet));
   bar.hidden=false;
 });
 $('#selbar').addEventListener('pointerdown',function(e){e.preventDefault();held=pending});
 $('#selbtn').addEventListener('click',function(){
   var p=held||pending;held=null;
   if(!p||!current)return;
-  var song=current;
-  if(song.notes.some(function(n){return p.start<n.end&&p.end>n.start})){
-    toast('Bagian ini sudah punya catatan. Pilih bagian lain.');return;
-  }
-  var quote=song.lyrics.slice(p.start,p.end);
-  openForm({title:'Catatan untuk: '+(quote.length>50?quote.slice(0,50)+'…':quote),
-    fields:[{name:'text',label:'Terjemahan atau catatan',type:'rich',required:true,placeholder:'Tulis artinya, penjelasan kata, atau tata bahasanya'}],
-    onSave:function(v){
-      song.notes.push({id:uid(),start:p.start,end:p.end,quote:quote,text:v.text.trim()});
-      save();window.getSelection().removeAllRanges();$('#selbar').hidden=true;pending=null;
-      renderLyrics(song,$('#lyrics'));viewSong(song);
-    }});
+  closeWordPop();
+  annotateRange(current,p.start,p.end);
 });
+$('#seldict').addEventListener('click',function(){
+  var p=held||pending;held=null;
+  if(!p||!current)return;
+  var phrase=current.lyrics.slice(p.start,p.end).replace(/\s+/g,' ').trim();
+  var lb=lineBoundsAt(current.lyrics,p.start);
+  var wEl=window.getSelection().anchorNode;
+  var anchor=wEl&&wEl.nodeType===1?wEl:(wEl&&wEl.parentElement);
+  openWordPop(phrase,{anchor:anchor,song:current,context:lb.text,lineStart:lb.start,lineEnd:lb.end,isPhrase:phrase.indexOf(' ')>=0});
+});
+
+function closeWordPop(){
+  var wp=$('#wordpop');if(wp)wp.hidden=true;
+  if(activeWordEl){activeWordEl.classList.remove('won');activeWordEl=null}
+}
+function positionWordPop(wp,anchor){
+  if(window.innerWidth<720||!anchor||!anchor.getBoundingClientRect){
+    wp.style.left='';wp.style.top='';wp.style.bottom='';wp.style.transform='';
+    return;
+  }
+  var r=anchor.getBoundingClientRect();
+  var w=360,margin=14;
+  wp.style.transform='none';
+  wp.style.bottom='auto';
+  var left=Math.max(margin,Math.min(window.innerWidth-w-margin,r.left+r.width/2-w/2));
+  wp.style.left=left+'px';
+  var top=r.bottom+10;
+  var estH=wp.offsetHeight||280;
+  if(top+estH>window.innerHeight-margin){
+    top=Math.max(margin,r.top-estH-10);
+  }
+  wp.style.top=top+'px';
+}
+function refreshWordMarks(word){
+  var k=vocabKey(word),saved=!!vocabByWord(word);
+  document.querySelectorAll('.w').forEach(function(el){
+    if(vocabKey(el.getAttribute('data-w'))===k)el.classList.toggle('saved',saved);
+  });
+}
+function openWordPop(rawWord,opts){
+  opts=opts||{};
+  var clean=opts.isPhrase?rawWord.trim():cleanWord(rawWord);
+  if(!clean)return;
+  closeWordPop();
+  if(opts.anchor&&opts.anchor.classList&&opts.anchor.classList.contains('w')){
+    activeWordEl=opts.anchor;activeWordEl.classList.add('won');
+  }
+  var wp=$('#wordpop');wp.textContent='';
+  var reqId=uid();wp.setAttribute('data-req',reqId);
+  var existing=vocabByWord(clean);
+  var local=getLocalMeaning(clean);
+  var userEdited=false;
+  var meta={pos:(local&&local.pos)||'',phonetic:(local&&local.phonetic)||''};
+
+  var posEl=h('span',{class:'wp-pos',hidden:!meta.pos},meta.pos);
+  var ipaEl=h('span',{hidden:!meta.phonetic},meta.phonetic);
+  var spkBtn=h('button',{type:'button',class:'wp-spk',title:'Dengarkan pelafalan',onclick:function(){speakWord(clean)}},'🔊 Dengar');
+  var statusEl=h('div',{class:'wp-status'+(existing?' ok':'')},
+    existing?'✓ Sudah ada di Daftar Kosakata':(local?(local.source==='cache'?'Arti dari riwayat kamus (Indonesia)':local.source==='builtin'?'Arti cepat (Indonesia) — memuat detail…':'Arti bahasa Indonesia'):'Mencari arti bahasa Indonesia…'));
+  var inputEl=h('input',{type:'text',class:'wp-input',id:'wp-meaning',placeholder:'Tulis atau koreksi arti bahasa Indonesia…',value:(local&&local.meaning)||'',autocomplete:'off'});
+  inputEl.addEventListener('input',function(){userEdited=true});
+  var extraEl=h('p',{class:'wp-extra',hidden:!(local&&local.extra)},(local&&local.extra)||'');
+  var saveBtn=h('button',{type:'button',class:'btn vocab-save',id:'wp-save-btn'},existing?'Perbarui Daftar Kosakata':'Simpan ke Daftar Kosakata');
+  var delBtn=h('button',{type:'button',class:'btn danger',hidden:!existing,id:'wp-del-btn',onclick:function(){
+    if(!existing)return;
+    db.vocab=db.vocab.filter(function(v){return v!==existing});
+    save();refreshWordMarks(clean);
+    existing=null;saveBtn.textContent='Simpan ke Daftar Kosakata';delBtn.hidden=true;var bt=app.querySelector('.shead .vocab-jump');if(bt)bt.textContent='Daftar Kosakata ('+db.vocab.length+')';
+    statusEl.className='wp-status';statusEl.textContent='Dihapus dari Daftar Kosakata';
+    toast('"'+clean+'" dihapus dari Daftar Kosakata');
+  }},'Hapus');
+
+  saveBtn.addEventListener('click',function(){
+    var meaning=inputEl.value.trim();
+    if(!meaning){inputEl.focus();toast('Isi arti bahasa Indonesia terlebih dahulu');return}
+    var song=opts.song||current;
+    if(existing){
+      existing.meaning=meaning;
+      existing.pos=meta.pos||existing.pos||'';
+      existing.phonetic=meta.phonetic||existing.phonetic||'';
+      if(opts.context&&!existing.context)existing.context=opts.context;
+      save();refreshWordMarks(clean);
+      statusEl.className='wp-status ok';statusEl.textContent='✓ Kosakata diperbarui';
+      toast('"'+clean+'" diperbarui di Daftar Kosakata');
+    }else{
+      var item={id:uid(),word:clean,meaning:meaning,pos:meta.pos||'',phonetic:meta.phonetic||'',
+        context:opts.context||'',songId:song?song.id:'',songTitle:song?song.title:'',
+        note:'',mastered:false,createdAt:Date.now()};
+      db.vocab.unshift(item);existing=item;
+      save();refreshWordMarks(clean);
+      saveBtn.textContent='Perbarui Daftar Kosakata';delBtn.hidden=false;
+      statusEl.className='wp-status ok';statusEl.textContent='✓ Tersimpan di Daftar Kosakata';
+      toast('"'+clean+'" disimpan ke Daftar Kosakata');
+    }
+    var btnTop=app.querySelector('.shead .vocab-jump');
+    if(btnTop)btnTop.textContent='Daftar Kosakata ('+db.vocab.length+')';
+  });
+  inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveBtn.click()}});
+
+  wp.append(
+    h('div',{class:'wp-head'},
+      h('div',{},
+        h('div',{class:'wp-word'},clean),
+        h('div',{class:'wp-meta'},posEl,ipaEl,spkBtn)),
+      h('button',{type:'button',class:'wp-x',title:'Tutup','aria-label':'Tutup arti kata',onclick:closeWordPop},'×')),
+    statusEl,
+    inputEl,
+    extraEl,
+    opts.context?h('div',{class:'wp-ctx'},opts.context):null,
+    h('div',{class:'wp-actions'},saveBtn,delBtn),
+    (opts.song&&opts.lineStart!=null&&opts.lineEnd!=null&&opts.lineEnd>opts.lineStart)
+      ?h('div',{class:'wp-note-link'},h('button',{type:'button',class:'btn ghost',id:'wp-annot-btn',onclick:function(){
+        var sg=opts.song,ls=opts.lineStart,le=opts.lineEnd;closeWordPop();annotateLine(sg,ls,le);
+      }},'✎ Anotasi baris ini')):null
+  );
+  wp.hidden=false;
+  positionWordPop(wp,opts.anchor);
+
+  if(!existing||!existing.phonetic||!existing.pos){
+    fetchOnlineMeaning(clean).then(function(res){
+      if(wp.hidden||wp.getAttribute('data-req')!==reqId)return;
+      if(!res){
+        if(!inputEl.value.trim()){
+          statusEl.className='wp-status';
+          statusEl.textContent='Offline / arti otomatis tidak tersedia. Ketik manual lalu simpan.';
+        }else if(local&&local.source==='builtin'){
+          statusEl.textContent='Arti cepat bahasa Indonesia (offline)';
+        }
+        return;
+      }
+      if(res.pos){meta.pos=res.pos;posEl.textContent=res.pos;posEl.hidden=false}
+      if(res.phonetic){meta.phonetic=res.phonetic;ipaEl.textContent=res.phonetic;ipaEl.hidden=false}
+      if(res.extra){extraEl.textContent=res.extra;extraEl.hidden=false}
+      if(!userEdited&&!existing&&res.meaning){
+        if(!inputEl.value.trim()||local&&local.source==='builtin'){
+          inputEl.value=res.meaning;
+          statusEl.textContent='Arti bahasa Indonesia (bisa diubah sebelum disimpan)';
+        }
+      }
+      positionWordPop(wp,opts.anchor);
+    });
+  }
+}
 
 function closeSheet(){
   $('#sheet').hidden=true;
@@ -663,13 +1132,28 @@ function openSheet(id){
   document.querySelectorAll('mark.note.on').forEach(function(m){m.classList.remove('on')});
   var mk=document.querySelector('mark.note[data-id="'+id+'"]');
   if(mk){mk.classList.add('on');mk.scrollIntoView({block:'center',behavior:'smooth'})}
+  var qEl=h('p',{class:'q'});
+  var lb=lineBoundsAt(song.lyrics,n.start);
+  appendClickableWords(qEl,n.quote,lb.start,lb.end,lb.text);
+  qEl.addEventListener('click',function(e){
+    var sel=window.getSelection();if(sel&&!sel.isCollapsed)return;
+    var w=e.target.closest&&e.target.closest('.w');if(!w)return;
+    openWordPop(w.getAttribute('data-w'),{anchor:w,song:song,context:lb.text,lineStart:lb.start,lineEnd:lb.end});
+  });
+  var canExpand=(n.start>lb.start||n.end<lb.end)&&n.quote.indexOf('\n')<0&&
+    !song.notes.some(function(x){return x.id!==n.id&&lb.start<x.end&&lb.end>x.start});
   var sh=$('#sheet');sh.textContent='';
-  sh.append(h('p',{class:'q'},n.quote),h('div',{class:'t rt'},rich(n.text)),
+  sh.append(qEl,h('div',{class:'t rt'},rich(n.text)),
     h('div',{class:'row'},
       h('button',{class:'btn',type:'button',onclick:function(){
-        openForm({title:'Ubah catatan',fields:[{name:'text',label:'Terjemahan atau catatan',type:'rich',value:n.text,required:true}],
+        openForm({title:'Ubah catatan',fields:[{name:'text',label:'Terjemahan / penjelasan ulang versi saya',type:'rich',value:n.text,required:true}],
           onSave:function(v){n.text=v.text.trim();save();viewSong(song);openSheet(id)}});
       }},'Ubah'),
+      canExpand?h('button',{class:'btn ghost',type:'button',onclick:function(){
+        var tr=trimRange(song.lyrics,lb.start,lb.end);
+        n.start=tr.start;n.end=tr.end;n.quote=song.lyrics.slice(tr.start,tr.end);
+        save();viewSong(song);openSheet(id);toast('Anotasi diperluas ke 1 baris penuh');
+      }},'Perluas ke 1 baris'):null,
       h('button',{class:'btn danger',type:'button',onclick:function(){
         if(!confirm('Hapus catatan ini?'))return;
         song.notes=song.notes.filter(function(x){return x.id!==id});
@@ -677,6 +1161,135 @@ function openSheet(id){
       }},'Hapus'),
       h('button',{class:'btn ghost',type:'button',onclick:closeSheet},'Tutup')));
   sh.hidden=false;
+}
+
+/* ---------- Daftar Kosakata view ---------- */
+function addVocabForm(existing){
+  openForm({
+    title:existing?'Ubah kosakata':'Tambah kosakata baru',
+    fields:[
+      {name:'word',label:'Kata / frasa bahasa Inggris',type:'text',required:true,value:existing?existing.word:'',placeholder:'mis. streetlight'},
+      {name:'meaning',label:'Arti bahasa Indonesia',type:'text',required:true,value:existing?existing.meaning:'',placeholder:'mis. lampu jalan'},
+      {name:'pos',label:'Jenis kata (opsional)',type:'text',value:existing?existing.pos||'':'',placeholder:'mis. kata benda, kata kerja'},
+      {name:'context',label:'Contoh baris lirik (opsional)',type:'text',value:existing?existing.context||'':'',placeholder:'mis. The streetlights count my steps'},
+      {name:'note',label:'Catatan belajar (opsional)',type:'textarea',rows:3,value:existing?existing.note||'':'',placeholder:'Sinonim, cara pakai, atau tips mengingat'}
+    ],
+    onSave:function(v){
+      var w=v.word.trim(),m=v.meaning.trim();
+      if(existing){
+        existing.word=w;existing.meaning=m;existing.pos=v.pos.trim();existing.context=v.context.trim();existing.note=v.note.trim();
+        save();viewVocab();toast('Kosakata diperbarui');
+      }else{
+        var dup=vocabByWord(w);
+        if(dup){dup.meaning=m;if(v.pos.trim())dup.pos=v.pos.trim();if(v.context.trim())dup.context=v.context.trim();if(v.note.trim())dup.note=v.note.trim();save();viewVocab();toast('"'+w+'" diperbarui di Daftar Kosakata');return}
+        db.vocab.unshift({id:uid(),word:w,meaning:m,pos:v.pos.trim(),phonetic:'',context:v.context.trim(),songId:'',songTitle:'',note:v.note.trim(),mastered:false,createdAt:Date.now()});
+        save();viewVocab();toast('"'+w+'" ditambahkan ke Daftar Kosakata');
+      }
+    }
+  });
+}
+function exportVocabCsv(){
+  if(!db.vocab.length)return toast('Daftar Kosakata masih kosong');
+  var esc=function(s){return '"'+String(s||'').replace(/"/g,'""')+'"'};
+  var rows=[['Kata Inggris','Arti Indonesia','Jenis Kata','Pelafalan','Konteks Lirik','Lagu','Status','Catatan'].join(',')];
+  db.vocab.forEach(function(v){
+    rows.push([v.word,v.meaning,v.pos||'',v.phonetic||'',v.context||'',v.songTitle||'',v.mastered?'Hafal':'Belajar',v.note||''].map(esc).join(','));
+  });
+  var blob=new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  var a=h('a',{href:URL.createObjectURL(blob),download:'daftar-kosakata.csv'});
+  document.body.append(a);a.click();a.remove();
+}
+function viewVocab(){
+  app.textContent='';
+  var total=db.vocab.length;
+  var mastered=db.vocab.filter(function(v){return v.mastered}).length;
+  app.append(h('div',{class:'head'},
+    h('div',{},h('h1',{},'Daftar Kosakata'),h('div',{class:'muted'},total+' kata tersimpan · '+mastered+' sudah hafal · '+(total-mastered)+' perlu belajar')),
+    h('div',{class:'row'},
+      h('button',{type:'button',class:'btn'+(flashMode?' primary':''),onclick:function(){flashMode=!flashMode;flashIdx=0;flashFlip=false;viewVocab()}},flashMode?'Tampilan Daftar':'Mode Flashcard'),
+      h('button',{type:'button',class:'btn ghost',onclick:exportVocabCsv},'Unduh CSV'),
+      h('button',{type:'button',class:'btn primary',onclick:function(){addVocabForm()}},'+ Tambah kata'))));
+  if(!total){
+    app.append(h('div',{class:'empty'},'Belum ada kosakata tersimpan. Buka lagu, klik kata bahasa Inggris mana pun, lalu tekan "Simpan ke Daftar Kosakata".'));
+    return;
+  }
+  var q=vocabQuery.toLowerCase();
+  var filtered=db.vocab.filter(function(v){
+    if(vocabFilter==='todo'&&v.mastered)return false;
+    if(vocabFilter==='done'&&!v.mastered)return false;
+    if(q){
+      var hay=(v.word+' '+v.meaning+' '+(v.songTitle||'')+' '+(v.context||'')+' '+(v.note||'')).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  var searchEl=h('input',{type:'text',placeholder:'Cari kata, arti, atau judul lagu…',value:vocabQuery,autocomplete:'off'});
+  var chip=function(id,lbl){return h('button',{type:'button',class:'chip'+(vocabFilter===id?' on':''),onclick:function(){vocabFilter=id;flashIdx=0;flashFlip=false;viewVocab()}},lbl)};
+  var listWrap=h('div',{id:'vlist-wrap'});
+  app.append(h('div',{class:'vtools'},searchEl,chip('all','Semua ('+total+')'),chip('todo','Perlu belajar ('+(total-mastered)+')'),chip('done','Sudah hafal ('+mastered+')')));
+  app.append(listWrap);
+
+  function renderList(items){
+    listWrap.textContent='';
+    if(!items.length){listWrap.append(h('div',{class:'empty'},'Tidak ada kosakata yang cocok dengan filter ini.'));return}
+    if(flashMode){
+      if(flashIdx>=items.length)flashIdx=0;
+      if(flashIdx<0)flashIdx=items.length-1;
+      var cur=items[flashIdx];
+      var fc=h('div',{class:'fcard',tabindex:'0',role:'button',onclick:function(){flashFlip=!flashFlip;renderList(items)}},
+        h('div',{class:'fcard-hint'},'Kartu '+(flashIdx+1)+' dari '+items.length+(cur.mastered?' · ✓ Sudah hafal':' · Perlu belajar')),
+        h('div',{class:'fw'},cur.word),
+        cur.phonetic?h('div',{class:'muted'},cur.phonetic):null,
+        flashFlip?h('div',{class:'fm'},cur.meaning):h('div',{class:'fcard-hint'},'Klik kartu untuk membuka arti bahasa Indonesia'),
+        (flashFlip&&cur.context)?h('div',{class:'fctx'},'"'+cur.context+'"'):null,
+        (flashFlip&&cur.note)?h('div',{class:'muted'},cur.note):null);
+      fc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flashFlip=!flashFlip;renderList(items)}});
+      listWrap.append(fc,h('div',{class:'row',style:'justify-content:center'},
+        h('button',{type:'button',class:'btn ghost',onclick:function(){flashIdx--;flashFlip=false;renderList(items)}},'← Sebelumnya'),
+        h('button',{type:'button',class:'btn ghost',onclick:function(){speakWord(cur.word)}},'🔊 Dengar'),
+        h('button',{type:'button',class:'btn'+(cur.mastered?'':' primary'),onclick:function(){cur.mastered=!cur.mastered;save();viewVocab()}},cur.mastered?'Tandai belum hafal':'Tandai sudah hafal'),
+        h('button',{type:'button',class:'btn ghost',onclick:function(){flashIdx++;flashFlip=false;renderList(items)}},'Berikutnya →')));
+      return;
+    }
+    var grid=h('div',{class:'vlist'});
+    items.forEach(function(v){
+      var ctxEl=null;
+      if(v.context){ctxEl=h('div',{class:'vcard-ctx'});highlightWordIn(ctxEl,v.context,v.word)}
+      var songLink=v.songId&&songById(v.songId)?h('a',{href:'#/lagu/'+v.songId},'Dari lagu: '+(v.songTitle||songById(v.songId).title)):(v.songTitle?h('span',{},'Lagu: '+v.songTitle):null);
+      grid.append(h('div',{class:'vcard'+(v.mastered?' done':'')},
+        h('div',{class:'vcard-top'},
+          h('div',{},
+            h('div',{class:'vcard-w'},v.word,' ',h('button',{type:'button',class:'wp-spk',onclick:function(){speakWord(v.word)}},'🔊')),
+            h('div',{class:'vcard-m'},v.meaning)),
+          v.pos?h('span',{class:'wp-pos'},v.pos):null),
+        ctxEl,
+        v.note?h('div',{class:'muted',style:'font-size:.88rem'},v.note):null,
+        h('div',{class:'vcard-meta'},
+          v.phonetic?h('span',{},v.phonetic):null,
+          songLink,
+          h('span',{},v.mastered?'✓ Sudah hafal':'Belum hafal')),
+        h('div',{class:'vcard-actions'},
+          h('button',{type:'button',class:'btn'+(v.mastered?'':' primary'),onclick:function(){v.mastered=!v.mastered;save();viewVocab()}},v.mastered?'Belum hafal':'Sudah hafal'),
+          h('button',{type:'button',class:'btn ghost',onclick:function(){addVocabForm(v)}},'Ubah'),
+          h('button',{type:'button',class:'btn danger',onclick:function(){if(!confirm('Hapus "'+v.word+'" dari Daftar Kosakata?'))return;db.vocab=db.vocab.filter(function(x){return x!==v});save();viewVocab()}},'Hapus'))));
+    });
+    listWrap.append(grid);
+  }
+  searchEl.addEventListener('input',function(){
+    vocabQuery=searchEl.value;
+    var nq=vocabQuery.toLowerCase();
+    var sub=db.vocab.filter(function(v){
+      if(vocabFilter==='todo'&&v.mastered)return false;
+      if(vocabFilter==='done'&&!v.mastered)return false;
+      if(nq){
+        var hay=(v.word+' '+v.meaning+' '+(v.songTitle||'')+' '+(v.context||'')+' '+(v.note||'')).toLowerCase();
+        if(hay.indexOf(nq)<0)return false;
+      }
+      return true;
+    });
+    flashIdx=0;flashFlip=false;renderList(sub);
+  });
+  renderList(filtered);
 }
 
 /* ---------- CRUD ---------- */
@@ -769,7 +1382,7 @@ $('#impfile').addEventListener('change',function(e){
       var d=JSON.parse(r.result);
       if(!d||!Array.isArray(d.albums)||!Array.isArray(d.songs))throw new Error('format');
       if(!confirm('Data di browser ini akan diganti dengan isi cadangan. Lanjut?'))return;
-      db=d;db.rooms=db.rooms||[];save();location.hash='#/';go();toast('Cadangan dipulihkan');
+      db=d;db.rooms=db.rooms||[];db.vocab=db.vocab||[];save();location.hash='#/';go();toast('Cadangan dipulihkan');
     }catch(err){toast('File cadangan tidak valid')}
   };
   r.readAsText(f);e.target.value='';
@@ -779,7 +1392,7 @@ $('#impfile').addEventListener('change',function(e){
 var KY='',snap={},busy=0,again=0,later=0,tq=0,lastV=null,warned=0;
 try{KY=localStorage.getItem(KEY+'-k')||''}catch(e){}
 function sig(o){return JSON.stringify(o,function(k,v){return k==='u'?undefined:v})}
-function ents(){var m={};db.albums.forEach(function(a){m['a:'+a.id]=a});db.songs.forEach(function(s){m['s:'+s.id]=s});db.rooms.forEach(function(r){m['r:'+r.id]=r});return m}
+function ents(){var m={};db.albums.forEach(function(a){m['a:'+a.id]=a});db.songs.forEach(function(s){m['s:'+s.id]=s});db.rooms.forEach(function(r){m['r:'+r.id]=r});db.vocab.forEach(function(v){m['v:'+v.id]=v});return m}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){return false}}
 function stamp(){
   var now=Date.now(),c=ents(),k;db.del=db.del||{};
@@ -810,7 +1423,7 @@ async function api(m,qs,body){
   return r.json();
 }
 function put(k,o){
-  var arr=k.charAt(0)==='a'?db.albums:k.charAt(0)==='r'?db.rooms:db.songs,id=k.slice(2),i=-1,old;
+  var arr=k.charAt(0)==='a'?db.albums:k.charAt(0)==='r'?db.rooms:k.charAt(0)==='v'?db.vocab:db.songs,id=k.slice(2),i=-1,old;
   arr.forEach(function(x,n){if(x.id===id)i=n});
   if(o.del){if(i>=0)arr.splice(i,1);db.del[k]=o.u;delete snap[k];return}
   delete db.del[k];
@@ -818,7 +1431,7 @@ function put(k,o){
   snap[k]=sig(o);
 }
 function refresh(){
-  if(!$('#sheet').hidden||!$('#selbar').hidden||document.querySelector('dialog')){later=1;return}
+  if(!$('#sheet').hidden||!$('#selbar').hidden||!$('#wordpop').hidden||document.querySelector('dialog')){later=1;return}
   later=0;var y=window.scrollY;go();window.scrollTo(0,y);
 }
 async function sync(){
@@ -852,11 +1465,30 @@ async function poll(){
 }
 function queue(){clearTimeout(tq);tq=setTimeout(sync,1200)}
 
-/* ---------- router ---------- */
+/* ---------- router & global listeners ---------- */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(document.querySelector('dialog'))return;
+  if(!$('#wordpop').hidden){closeWordPop();return}
+  if(!$('#sheet').hidden){closeSheet();return}
+});
+document.addEventListener('click',function(e){
+  var wp=$('#wordpop');
+  if(!wp||wp.hidden)return;
+  if(wp.contains(e.target))return;
+  if(e.target.closest&&e.target.closest('.w,#seldict'))return;
+  closeWordPop();
+});
+window.addEventListener('resize',function(){
+  var wp=$('#wordpop');
+  if(wp&&!wp.hidden&&activeWordEl)positionWordPop(wp,activeWordEl);
+});
 function go(){
-  closeSheet();current=null;pending=null;held=null;$('#selbar').hidden=true;
+  closeSheet();closeWordPop();current=null;pending=null;held=null;$('#selbar').hidden=true;
+  updateNavCount();
   window.scrollTo(0,0);
   var p=location.hash.split('/'),page=p[1],id=p[2];
+  if(page==='kosakata')return viewVocab();
   if(page==='album'&&albumById(id))return viewAlbum(albumById(id));
   if(page==='lagu'&&songById(id))return viewSong(songById(id));
   viewHome();
